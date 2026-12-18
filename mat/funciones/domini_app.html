@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domini de funcions</title>
+
+  <!-- Configuració perquè MathJax accepti $...$ per a matemàtiques en línia -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+
+  <!-- Càrrega de la llibreria MathJax 3 -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .correct {
+      background-color: #dff0d8;
+      color: #3c763d;
+    }
+    .incorrect {
+      background-color: #f2dede;
+      color: #a94442;
+    }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Domini de funcions</h1>
+    <div id="question" class="question">
+      <p>Carregant pregunta...</p>
+    </div>
+    <div id="options"></div>
+    <button onclick="checkAnswer()">Comprovar</button>
+    <button onclick="generateQuestion()">Nova funció</button>
+    <div id="feedback" class="feedback"></div>
+  </div>
+  <footer>
+    <p>Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
+    <p>Aquesta obra està sota una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">llicència Creative Commons BY-SA</a></p>
+  </footer>
+
+  <script>
+    // Funcions bàsiques
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function randomNonZero(min, max) {
+      let num;
+      do {
+        num = randomInt(min, max);
+      } while (num === 0);
+      return num;
+    }
+    function formatNumber(x) {
+      return Number.isInteger(x) ? x.toString() : x.toFixed(2);
+    }
+
+    // Per barrejar les opcions i escollir l'índex correcte
+    function shuffleOptions(correctOption, distractors) {
+      const allOptions = [...distractors];
+      const randomIndex = Math.floor(Math.random() * (allOptions.length + 1));
+      allOptions.splice(randomIndex, 0, correctOption);
+      return { shuffled: allOptions, correctIndex: randomIndex };
+    }
+
+    // -------------- A) Exemple de generador polinòmic --------------
+    function generatePolynomialFunction() {
+      const a = randomNonZero(-5, 5);
+      const b = randomInt(-5, 5);
+
+      const latexString = "f(x)=" + a + "x^2" + (b >= 0 ? "+" : "") + b;
+      const expString = "El domini d'una funció polinòmica és tot $(-\\infty,\\infty)$.";
+      
+      const correctDomain = "(-\\infty,\\infty)";
+      const distractors = [
+        "(0,\\infty)",
+        "\\mathbb{R}^+",
+        "[0,\\infty)"
+      ];
+      const { shuffled, correctIndex } = shuffleOptions(correctDomain, distractors);
+
+      return {
+        latex: latexString,
+        options: shuffled,
+        correct: correctIndex,
+        explanation: expString
+      };
+    }
+
+    // -------------- B) Exemple de generador logarítmic (lineal) --------------
+    function generateLogarithmicFunction() {
+      const base = randomNonZero(2, 5);
+      // a pot ser positiu o negatiu. b pot ser qualsevol.
+      const a = randomNonZero(-5, 5); 
+      const b = randomInt(-5, 5);
+
+      // Construcció de la funció en LaTeX
+      const latexString =
+        "f(x)=\\log_{" + base + "}(" +
+        a + "x" + (b >= 0 ? "+" : "") + b + ")";
+
+      // Calculem el punt on l'argument = 0 => a x + b = 0 => x = -b/a
+      const boundary = -b / a;   // atenció signe
+      const boundaryFormatted = formatNumber(boundary);
+
+      let correctDomain = "";
+      let expString = "";
+
+      if (a > 0) {
+        // a x + b > 0 => x > -b/a
+        correctDomain = "(" + boundaryFormatted + ", \\infty)";
+        expString = 
+          "El domini s'obté d'" +
+          "$" + a + "x" + (b >= 0 ? "+" : "") + b + " > 0$" +
+          ", és a dir, $" + "x > " + boundaryFormatted + "$.";
+      } else {
+        // a < 0 => a x + b > 0 => x < -b/a
+        correctDomain = "(-\\infty, " + boundaryFormatted + ")";
+        expString =
+          "El domini s'obté d'" +
+          "$" + a + "x" + (b >= 0 ? "+" : "") + b + " > 0$" +
+          ", és a dir, $" + "x < " + boundaryFormatted + "$.";
+      }
+
+      // Distractors genèrics. Pots canviar-los si vols
+      const distractors = [
+        "(0,\\infty)",
+        "\\varnothing",
+        "(-\\infty,0) \\cup (0,\\infty)"
+      ];
+
+      const { shuffled, correctIndex } = shuffleOptions(correctDomain, distractors);
+
+      return {
+        latex: latexString,
+        options: shuffled,
+        correct: correctIndex,
+        explanation: expString
+      };
+    }
+
+    // -------------- C) Exemple de la resta de funcions (amb placeholders) --------------
+    // Pots copiar-ne d'altres (racional lineal, racional quadràtic, etc.) adaptant la lògica
+
+    // Nomes per a demo: polinòmica repetida
+    function generatePolynomialFunction2() {
+      return generatePolynomialFunction();
+    }
+
+    // -------------- Generador principal --------------
+    let currentQuestion = null;
+
+    function generateQuestion() {
+      const generators = [
+        generatePolynomialFunction,
+        generateLogarithmicFunction,
+        generatePolynomialFunction2
+      ];
+
+      const chosen = generators[Math.floor(Math.random() * generators.length)];
+      currentQuestion = chosen();
+      displayQuestion();
+    }
+
+    function displayQuestion() {
+      const questionDiv = document.getElementById("question");
+      questionDiv.innerHTML =
+        "<p>$$" + currentQuestion.latex + "$$</p>" +
+        "<p>Quin és el domini d'aquesta funció?</p>";
+
+      let optionsHTML = "";
+      currentQuestion.options.forEach((option, index) => {
+        optionsHTML +=
+          "<div>" +
+          "<input type='radio' name='answer' value='" + index + "' id='option" + index + "'>" +
+          "<label for='option" + index + "'>$$" + option + "$$</label>" +
+          "</div>";
+      });
+
+      document.getElementById("options").innerHTML = optionsHTML;
+      document.getElementById("feedback").innerHTML = "";
+
+      MathJax.typesetPromise([questionDiv, document.getElementById("options")]);
+    }
+
+    function checkAnswer() {
+      const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+      const feedbackDiv = document.getElementById("feedback");
+
+      if (!selectedAnswer) {
+        feedbackDiv.innerHTML = "Si us plau, selecciona una resposta.";
+        MathJax.typesetPromise([feedbackDiv]);
+        return;
+      }
+
+      const isCorrect = parseInt(selectedAnswer.value) === currentQuestion.correct;
+      const message = (isCorrect ? "Correcte!" : "Incorrecte.") + " " + currentQuestion.explanation;
+
+      feedbackDiv.innerHTML =
+        "<div class='" + (isCorrect ? "correct" : "incorrect") + "'>" +
+        message +
+        "</div>";
+
+      MathJax.typesetPromise([feedbackDiv]);
+    }
+
+    // Carrega la primera pregunta
+    generateQuestion();
+  </script>
+</body>
+</html>
+

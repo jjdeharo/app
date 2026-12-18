@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pràctica de Probabilitat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/9.4.4/math.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .option {
+            background-color: #e9ecef;
+        }
+        .option:hover {
+            background-color: #dee2e6;
+        }
+        .check {
+            background-color: #007bff;
+            color: white;
+            margin-top: 10px;
+        }
+        .check:hover {
+            background-color: #0056b3;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .score {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="score">Puntuació: <span id="correct">0</span> correctes - <span id="incorrect">0</span> incorrectes</div>
+        <div id="question" class="question"></div>
+        <div id="feedback" class="feedback" style="display: none;"></div>
+    </div>
+    <footer>
+        <p>Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
+        <p><a href="http://creativecommons.org/licenses/by-sa/4.0/">Aquesta obra està sota una llicència Creative Commons BY-SA</a></p>
+    </footer>
+
+    <script>
+        const questionBank = {
+            definicio: [
+                {
+                    generate: () => {
+                        const daus = [4, 6, 8, 10, 12, 20];
+                        const n = daus[math.randomInt(0, daus.length)];
+                        const k = math.randomInt(1, n);
+                        return {
+                            question: `En un dau de ${n} cares, quina és la probabilitat d'obtenir un número menor o igual que ${k}?`,
+                            correct: math.format(math.fraction(k, n), {fraction: 'ratio'}),
+                            options: [
+                                math.format(math.fraction(k, n), {fraction: 'ratio'}),
+                                math.format(math.fraction(n, k), {fraction: 'ratio'}),
+                                math.format(math.fraction(n-k, n), {fraction: 'ratio'}),
+                                math.format(math.fraction(k, n-k), {fraction: 'ratio'})
+                            ]
+                        };
+                    }
+                },
+                {
+                    generate: () => {
+                        const n = math.randomInt(2, 6);
+                        const total = math.pow(2, n);
+                        const k = math.randomInt(1, total);
+                        return {
+                            question: `En llançar ${n} monedes, quina és la probabilitat d'obtenir exactament ${k} cares?`,
+                            correct: math.format(math.fraction(combinatoria(n, k), total), {fraction: 'ratio'}),
+                            options: [
+                                math.format(math.fraction(combinatoria(n, k), total), {fraction: 'ratio'}),
+                                math.format(math.fraction(k, n), {fraction: 'ratio'}),
+                                math.format(math.fraction(n, k), {fraction: 'ratio'}),
+                                math.format(math.fraction(k, total), {fraction: 'ratio'})
+                            ]
+                        };
+                    }
+                }
+            ],
+            propietats: [
+                {
+                    generate: () => {
+                        const n = 6;
+                        const k1 = math.randomInt(1, n);
+                        const k2 = math.randomInt(1, n);
+                        const p1 = math.fraction(k1, n);
+                        const p2 = math.fraction(k2, n);
+                        return {
+                            question: `Si P(A) = ${math.format(p1, {fraction: 'ratio'})} i P(B) = ${math.format(p2, {fraction: 'ratio'})}, i els esdeveniments són independents, quina és P(A∩B)?`,
+                            correct: math.format(math.multiply(p1, p2), {fraction: 'ratio'}),
+                            options: [
+                                math.format(math.multiply(p1, p2), {fraction: 'ratio'}),
+                                math.format(math.add(p1, p2), {fraction: 'ratio'}),
+                                math.format(math.subtract(1, math.multiply(p1, p2)), {fraction: 'ratio'}),
+                                math.format(math.divide(math.add(p1, p2), 2), {fraction: 'ratio'})
+                            ]
+                        };
+                    }
+                },
+                {
+                    generate: () => {
+                        const n = 6;
+                        const k = math.randomInt(1, n);
+                        const p = math.fraction(k, n);
+                        return {
+                            question: `Si P(A) = ${math.format(p, {fraction: 'ratio'})}, quina és la probabilitat de l'esdeveniment complementari P(A')?`,
+                            correct: math.format(math.subtract(1, p), {fraction: 'ratio'}),
+                            options: [
+                                math.format(math.subtract(1, p), {fraction: 'ratio'}),
+                                math.format(p, {fraction: 'ratio'}),
+                                math.format(math.divide(p, 2), {fraction: 'ratio'}),
+                                math.format(math.multiply(p, 2), {fraction: 'ratio'})
+                            ]
+                        };
+                    }
+                }
+            ],
+            espai_mostral: [
+                {
+                    generate: () => {
+                        const tipus = [
+                            {
+                                nom: "dau de 6 cares",
+                                valors: "{1, 2, 3, 4, 5, 6}"
+                            },
+                            {
+                                nom: "moneda",
+                                valors: "{cara, creu}"
+                            }
+                        ];
+                        const tipus_seleccionat = tipus[math.randomInt(0, tipus.length)];
+                        return {
+                            question: `Quin és l'espai mostral en llançar un ${tipus_seleccionat.nom}?`,
+                            correct: tipus_seleccionat.valors,
+                            options: [
+                                tipus_seleccionat.valors,
+                                "{1, 2, 3}",
+                                "{parell, senar}",
+                                "{alt, baix, mitjà}"
+                            ]
+                        };
+                    }
+                }
+            ]
+        };
+
+        let score = {correct: 0, incorrect: 0};
+        let currentQuestion = null;
+
+        function combinatoria(n, k) {
+            let res = 1;
+            for(let i = 0; i < k; i++) {
+                res *= (n - i);
+                res /= (i + 1);
+            }
+            return res;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuestion() {
+            const categories = Object.keys(questionBank);
+            const category = categories[math.randomInt(0, categories.length)];
+            const questions = questionBank[category];
+            const questionTemplate = questions[math.randomInt(0, questions.length)];
+            currentQuestion = questionTemplate.generate();
+            
+            const questionDiv = document.getElementById('question');
+            const options = shuffleArray([...currentQuestion.options]);
+            const correctIndex = options.indexOf(currentQuestion.correct);
+            
+            questionDiv.innerHTML = `
+                <p>${currentQuestion.question}</p>
+                <div class="options">
+                    ${options.map((option, i) => `
+                        <button class="option" onclick="checkAnswer(${i === correctIndex})">${option}</button>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('feedback').style.display = 'none';
+        }
+
+        function checkAnswer(isCorrect) {
+            const feedbackDiv = document.getElementById('feedback');
+            if (isCorrect) {
+                score.correct++;
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.textContent = 'Correcte!';
+            } else {
+                score.incorrect++;
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.textContent = `Incorrecte. La resposta correcta era ${currentQuestion.correct}`;
+            }
+            feedbackDiv.style.display = 'block';
+            
+            document.getElementById('correct').textContent = score.correct;
+            document.getElementById('incorrect').textContent = score.incorrect;
+            
+            setTimeout(generateQuestion, 2000);
+        }
+
+        generateQuestion();
+    </script>
+</body>
+</html>
