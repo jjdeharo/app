@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="content.css" />
+<link rel="stylesheet" type="text/css" href="nav.css" />
+<meta http-equiv="content-type" content="text/html;  charset=utf-8" />
+<title>Descargar ELP | Botones para las fuentes OpenDyslexic y Atkinson Hyperlegible en eXeLearning </title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<meta name="author" content="Juan José de Haro" />
+<link rel="license" type="text/html" href="http://creativecommons.org/licenses/by-sa/4.0/" />
+<meta name="generator" content="eXeLearning 2.8 - exelearning.net" />
+<!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
+<script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="common_i18n.js"></script>
+<script type="text/javascript" src="common.js"></script>
+<link rel="stylesheet" type="text/css" href="download-package.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/opendyslexic" rel="stylesheet">
+
+<style>
+.font-button {
+  padding: 8px 16px;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 8px;
+  text-align: center;
+  text-decoration: none;
+  background-color: white;
+}
+
+.fontButtonContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* establece el wrap para que los botones se distribuyan en varias líneas */
+  gap: 10px; /* ajusta el espacio entre los botones */
+}
+</style>
+<script>
+  let originalFont;
+  let currentFontSize;
+  let originalFontSize;
+
+  function setFont(font) {
+    document.body.style.fontFamily = font;
+    localStorage.setItem('font', font);
+  }
+
+  function setFontSize(size) {
+    currentFontSize = parseInt(window.getComputedStyle(document.body).getPropertyValue('font-size'));
+    currentFontSize += size;
+    document.body.style.fontSize = currentFontSize + 'px';
+    localStorage.setItem('fontSize', currentFontSize + 'px');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    originalFont = window.getComputedStyle(document.body).getPropertyValue('font-family');
+    localStorage.setItem('originalFont', originalFont);
+    let font = localStorage.getItem('font');
+    if (!font) {
+      font = originalFont;
+    }
+    document.body.style.fontFamily = font;
+   
+    let fontSize = localStorage.getItem('fontSize');
+    if (!fontSize) {
+      originalFontSize = window.getComputedStyle(document.body).getPropertyValue('font-size');
+      localStorage.setItem('originalFontSize', originalFontSize);
+      fontSize = originalFontSize
+    }
+    document.body.style.fontSize = fontSize;
+
+    const fontButtonContainer = document.createElement('div');
+    fontButtonContainer.classList.add('fontButtonContainer'); // utiliza una clase en lugar de los estilos directamente
+    const standardFontButton = document.createElement('a');
+    standardFontButton.classList.add('font-button');
+    standardFontButton.textContent = 'Fuente estándar';
+    standardFontButton.addEventListener('click', () => {
+      setFont(originalFont);
+      fontSize = originalFontSize
+      localStorage.setItem('fontSize', fontSize + 'px');
+      document.body.style.fontSize = localStorage.getItem('originalFontSize')
+    });
+    fontButtonContainer.appendChild(standardFontButton);
+
+    const dyslexicFontButton = document.createElement('a');
+    dyslexicFontButton.classList.add('font-button');
+    dyslexicFontButton.textContent = 'OpenDyslexic';
+    dyslexicFontButton.addEventListener('click', () => setFont('OpenDyslexic'));
+    fontButtonContainer.appendChild(dyslexicFontButton);
+
+    const hyperlegibleFontButton = document.createElement('a');
+    hyperlegibleFontButton.classList.add('font-button');
+    hyperlegibleFontButton.textContent = 'Atkinson Hyperlegible';
+    hyperlegibleFontButton.addEventListener('click', () => setFont('Atkinson Hyperlegible'));
+    fontButtonContainer.appendChild(hyperlegibleFontButton);
+
+    const increaseFontButton = document.createElement('button');
+    
+    increaseFontButton.classList.add('font-button');
+increaseFontButton.textContent = '+';
+increaseFontButton.addEventListener('click', () => setFontSize(3));
+fontButtonContainer.appendChild(increaseFontButton);
+
+const decreaseFontButton = document.createElement('button');
+decreaseFontButton.classList.add('font-button');
+decreaseFontButton.textContent = '-';
+decreaseFontButton.addEventListener('click', () => setFontSize(-3));
+fontButtonContainer.appendChild(decreaseFontButton);
+
+document.body.insertBefore(fontButtonContainer, document.body.firstChild);
+
+const infoLink = document.createElement('a');
+infoLink.textContent = '+Info';
+infoLink.href = 'https://jjdeharo.github.io/app/batexego/';
+infoLink.target = '_blank';
+infoLink.style.marginLeft = '8px';
+infoLink.style.fontSize = '12px';
+fontButtonContainer.appendChild(infoLink);
+});
+</script></head>
+<body class="exe-web-site" id="exe-node-2"><script type="text/javascript">document.body.className+=" js"</script>
+<div id="content">
+<p id="skipNav"><a href="#main" class="sr-av">Saltar la navegación</a></p>
+<header id="header" ><div id="headerContent">Botones para las fuentes OpenDyslexic y Atkinson Hyperlegible en eXeLearning</div></header>
+<nav id="siteNav">
+<ul>
+   <li><a href="index.html" class="daddy main-node">Botones accesibles</a></li>
+   <li><a href="cdigo.html" class="no-ch">Código</a></li>
+   <li id="active"><a href="descargar_elp.html" class="active no-ch">Descargar ELP</a></li>
+</ul>
+</nav>
+<div id='topPagination'>
+<nav class="pagination noprt">
+<a href="cdigo.html" class="prev"><span><span>&laquo; </span>Anterior</span></a>
+</nav>
+</div>
+<div id="main-wrapper">
+<section id="main">
+<header id="nodeDecoration"><h1 id="nodeTitle">Descargar ELP</h1></header>
+<article class="iDevice_wrapper download-packageIdevice em_iDevice" id="id2">
+<div class="iDevice emphasis1">
+<header class="iDevice_header iDevice_header_noIcon"><h1 class="iDeviceTitle">Descargar el fichero fuente</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div class="block iDevice_content" id="ta2_129_2">
+<div class="exe-download-package-instructions"><table class="exe-table"><caption>Información general sobre este recurso educativo</caption>
+<tbody>
+<tr>
+<th>Título</th>
+<td>Fuentes OpenDyslexic y Atkinson Hyperlegible en eXeLearning</td>
+</tr>
+<tr>
+<th>Descripción</th>
+<td>El código proporcionado en esta página cambia la fuente estándar a OpenDyslexic y a Atkinson Hyperlegible con la finalidad de aumentar la accesibilidad del recurso.</td>
+</tr>
+<tr>
+<th>Autoría</th>
+<td>Juan José de Haro</td>
+</tr>
+<tr>
+<th>Licencia</th>
+<td><a class="cc cc-by-sa" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license"><span></span>Creative Commons BY-SA 4.0</a></td>
+</tr>
+<tr>
+<th>DOI</th>
+<td><a href="https://doi.org/10.5281/zenodo.7602659">10.5281/zenodo.7602659</a></td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;">Este contenido fue creado con <a href="http://exelearning.net/">eXeLearning</a>, el editor libre y de fuente abierta diseñado para crear recursos educativos.</p></div><p class="exe-download-package-link"><a href="fuente.elp">Descargar el fichero .elp</a></p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<div id="packageLicense" class="cc cc-by-sa">
+<p><span>Obra publicada con</span> <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Licencia Creative Commons Reconocimiento Compartir igual 4.0</a></p>
+</div>
+</section>
+</div>
+<div id='bottomPagination'>
+<nav class="pagination noprt">
+<a href="cdigo.html" class="prev"><span><span>&laquo; </span>Anterior</span></a>
+</nav>
+</div>
+</div>
+<p id="made-with-eXe"><a href="https://exelearning.net/" target="_blank" rel="noopener"><span>Creat amb eXeLearning<span> (Finestra nova)</span></span></a></p><script type="text/javascript" src="_cedec_js.js"></script></body></html>

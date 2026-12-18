@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="exe_highlighter.css" />
+<link rel="stylesheet" type="text/css" href="content.css" />
+<link rel="stylesheet" type="text/css" href="nav.css" />
+<meta http-equiv="content-type" content="text/html;  charset=utf-8" />
+<title>if...elif...else | Llenguatge de programació Python </title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<meta name="author" content="Juan José de Haro" />
+<link rel="license" type="text/html" href="http://creativecommons.org/licenses/by-sa/4.0/" />
+<meta name="generator" content="eXeLearning 2.9 - exelearning.net" />
+<!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
+<script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="exe_highlighter.js"></script>
+<script type="text/javascript" src="common_i18n.js"></script>
+<script type="text/javascript" src="common.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<script>$exe.options.atools.translator=true</script>
+
+<style>
+/* HACKeXe */
+/* Resaltar el foco */
+
+:focus {
+  outline: 3px solid yellow;
+}
+</style>
+
+<style>
+/* HACKeXe */
+/* Cambia atributos del texto de la página actual en el menú de navegación */
+#siteNav .current-page-parent,
+#siteNav .active{
+	color:#00aa89;
+	text-decoration:underline;
+    font-weight: bold;
+}
+</style>
+</head>
+<body class="exe-web-site exe-search-bar exe-auto-math exe-atools" id="exe-node-30"><script type="text/javascript">document.body.className+=" js"</script>
+<div id="content">
+<p id="skipNav"><a href="#main" class="sr-av">Omet navegació</a></p>
+<header id="header" ><div id="headerContent">Llenguatge de programació Python</div></header>
+<nav id="siteNav">
+<ul>
+   <li><a href="index.html" class="daddy main-node">Llenguatge de programació Python</a></li>
+   <li><a href="0_replit.html" class="no-ch">0. repl.it</a></li>
+   <li><a href="1_introducci.html" class="daddy">1. Introducció</a>
+   <ul class="other-section">
+      <li><a href="e01_primer_programa.html" class="no-ch">E01: Primer programa</a></li>
+      <li><a href="e02_print.html" class="no-ch">E02: print</a></li>
+      <li><a href="p01_operacions.html" class="no-ch">P01: Operacions</a></li>
+      <li><a href="e03_ms_print.html" class="no-ch">E03: més print</a></li>
+      <li><a href="p02_la_gallina.html" class="no-ch">P02: La gallina</a></li>
+      <li><a href="e04_input.html" class="no-ch">E04: input</a></li>
+      <li><a href="p03_pas_i_capital.html" class="no-ch">P03: País i capital</a></li>
+      <li><a href="e05_int_i_float.html" class="no-ch">E05: int i float</a></li>
+      <li><a href="p04_divisi.html" class="no-ch">P04: Divisió</a></li>
+      <li><a href="e06_float.html" class="no-ch">E06: float</a></li>
+      <li><a href="p05_triple_producte.html" class="no-ch">P05: Triple producte</a></li>
+      <li><a href="p06_potncia.html" class="no-ch">P06: Potència</a></li>
+      <li><a href="p07_el_problema_dels_3_cubs.html" class="no-ch">P07. El problema dels 3 cubs</a></li>
+   </ul>
+   </li>
+   <li><a href="2_funcions_i.html" class="daddy">2. Funcions (I)</a>
+   <ul class="other-section">
+      <li><a href="e201_funci_sense_parmetres.html" class="no-ch">E201: Funció sense paràmetres</a></li>
+      <li><a href="e202_funci_amb_parmetres.html" class="no-ch">E202: Funció amb paràmetres</a></li>
+      <li><a href="e203_funci_amb_parmetre_que_torna_un_valor.html" class="no-ch">E203: Funció amb paràmetre que torna un valor</a></li>
+      <li><a href="e204_funci_amb_2_parmetres.html" class="no-ch">E204: Funció amb 2 paràmetres</a></li>
+      <li><a href="e205_volum_del_cilindre.html" class="no-ch">E205: Volum del cilindre</a></li>
+      <li><a href="p202_superfcie_triangle.html" class="no-ch">P202: Superfície triangle</a></li>
+      <li><a href="p203_superfcie_i_permetre_del_cercle.html" class="no-ch">P203: Superfície i perímetre del cercle</a></li>
+      <li><a href="p204_conversi_graus.html" class="no-ch">P204: Conversió graus</a></li>
+   </ul>
+   </li>
+   <li><a href="3_funcions_ii.html" class="daddy">3. Funcions (II)</a>
+   <ul class="other-section">
+      <li><a href="e301_equaci_de_2n_grau.html" class="no-ch">E301: Equació de 2n grau</a></li>
+      <li><a href="e302_parbola.html" class="no-ch">E302: Paràbola</a></li>
+      <li><a href="p301_arrel_quadrada.html" class="no-ch">P301: Arrel quadrada</a></li>
+      <li><a href="p302_hipotenusa.html" class="no-ch">P302: Hipotenusa</a></li>
+      <li><a href="el_repte_triangle.html" class="daddy">EL REPTE: Triangle</a>
+      <ul class="other-section">
+         <li><a href="pseudocodi_del_repte.html" class="no-ch">Pseudocodi del repte</a></li>
+      </ul>
+      </li>
+   </ul>
+   </li>
+   <li><a href="4_estructures_de_control.html" class="daddy">4. Estructures de control</a>
+   <ul class="other-section">
+      <li><a href="operadors_de_comparaci.html" class="no-ch">Operadors de comparació</a></li>
+      <li><a href="avaluaci_condicional__ifelifelse.html" class="daddy">Avaluació condicional - if...elif...else</a>
+      <ul class="other-section">
+         <li><a href="e401_versi_inicial.html" class="no-ch">E401 (versió inicial)</a></li>
+         <li><a href="e401_continuaci.html" class="no-ch">E401 (continuació)</a></li>
+         <li><a href="e401_versi_final.html" class="no-ch">E401 (versió final)</a></li>
+         <li><a href="e402_equaci_de_2n_grau.html" class="no-ch">E402: Equació de 2n grau</a></li>
+         <li><a href="p401_quadrat_i_20.html" class="no-ch">P401: Quadrat i 20</a></li>
+         <li><a href="p402_arrel_quadrada_sense_negatius.html" class="no-ch">P402: Arrel quadrada sense negatius</a></li>
+         <li><a href="p403_nom_o_cognom.html" class="no-ch">P403: Nom o cognom</a></li>
+         <li><a href="e403_esquirol_gos_o_peix.html" class="no-ch">E403: Esquirol, gos o peix</a></li>
+         <li><a href="p404_endevinar_4_objectes.html" class="no-ch">P404: Endevinar 4 objectes</a></li>
+         <li><a href="operadors_lgics.html" class="no-ch">Operadors lògics</a></li>
+         <li><a href="e404_1_a_5.html" class="no-ch">E404: 1 a 5</a></li>
+         <li><a href="e405_minicalculadora.html" class="no-ch">E405. Minicalculadora</a></li>
+         <li><a href="p405_calculadora.html" class="no-ch">P405. Calculadora</a></li>
+      </ul>
+      </li>
+      <li><a href="bucles.html" class="daddy">Bucles</a>
+      <ul class="other-section">
+         <li><a href="e501_escriure_nmeros.html" class="no-ch">E501: escriure números</a></li>
+         <li><a href="e502_sumar_nmeros.html" class="no-ch">E502: Sumar números</a></li>
+         <li><a href="p501_sumar_nmeros_ii.html" class="no-ch">P501: Sumar números II</a></li>
+         <li><a href="p502_factorial.html" class="no-ch">P502: Factorial</a></li>
+         <li><a href="p503_nombres_harmnics.html" class="no-ch">P503: Nombres harmònics</a></li>
+         <li><a href="p504_nmeros_de_fibonacci.html" class="no-ch">P504: Números de Fibonacci</a></li>
+         <li><a href="e503_s_primer_aquest_nmero.html" class="no-ch">E503: És primer aquest número?</a></li>
+         <li><a href="p505_trobar_nombres_primers.html" class="no-ch">P505: Trobar nombres primers</a></li>
+         <li><a href="e504_suma_fins_a_escriure_punt.html" class="no-ch">E504: Suma fins a escriure punt</a></li>
+      </ul>
+      </li>
+   </ul>
+   </li>
+   <li><a href="projecte_final.html" class="daddy">Projecte final</a>
+   <ul class="other-section">
+      <li><a href="el_misteri_dels_anys_de_trasps.html" class="no-ch">El misteri dels anys de traspàs</a></li>
+      <li><a href="convertidor_dunitats.html" class="no-ch">Convertidor d'unitats</a></li>
+      <li><a href="geometria_en_acci.html" class="no-ch">Geometria en acció</a></li>
+      <li><a href="ests_al_teu_pes_ideal.html" class="no-ch">Estàs al teu pes ideal?</a></li>
+      <li><a href="coneix_ms_sobre_els_teus_planetes_preferits.html" class="no-ch">Coneix més sobre els teus planetes preferits</a></li>
+      <li><a href="el_nmero_mgic.html" class="no-ch">El número màgic</a></li>
+      <li><a href="la_aventura_del_trueque.html" class="no-ch">La Aventura del Trueque</a></li>
+      <li><a href="la_caixa_dels_desitjos.html" class="no-ch">La caixa dels desitjos</a></li>
+   </ul>
+   </li>
+   <li class="current-page-parent"><a href="resum_dinstruccions.html" class="current-page-parent daddy">Resum d'instruccions</a>
+   <ul>
+      <li><a href="def.html" class="no-ch">def</a></li>
+      <li><a href="float.html" class="no-ch">float</a></li>
+      <li id="active"><a href="ifelifelse.html" class="active no-ch">if...elif...else</a></li>
+      <li><a href="input.html" class="no-ch">input</a></li>
+      <li><a href="int.html" class="no-ch">int</a></li>
+      <li><a href="print.html" class="no-ch">print</a></li>
+      <li><a href="return.html" class="no-ch">return</a></li>
+      <li><a href="sqrt.html" class="no-ch">sqrt</a></li>
+   </ul>
+   </li>
+   <li><a href="crdits_i_descrrega.html" class="no-ch">Crèdits i descàrrega</a></li>
+</ul>
+</nav>
+<div id='topPagination'>
+<nav class="pagination noprt">
+<a href="float.html" class="prev"><span><span>&laquo; </span>Anterior</span></a> <span class="sep">| </span><span class="page-counter">Pàgina  <strong>71</strong> de <strong>77</strong></span> <span class="sep">| </span><a href="input.html" class="next"><span>Següent<span> &raquo;</span></span></a>
+</nav>
+</div>
+<div id="main-wrapper">
+<section id="main">
+<header id="nodeDecoration"><h1 id="nodeTitle">if...elif...else</h1></header>
+<article class="iDevice_wrapper FreeTextIdevice" id="id44">
+<div class="iDevice emphasis0">
+<div id="ta44_85" class="block iDevice_content">
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Permet executar una part del codi o una altra segons si es compleixen determinades condicions. Les condicions solen ser comparacions del tipus  </span></span><span style="font-family: terminal, monaco, monospace; color: #ffffff; background-color: #333333;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">x == 0</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> , </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">x &gt; 10</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> , etc. Pots consultar els </span></span><a href="operadors_de_comparaci.html"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">operadors de comparació</span></span></a><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> .</span></span></p>
+<h2><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Cas 1: if</span></span></h2>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Si es compleix la condició s'executa el codi que hi ha sota l'if, si no es compleix, no farà res.</span></span></p>
+<div class="pre-code">
+<div>
+<pre><code>if condición:<span style=""></span>
+  Instrucciones si la condición es verdadera</code></pre>
+</div>
+</div>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">En aquest exemple, només si l'usuari escriu una "s", el programa imprimirà un missatge:</span></span></p>
+<div class="highlighted-code code-style-2 language-python">
+<pre><code>x = input("¿Quieres salir? (s/n): ")<span style=""></span>
+<span style=""></span>
+if x == 's':<span style=""></span>
+  print("De acuerdo, hasta otro día")</code></pre>
+</div>
+<h2><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Cas 2: if ... else</span></span></h2>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">En aquest cas si es compleix la condició de l' </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">if</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> es farà el que hi ha just a sota de l' </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">if</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">  i si no es compleix, n'hi ha de sota </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">else</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> .</span></span></p>
+<div class="pre-code">
+<div>
+<pre><code>if condición:<span style=""></span>
+  Instrucciones si la condición es verdadera<span style=""></span>
+else:<span style=""></span>
+  Instrucciones si la condición es falsa</code></pre>
+</div>
+</div>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">En aquest exemple, si l'usuari respon 's' s'escriu una frase, si escriu una altra cosa s'imprimeix una altra frase diferent</span></span></p>
+<div class="highlighted-code code-style-2 language-python">
+<div>
+<pre><code>x = input("¿Quieres salir? (s/n): ")<span style=""></span>
+<span style=""></span>
+if x == 's':<span style=""></span>
+  print("De acuerdo, hasta otro día")<span style=""></span>
+else:<span style=""></span>
+  print("Si no quieres salir, nos quedamos")</code></pre>
+</div>
+</div>
+<h2><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Cas 3: if ... elif ... else</span></span></h2>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">Aquest és el cas més complet ja que consta de diversos  </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">if</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">  suplementaris entre l'  </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">if</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">  inicial i l' </span></span><span style="color: #ffffff; background-color: #333333; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">else</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> final, són els </span></span><span style="background-color: #333333; color: #ffffff; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">elif</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;"> . És possible ometre l'  </span></span><span style="color: #ffffff; background-color: #333333; font-family: terminal, monaco, monospace;"><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">else</span></span></span><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">  final.</span></span></p>
+<div class="pre-code">
+<div>
+<pre><code>if condición_1:<span style=""></span>
+  Instrucciones si la condición_1 es verdadera<span style=""></span>
+elif condición_2:<span style=""></span>
+  Instrucciones si la condición_2 es verdadera<span style=""></span>
+elif condición_3:<span style=""></span>
+  Instrucciones si la condición_3 es verdadera<span style=""></span>
+...<span style=""></span>
+else:<span style=""></span>
+  Instrucciones si todas las condiciones anteriores son falsas.</code></pre>
+</div>
+</div>
+<p><span style="vertical-align: inherit;"><span style="vertical-align: inherit;">En aquest exemple, si l'usuari respon 's' s'imprimeix una frase, si respon 'n' se n'imprimeix una altra i si respon qualsevol altra lletra se n'imprimeix una altra de diferent.</span></span></p>
+<div class="highlighted-code code-style-2 language-python">
+<div>
+<pre><code>x = input("¿Quieres salir? (s/n): ")<span style=""></span>
+<span style=""></span>
+if x == 's':<span style=""></span>
+  print("De acuerdo, hasta otro día")<span style=""></span>
+elif x == 'n':<span style=""></span>
+  print("Si no quieres salir, nos quedamos")<span style=""></span>
+else:<span style=""></span>
+  print("Te has equivocado, tenías que responder s/n")</code></pre>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+</article>
+<div id="packageLicense" class="cc cc-by-sa">
+<p><span>Llicenciat sota la </span> <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Llicència Creative Commons Reconeixement CompartirIgual 4.0</a></p>
+</div>
+</section>
+</div>
+<div id='bottomPagination'>
+<nav class="pagination noprt">
+<a href="float.html" class="prev"><span><span>&laquo; </span>Anterior</span></a> <span class="sep">| </span><span class="page-counter">Pàgina  <strong>71</strong> de <strong>77</strong></span> <span class="sep">| </span><a href="input.html" class="next"><span>Següent<span> &raquo;</span></span></a>
+</nav>
+</div>
+<footer id="siteFooter">
+<a href="https://es.unesco.org/themes/tic-educacion/rea" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/REA_Logo_sp.png" alt="OER Logo.svg" width="160" style="display: block; margin-left: auto; margin-right: auto;" /></a>
+<script>
+
+// HACKeXe - Añade '+' al principio del título de las páginas que tienen
+// subpáginas en el menú de navegación y '-' cuando ya están desplegadas.
+// v2
+// Basado en un script de I. Gros.
+
+$(function() {
+    // Función para actualizar el símbolo de todos los enlaces 'daddy' excepto el primero
+    function updateSymbols() {
+        // Primero remueve todos los símbolos previamente añadidos para empezar de cero
+        $("#siteNav a.daddy span.symbol").remove();
+
+        // Añade o actualiza el símbolo solo si el enlace no es el primer enlace del menú principal
+        $("#siteNav > ul > li:not(:first-child) a.daddy").each(function() {
+            var e = $(this);
+            var symbol = e.next("ul").is(":visible") ? "-" : "+";
+            e.prepend('<span class="symbol">' + symbol + ' </span>');
+        });
+    }
+
+    // Inicializa los símbolos en la carga de la página
+    updateSymbols();
+
+    // Manejador de evento al hacer clic para expandir/colapsar el menú
+    // y actualizar los símbolos según corresponda
+    $("#siteNav a.daddy").click(function(event) {
+        // Evita que el evento se propague si es necesario
+        event.stopPropagation();
+
+        // Actualizar los símbolos después de expandir/colapsar
+        updateSymbols();
+    });
+
+});
+</script>
+
+
+</footer></div>
+<p id="made-with-eXe"><a href="https://exelearning.net/" target="_blank" rel="noopener"><span>Creat amb eXeLearning<span> (Finestra nova)</span></span></a></p><script type="text/javascript" src="_cedec_js.js"></script></body></html>

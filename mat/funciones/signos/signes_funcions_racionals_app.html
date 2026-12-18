@@ -84,7 +84,7 @@
   </div>
 
   <div class="footer">
-    <p id="footer-line1"><a href="https://bilateria.org"></a></p>
+    <p id="footer-line1"><a href="https://jjdeharo.github.io/"></a></p>
     <p id="footer-line2"></p>
   </div>
 
@@ -103,6 +103,8 @@
         noXIntersections: "No hi ha punts de tall amb l'eix X",
         step3: "3. Asímptotes:",
         vertical: "• Vertical: x = ",
+        noVertical: "• No n'hi ha de verticals",
+        evitable: "• Discontinuïtat evitable (no és asímptota): x = ",
         step4: "4. Signes en els intervals:",
         positive: "Positiva en",
         negative: "Negativa en",
@@ -121,6 +123,8 @@
         noXIntersections: "No hay puntos de corte con el eje X",
         step3: "3. Asíntotas:",
         vertical: "• Vertical: x = ",
+        noVertical: "• No hay verticales",
+        evitable: "• Discontinuidad evitable (no es asíntota): x = ",
         step4: "4. Signos en los intervalos:",
         positive: "Positiva en",
         negative: "Negativa en",
@@ -171,51 +175,40 @@
 
     let funcionActual;
 
-    function generarPolinomio(grado) {
-      let coeficientes = [];
+    const entero = () => Math.floor(Math.random() * 5) - 2; // de -2 a 2
+
+    // Coeficientes de mayor a menor grado
+    const evaluar = (coefs, x) => coefs.reduce((s, c) => s * x + c, 0);
+
+    function escribir(coefs) {
       let latex = '';
+      coefs.forEach((c, i) => {
+        const grado = coefs.length - 1 - i;
+        if (c === 0) return;
+        latex += c < 0 ? '-' : latex ? '+' : '';
+        if (Math.abs(c) !== 1 || grado === 0) latex += Math.abs(c);
+        if (grado > 0) latex += grado > 1 ? `x^${grado}` : 'x';
+      });
+      return latex || '0';
+    }
+
+    function generarPolinomio(grado) {
+      let coeficientes;
       let raices = [];
-      
       if (grado === 0) {
-        const a = Math.floor(Math.random() * 5) - 2;
-        coeficientes = [a];
-        latex = a.toString();
-        raices = [];
+        coeficientes = [entero() || 1];
       } else if (grado === 1) {
-        const a = Math.floor(Math.random() * 4) - 2;
+        const a = Math.floor(Math.random() * 4) - 2 || 1;
         const b = Math.floor(Math.random() * 4) - 2;
-        let coefA = a === 0 ? 1 : a;
-        coeficientes = [coefA, b];
-        latex = `${coefA === 1 ? '' : coefA === -1 ? '-' : coefA}x ${b >= 0 ? '+' + b : b}`;
-        raices = [-b/coefA];
-      } else if (grado === 2) {
+        coeficientes = [a, b];
+        raices = [-b / a || 0];
+      } else {
         const a = Math.floor(Math.random() * 2) + 1;
-        const r1 = Math.floor(Math.random() * 5) - 2;
-        const r2 = Math.floor(Math.random() * 5) - 2;
-        const b = -(r1 + r2) * a;
-        const c = r1 * r2 * a;
-        coeficientes = [a, b, c];
-        latex = `${a === 1 ? '' : a}x^2 ${b >= 0 ? '+' + b : b}x ${c >= 0 ? '+' + c : c}`;
-        raices = [r1, r2].sort((a, b) => a - b);
-      } else if (grado === 3) {
-        const a = Math.floor(Math.random() * 2) + 1;
-        const r1 = Math.floor(Math.random() * 5) - 2;
-        const r2 = Math.floor(Math.random() * 5) - 2;
-        const r3 = Math.floor(Math.random() * 5) - 2;
-        const b = -a * (r1 + r2 + r3);
-        const c = a * (r1*r2 + r2*r3 + r1*r3);
-        const d = -a * r1 * r2 * r3;
-        coeficientes = [a, b, c, d];
-        latex = `${a === 1 ? '' : a}x^3 ${b >= 0 ? '+' + b : b}x^2 ${c >= 0 ? '+' + c : c}x ${d >= 0 ? '+' + d : d}`;
-        raices = [r1, r2, r3].sort((a, b) => a - b);
+        raices = Array.from({ length: grado }, entero).sort((x, y) => x - y);
+        // Se multiplican los factores (x - r)
+        coeficientes = raices.reduce((p, r) => [...p, 0].map((c, i) => c - (i ? r * p[i - 1] : 0)), [a]);
       }
-      
-      return {
-        coeficientes: coeficientes,
-        latex: latex,
-        raices: raices,
-        grado: grado
-      };
+      return { coeficientes, latex: escribir(coeficientes), raices };
     }
 
     function generarFuncionRacional() {
@@ -224,39 +217,34 @@
       const numerador = generarPolinomio(gradoNumerador);
       const denominador = generarPolinomio(gradoDenominador);
       
+      const veces = (raices, x) => raices.filter((r) => r === x).length;
+      const unicas = (raices) => [...new Set(raices)].sort((x, y) => x - y);
+      const excluidos = unicas(denominador.raices);
+      // Si el factor también está en el numerador al menos las mismas veces, se simplifica y no hay asíntota
+      const evitables = excluidos.filter((x) => veces(numerador.raices, x) >= veces(denominador.raices, x));
+
       return {
         latex: `\\frac{${numerador.latex}}{${denominador.latex}}`,
-        numeradorRaices: numerador.raices,
-        numeradorGrado: gradoNumerador,
-        denominadorRaices: denominador.raices,
-        denominadorGrado: gradoDenominador,
-        coeficienteNumerador: numerador.coeficientes[0],
-        coeficienteDenominador: denominador.coeficientes[0]
+        numerador: numerador.coeficientes,
+        denominador: denominador.coeficientes,
+        excluidos,
+        evitables,
+        asintotas: excluidos.filter((x) => !evitables.includes(x)),
+        cortes: unicas(numerador.raices).filter((x) => !excluidos.includes(x))
       };
     }
 
+    // El signo de cada intervalo se mira evaluando la función en un punto de dentro
     function calcularSignos(funcion) {
-      const puntosCorte = [...new Set([...funcion.numeradorRaices, ...funcion.denominadorRaices])].sort((a, b) => a - b);
-      let signos = [];
-      let signoInicial = Math.sign(funcion.coeficienteNumerador * funcion.coeficienteDenominador);
-      
-      for (let i = 0; i <= puntosCorte.length; i++) {
-        let signoActual = signoInicial;
-        for (let j = 0; j < i; j++) {
-          if (funcion.numeradorRaices.includes(puntosCorte[j])) {
-            signoActual *= -1;
-          }
-          if (funcion.denominadorRaices.includes(puntosCorte[j])) {
-            signoActual *= -1;
-          }
-        }
-        signos.push(signoActual);
+      const puntos = [...funcion.cortes, ...funcion.excluidos].sort((a, b) => a - b);
+      const signos = [];
+      for (let i = 0; i <= puntos.length; i++) {
+        const x = i === 0 ? puntos[0] - 1
+          : i === puntos.length ? puntos[i - 1] + 1
+          : (puntos[i - 1] + puntos[i]) / 2;
+        signos.push(Math.sign(evaluar(funcion.numerador, x) * evaluar(funcion.denominador, x)));
       }
-      
-      return {
-        puntos: puntosCorte,
-        signos: signos
-      };
+      return { puntos, signos };
     }
 
     function mostrarSolucion() {
@@ -266,18 +254,23 @@
       
       let pasosHTML = '';
       // Pas 1: Dominio
-      pasosHTML += `<div class="paso">${translations[currentLang].step1} \\(\\mathbb{R} \\setminus \\{${funcionActual.denominadorRaices.join(', ')}\\}\\)</div>`;
+      pasosHTML += `<div class="paso">${translations[currentLang].step1} \\(\\mathbb{R} \\setminus \\{${funcionActual.excluidos.join(', ')}\\}\\)</div>`;
       
       // Pas 2: Punts de tall amb l'eix X / Puntos de corte
-      if (funcionActual.numeradorRaices.length > 0) {
-        pasosHTML += `<div class="paso">${translations[currentLang].step2} ${translations[currentLang].xIntersections || "x = "}${funcionActual.numeradorRaices.join(', x = ')}</div>`;
+      if (funcionActual.cortes.length > 0) {
+        pasosHTML += `<div class="paso">${translations[currentLang].step2} ${translations[currentLang].xIntersections || "x = "}${funcionActual.cortes.join(', x = ')}</div>`;
       } else {
         pasosHTML += `<div class="paso">${translations[currentLang].step2} ${translations[currentLang].noXIntersections}</div>`;
       }
       
       // Pas 3: Asímptotes / Asíntotas
       pasosHTML += `<div class="paso">${translations[currentLang].step3}</div>`;
-      pasosHTML += `<div class="paso">${translations[currentLang].vertical}${funcionActual.denominadorRaices.join(', x = ')}</div>`;
+      pasosHTML += `<div class="paso">${funcionActual.asintotas.length
+        ? translations[currentLang].vertical + funcionActual.asintotas.join(', x = ')
+        : translations[currentLang].noVertical}</div>`;
+      if (funcionActual.evitables.length) {
+        pasosHTML += `<div class="paso">${translations[currentLang].evitable}${funcionActual.evitables.join(', x = ')}</div>`;
+      }
       
       // Pas 4: Signes en els intervals / Signos en los intervalos
       pasosHTML += `<div class="paso">${translations[currentLang].step4}</div>`;

@@ -83,7 +83,7 @@
     </div>
     
     <div id="credits" class="credits">
-        <p>Aplicación hecha por <a href="https://bilateria.org">Juan José de Haro</a></p>
+        <p>Aplicación hecha por <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
         <p>Esta obra está bajo una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">licencia Creative Commons BY-SA</a></p>
     </div>
 
@@ -156,7 +156,7 @@
             
             // Actualizar créditos
             document.getElementById('credits').innerHTML = `
-                <p>${translations[lang]['credits']} <a href="https://bilateria.org">Juan José de Haro</a></p>
+                <p>${translations[lang]['credits']} <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
                 <p>${translations[lang]['license']} <a href="${translations[lang]['licenseUrl']}">${translations[lang]['licenseText']}</a></p>
             `;
             
@@ -240,6 +240,8 @@
             for (let i = 0; i < maxLength; i++) {
                 numerador[i] = (uPrimaV[i] || 0) - (uVPrima[i] || 0);
             }
+            // Treu els termes de més grau que s'han anul·lat: el grau ha de ser el real
+            while (numerador.length > 1 && numerador[numerador.length - 1] === 0) numerador.pop();
             
             // Calcula v^2
             let denominador = [];
@@ -279,32 +281,30 @@
             return avaluaFuncio(x, derivada.numerador, derivada.denominador);
         }
 
+        // Punts on la derivada s'anul·la (arrels del numerador de la derivada)
+        function puntsCritics(numCoef, denCoef) {
+            return trobaArrels(calculaDerivadaRacional(numCoef, denCoef).numerador);
+        }
+
         function calculaIntervals(numCoef, denCoef) {
-            // Troba les asímptotes verticals (arrels del denominador)
-            const asimptotes = trobaArrels(denCoef).map(x => Number(x.toFixed(2)));
+            // Els intervals es tallen a les asímptotes verticals i als punts crítics
+            const asimptotes = trobaArrels(denCoef);
+            const punts = [-Infinity, ...[...asimptotes, ...puntsCritics(numCoef, denCoef)].sort((a, b) => a - b), Infinity];
+            const dos = (x) => Number.isFinite(x) ? Number(x.toFixed(2)) : x < 0 ? '-∞' : '+∞';
             
-            // Ordena les asímptotes i afegeix ±∞
-            const punts = [-Infinity, ...asimptotes, Infinity];
-            
+            // Avalua el signe de la derivada en un punt de dins de cada interval
             let intervals = [];
-            
-            // Avalua el signe de la derivada en cada interval
             for (let i = 0; i < punts.length - 1; i++) {
-                const x = asimptotes[i] || 0;
-                const xMig = asimptotes[i] ? x + 0.1 : 0;
-                
-                const derivada = avaluaDerivadaRacional(xMig, numCoef, denCoef);
-                const creix = derivada > 0;
-                
+                const [x1, x2] = [punts[i], punts[i + 1]];
+                const x = Number.isFinite(x1) && Number.isFinite(x2) ? (x1 + x2) / 2
+                    : Number.isFinite(x1) ? x1 + 1 : Number.isFinite(x2) ? x2 - 1 : 0;
                 intervals.push({
-                    interval: `(${punts[i] === -Infinity ? '-∞' : punts[i]},${punts[i+1] === Infinity ? '+∞' : punts[i+1]})`,
-                    tipus: creix ? 
-                        translations[currentLang]['growing'] : 
-                        translations[currentLang]['decreasing']
+                    interval: `(${dos(x1)},${dos(x2)})`,
+                    tipus: translations[currentLang][avaluaDerivadaRacional(x, numCoef, denCoef) > 0 ? 'growing' : 'decreasing']
                 });
             }
             
-            return { intervals, asimptotes };
+            return { intervals, asimptotes: asimptotes.map(dos) };
         }
 
         function agrupaIntervals(intervals) {
@@ -334,12 +334,18 @@
             const grauNum = generaGrau();
             const grauDen = generaGrau();
             
-            let numCoef = Array(grauNum + 1).fill(0).map(generaCoeficient);
-            let denCoef = Array(grauDen + 1).fill(0).map(generaCoeficient);
-            
-            // Assegura que el coeficient principal no sigui zero
-            while (numCoef[grauNum] === 0) numCoef[grauNum] = generaCoeficient();
-            while (denCoef[grauDen] === 0) denCoef[grauDen] = generaCoeficient();
+            let numCoef, denCoef;
+            do {
+                numCoef = Array(grauNum + 1).fill(0).map(generaCoeficient);
+                denCoef = Array(grauDen + 1).fill(0).map(generaCoeficient);
+                
+                // Assegura que el coeficient principal no sigui zero
+                while (numCoef[grauNum] === 0) numCoef[grauNum] = generaCoeficient();
+                while (denCoef[grauDen] === 0) denCoef[grauDen] = generaCoeficient();
+                
+                // Descarta les fraccions que se simplifiquen i les que són constants
+            } while (trobaArrels(denCoef).some(x => Math.abs(numCoef.reduce((s, c, i) => s + c * Math.pow(x, i), 0)) < 1e-9) ||
+                calculaDerivadaRacional(numCoef, denCoef).numerador.every(c => c === 0));
 
             const latexNum = generaFuncioLatex(numCoef);
             const latexDen = generaFuncioLatex(denCoef);
@@ -353,10 +359,9 @@
             const latexDerDen = generaFuncioLatex(derivada.denominador);
 
             // Calcula els extrems locals (arrels del numerador de la derivada)
-            const extrems = trobaArrels(derivada.numerador).filter(x => {
-                const denValor = derivada.denominador.reduce((sum, coef, i) => sum + coef * Math.pow(x, i), 0);
-                return Math.abs(denValor) > 1e-10;  // Comprova que no sigui també arrel del denominador
-            });
+            // Només són extrems si la derivada hi canvia de signe: una arrel doble no ho és
+            const critics = puntsCritics(numCoef, denCoef);
+            const extrems = critics.length === 1 && derivada.numerador.length === 3 ? [] : critics;
 
             document.getElementById('funcio').innerHTML = `
                 <h2>${translations[currentLang]['function']}</h2>

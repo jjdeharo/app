@@ -80,7 +80,7 @@
     </div>
     
     <div id="credits" class="credits">
-        <p>Aplicación hecha por <a href="https://bilateria.org">Juan José de Haro</a></p>
+        <p>Aplicación hecha por <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
         <p>Esta obra está bajo una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">licencia Creative Commons BY-SA</a></p>
     </div>
 
@@ -141,7 +141,7 @@
             
             // Actualizar créditos
             document.getElementById('credits').innerHTML = `
-                <p>${translations[lang]['credits']} <a href="https://bilateria.org">Juan José de Haro</a></p>
+                <p>${translations[lang]['credits']} <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
                 <p>${translations[lang]['license']} <a href="${translations[lang]['licenseUrl']}">${translations[lang]['licenseText']}</a></p>
             `;
             
@@ -180,7 +180,7 @@
             } else if (b < 1) {
                 latex += `\\left(\\frac{1}{${Math.round(1/b)}}\\right)^x`;
             } else {
-                latex += `${b}^x`;
+                latex += `${Math.abs(a) === 1 ? '' : '\\cdot '}${b}^x`;
             }
             
             // Término independiente c
@@ -195,7 +195,7 @@
             let latex = '';
             
             if (b === Math.E) {
-                latex = a !== 1 ? `${a}e^x` : 'e^x';
+                latex = `${a === 1 ? '' : a === -1 ? '-' : a}e^x`;
             } else if (b < 1) {
                 const ln = Math.log(b);
                 latex = `${(a * ln).toFixed(2)} \\cdot \\left(\\frac{1}{${Math.round(1/b)}}\\right)^x`;

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" type="text/css" href="base.css" />
+<link rel="stylesheet" type="text/css" href="content.css" />
+<link rel="stylesheet" type="text/css" href="nav.css" />
+<meta http-equiv="content-type" content="text/html;  charset=utf-8" />
+<title>Motor MathJax en eXe | Fórmulas matemáticas con \( \LaTeX \). Fundamentos básicos y su uso con eXeLearning </title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<meta name="author" content="Juan José de Haro" />
+<link rel="license" type="text/html" href="http://creativecommons.org/licenses/by-sa/4.0/" />
+<meta name="generator" content="eXeLearning 2.7 - exelearning.net" />
+<!--[if lt IE 9]><script type="text/javascript" src="exe_html5.js"></script><![endif]-->
+<script type="text/javascript" src="exe_jquery.js"></script>
+<script type="text/javascript" src="common_i18n.js"></script>
+<script type="text/javascript" src="common.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+window.MathJax = {
+  tex: {
+    tags: "ams",
+    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    processEscapes: true
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+<script type="text/javascript" async
+     src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+     </script>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script></head>
+<body class="exe-web-site exe-search-bar" id="exe-node-1"><script type="text/javascript">document.body.className+=" js"</script>
+<div id="content">
+<p id="skipNav"><a href="#main" class="sr-av">Saltar la navegación</a></p>
+<header id="header" ><div id="headerContent">Fórmulas matemáticas con \( \LaTeX \). Fundamentos básicos y su uso con eXeLearning</div></header>
+<nav id="siteNav">
+<ul>
+   <li><a href="index.html" class="daddy main-node">Fórmulas con LaTeX</a></li>
+   <li class="current-page-parent"><a href="exelearning.html" class="current-page-parent daddy">eXeLearning</a>
+   <ul>
+      <li><a href="introduccin.html" class="no-ch">Introducción</a></li>
+      <li><a href="dnde_se_escriben_las_frmulas_en_exe.html" class="no-ch">¿Dónde se escriben las fórmulas en eXe?</a></li>
+      <li><a href="qu_es_mathjax.html" class="no-ch">Qué es MathJax</a></li>
+      <li id="active"><a href="motor_mathjax_en_exe.html" class="active no-ch">Motor MathJax en eXe</a></li>
+      <li><a href="grficos_matemticos_en_exe.html" class="no-ch">Gráficos matemáticos en eXe</a></li>
+      <li><a href="frmulas_de_libreoffice_en_exelearning.html" class="no-ch">Fórmulas de LibreOffice en eXeLearning</a></li>
+   </ul>
+   </li>
+   <li><a href="escritura_de_frmulas.html" class="daddy">Escritura de fórmulas</a>
+   <ul class="other-section">
+      <li><a href="primeras_frmulas.html" class="no-ch">Primeras fórmulas</a></li>
+      <li><a href="delimitadores.html" class="no-ch">Delimitadores</a></li>
+      <li><a href="arrays_matrices_sistemas_y_tablas.html" class="no-ch">Arrays, matrices, sistemas y tablas</a></li>
+      <li><a href="numerar_ecuaciones.html" class="no-ch">Numerar ecuaciones</a></li>
+      <li><a href="texto_y_color_en_las_frmulas.html" class="no-ch">Texto y color en las fórmulas</a></li>
+      <li><a href="smbolos_y_funciones_matemticas.html" class="daddy">Símbolos y funciones matemáticas</a>
+      <ul class="other-section">
+         <li><a href="relaciones.html" class="no-ch">Relaciones</a></li>
+         <li><a href="tipografa.html" class="no-ch">Tipografía</a></li>
+         <li><a href="smbolos.html" class="no-ch">Símbolos</a></li>
+         <li><a href="flechas.html" class="no-ch">Flechas</a></li>
+         <li><a href="funciones_matemticas.html" class="no-ch">Funciones matemáticas</a></li>
+         <li><a href="otras_frmulas.html" class="no-ch">Otras fórmulas</a></li>
+      </ul>
+      </li>
+   </ul>
+   </li>
+   <li><a href="para_saber_ms.html" class="no-ch">Para saber más</a></li>
+   <li><a href="crditos_y_descargas.html" class="no-ch">Créditos y descargas</a></li>
+</ul>
+</nav>
+<div id='topPagination'>
+<nav class="pagination noprt">
+<a href="qu_es_mathjax.html" class="prev"><span><span>&laquo; </span>Anterior</span></a> <span class="sep">| </span><span class="page-counter">Página <strong>6</strong> de <strong>23</strong></span> <span class="sep">| </span><a href="grficos_matemticos_en_exe.html" class="next"><span>Siguiente<span> &raquo;</span></span></a>
+</nav>
+</div>
+<div id="main-wrapper">
+<section id="main">
+<header id="nodeDecoration"><h1 id="nodeTitle">Motor MathJax en eXe</h1></header>
+<article class="iDevice_wrapper objectivesIdevice em_iDevice em_iDevice_objectives" id="id15">
+<div class="iDevice emphasis1" >
+<header class="iDevice_header"><h1 class="iDeviceTitle">En esta sección</h1></header>
+<div class="iDevice_inner">
+<div class="iDevice_content_wrapper">
+<div id="ta15_51_2" class="block iDevice_content">
+<p>Se describe la forma de incorporar el motor de MathJax en nuestro documento de eXe, de forma que quede disponible para poder empezar a escribir nuestras fórmulas de forma inmediata.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="iDevice_wrapper FreeTextIdevice" id="id1">
+<div class="iDevice emphasis0">
+<div id="ta1_85" class="block iDevice_content">
+<p>Damos por supuesto que tienes instalado eXeLearning en tu ordenador y que eres usuario del mismo. Si no es el caso no hay ningún problema, <a href="http://exelearning.net/descargas/" target="_blank" rel="noopener">desde aquí</a> lo puedes descargar, en cuanto a su uso es bastante intuitivo y aquí tienes el <a href="http://descargas.educalab.es/cedec/exe_learning/Manuales/manual_exe25/" target="_blank" rel="noopener">manual de eXe</a>.</p>
+<p>Para poder disponer de toda la potencia de \(\LaTeX\) en eXeLearning bastará abrir un documento de eXe ya existente o crear uno nuevo, activar el modo avanzado, <img src="imatge.png" style="vertical-align: middle;" width="140" height="26" />, y añadir en <span style="color: #ff0000;"><strong>Propiedades &gt; Opciones avanzadas &gt; Personalizar la sección HEAD</strong></span>, el texto que tienes aquí debajo. Para ello copia el código que hay a continuación y pégalo en la sección <strong>HEAD</strong> indicada antes.</p>
+<hr />
+<pre><span style="font-size: 10pt;"><code>&lt;script&gt;
+window.MathJax = {
+  tex: {
+    tags: "ams",
+    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+    processEscapes: true
+  },
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"&gt;
+&lt;/script&gt;
+
+&lt;script type="text/javascript" async
+     src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML"&gt;
+     &lt;/script&gt;</code></span></pre>
+<hr />
+<p class=" exe-block-info"><strong>Solo nivel avanzado</strong>:<br />Si se desea incluir gráficos utilizando el paquete para \(\LaTeX{}\) TikZ, véase al apartado <a href="grficos_matemticos_en_exe.html">Gráficos matemáticos en eXe</a>, ya que habrá que añadir un código extra al motor de MathJax.</p>
+<p></p>
+</div>
+</div>
+</article>
+<div id="packageLicense" class="cc cc-by-sa">
+<p><span>Obra publicada con</span> <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Licencia Creative Commons Reconocimiento Compartir igual 4.0</a></p>
+</div>
+</section>
+</div>
+<div id='bottomPagination'>
+<nav class="pagination noprt">
+<a href="qu_es_mathjax.html" class="prev"><span><span>&laquo; </span>Anterior</span></a> <span class="sep">| </span><span class="page-counter">Página <strong>6</strong> de <strong>23</strong></span> <span class="sep">| </span><a href="grficos_matemticos_en_exe.html" class="next"><span>Siguiente<span> &raquo;</span></span></a>
+</nav>
+</div>
+<footer id="siteFooter"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/REA_Logo_sp.png" alt="OER Logo.svg" width="160" style="display: block; margin-left: auto; margin-right: auto;" />
+</footer></div>
+<script type="text/javascript" src="_style_js.js"></script></body></html>

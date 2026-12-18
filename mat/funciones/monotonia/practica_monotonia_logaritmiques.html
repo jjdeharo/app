@@ -82,7 +82,7 @@
     </div>
     
     <div id="credits" class="credits">
-        <p>Aplicación hecha por <a href="https://bilateria.org">Juan José de Haro</a></p>
+        <p>Aplicación hecha por <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
         <p>Esta obra está bajo una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">licencia Creative Commons BY-SA</a></p>
     </div>
 
@@ -157,7 +157,7 @@
             
             // Actualizar créditos
             document.getElementById('credits').innerHTML = `
-                <p>${translations[lang]['credits']} <a href="https://bilateria.org">Juan José de Haro</a></p>
+                <p>${translations[lang]['credits']} <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
                 <p>${translations[lang]['license']} <a href="${translations[lang]['licenseUrl']}">${translations[lang]['licenseText']}</a></p>
             `;
             
@@ -210,7 +210,8 @@
         }
 
         function trobaArrels(coefs) {
-            if (coefs.length <= 2) {
+            if (coefs.length < 2) return [];
+            if (coefs.length === 2) {
                 // Polinomi de grau 1: coefs[0] + coefs[1]*x = 0 => x = -coefs[0]/coefs[1]
                 return [-coefs[0] / coefs[1]];
             } else if (coefs.length === 3) {
@@ -249,39 +250,33 @@
 
         function calculaIntervals(a, b, polinomiCoefs) {
             const arrels = trobaArrels(polinomiCoefs);
-            let intervals = [];
-            let x0;
+            const dos = (x) => Number.isFinite(x) ? x.toFixed(2) : x < 0 ? '-∞' : '+∞';
+            const escriu = ([x1, x2]) => `(${dos(x1)},${dos(x2)})`;
+            // Un punt de dins de l'interval, que pot arribar a -∞ o a +∞
+            const dins = ([x1, x2]) => Number.isFinite(x1) && Number.isFinite(x2) ? (x1 + x2) / 2
+                : Number.isFinite(x1) ? x1 + 1 : Number.isFinite(x2) ? x2 - 1 : 0;
+            const talls = (punts) => {
+                const p = [-Infinity, ...punts, Infinity];
+                return p.slice(1).map((x, k) => [p[k], x]);
+            };
 
             // El domini: on el polinomi és > 0 (per al log)
             arrels.sort((a, b) => a - b);
-            
-            for (let i = 0; i <= arrels.length; i++) {
-                if (i === 0) {
-                    x0 = arrels[0] - 1;
-                } else if (i === arrels.length) {
-                    x0 = arrels[arrels.length - 1] + 1;
-                } else {
-                    x0 = (arrels[i-1] + arrels[i]) / 2;
-                }
+            const domini = talls(arrels).filter((int) => avaluaPolinomi(dins(int), polinomiCoefs) > 0);
 
-                const valor = avaluaPolinomi(x0, polinomiCoefs);
-                if (valor > 0) {
-                    const inici = i === 0 ? '-∞' : arrels[i-1].toFixed(2);
-                    const fi = i === arrels.length ? '+∞' : arrels[i].toFixed(2);
-                    intervals.push(`(${inici},${fi})`);
-                }
-            }
+            // f'(x) = a·P'(x)/(P(x)·ln b): al domini P(x) > 0 i ln b > 0, mana el signe de a·P'(x).
+            // Si el vèrtex del polinomi és dins del domini, la monotonia hi canvia
+            const derivada = polinomiCoefs.map((coef, i) => coef * i).slice(1);
+            const vertex = trobaArrels(derivada.length > 1 ? derivada : []);
+            const trams = domini.flatMap((int) => {
+                const v = vertex.find((x) => x > int[0] && x < int[1]);
+                return v === undefined ? [int] : [[int[0], v], [v, int[1]]];
+            }).map((int) => ({
+                interval: escriu(int),
+                monotonia: translations[currentLang][a * avaluaPolinomi(dins(int), derivada) > 0 ? 'growing' : 'decreasing']
+            }));
 
-            // La monotonia depende del signo de a
-            const creixent = a > 0;
-            
-            return {
-                domini: intervals,
-                monotonia: creixent ? 
-                    translations[currentLang]['growing'] : 
-                    translations[currentLang]['decreasing'],
-                arrels: arrels
-            };
+            return { domini: domini.map(escriu), trams, arrels };
         }
 
         function generaLatexLog(a, b, polinomiLatex) {
@@ -305,11 +300,8 @@
             const polinomiLatex = generaLatexPolinomi(polinomiCoefs);
             const derivadaPolinomiLatex = generaLatexPolinomi(derivadaPolinomi);
             
-            let latex = `\\frac{${a}}{${polinomiLatex}`;
-            if (b !== Math.E) {
-                latex += `\\ln(${b})`;
-            }
-            latex += `} \\cdot (${derivadaPolinomiLatex})`;
+            let latex = `\\frac{${a}}{${b === Math.E ? polinomiLatex : `(${polinomiLatex})\\ln(${b})`}}`;
+            latex += ` \\cdot (${derivadaPolinomiLatex})`;
             
             return latex;
         }
@@ -317,7 +309,11 @@
         function generaFuncio() {
             const a = generaCoeficient();
             const b = generaBase();
-            const polinomi = generaPolinomi();
+            // Es descarten els polinomis que no són positius enlloc: el logaritme no existiria
+            let polinomi;
+            do {
+                polinomi = generaPolinomi();
+            } while (!calculaIntervals(a, b, polinomi.coefs).domini.length);
             const polinomiLatex = generaLatexPolinomi(polinomi.coefs);
             
             const funcioLatex = generaLatexLog(a, b, polinomiLatex);
@@ -369,7 +365,7 @@
 
                 document.getElementById('intervals').innerHTML = `
                     <h2>${translations[currentLang]['intervals']}</h2>
-                    ${intervals.domini.map(interval => `<p>${intervals.monotonia} en ${interval}</p>`).join('')}
+                    ${intervals.trams.map(tram => `<p>${tram.monotonia} en ${tram.interval}</p>`).join('')}
                 `;
             }
 

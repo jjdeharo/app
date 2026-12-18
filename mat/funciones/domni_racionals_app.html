@@ -108,7 +108,7 @@
     <button onclick="novaFuncio()" class="nova-funcio">Nova funció</button>
     
     <footer>
-        <p>Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
+        <p>Aplicació feta per <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
         <p>Aquesta obra està sota una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">llicència Creative Commons BY-SA</a></p>
     </footer>
 
@@ -146,7 +146,7 @@
             // Actualitzar el peu de pàgina
             const footerParagraphs = document.querySelectorAll('footer p');
             if (footerParagraphs.length >= 2) {
-                footerParagraphs[0].innerHTML = translations[currentLanguage].by + '<a href="https://bilateria.org">Juan José de Haro</a>';
+                footerParagraphs[0].innerHTML = translations[currentLanguage].by + '<a href="https://jjdeharo.github.io/">Juan José de Haro</a>';
                 if (currentLanguage === "ca") {
                     footerParagraphs[1].innerHTML = translations[currentLanguage].license.replace("Creative Commons BY-SA", '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">Creative Commons BY-SA</a>');
                 } else {

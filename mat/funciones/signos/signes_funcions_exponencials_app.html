@@ -99,7 +99,7 @@
   </div>
   
   <div class="footer">
-    <p id="footer1">Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
+    <p id="footer1">Aplicació feta per <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
     <p id="footer2">Aquesta obra està sota una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">llicència Creative Commons BY-SA</a></p>
   </div>
   
@@ -164,7 +164,7 @@
       document.getElementById('btn-verify').innerText = translations[currentLanguage].verifyButton;
       document.getElementById('btn-new').innerText = translations[currentLanguage].newFunctionButton;
       document.getElementById('solution-title').innerText = translations[currentLanguage].solutionTitle;
-      document.getElementById('footer1').innerHTML = translations[currentLanguage].footer1 + '<a href="https://bilateria.org">Juan José de Haro</a>';
+      document.getElementById('footer1').innerHTML = translations[currentLanguage].footer1 + '<a href="https://jjdeharo.github.io/">Juan José de Haro</a>';
       if (currentLanguage === "ca") {
         document.getElementById('footer2').innerHTML = translations[currentLanguage].footer2.replace("Creative Commons BY-SA", '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">Creative Commons BY-SA</a>');
       } else {
@@ -205,10 +205,11 @@
       } else {
         latex = `${a}\\cdot${b}^x`;
       }
+      const potencia = latex;
       if (c !== 0) {
         latex += `${c > 0 ? '+' + c : c}`;
       }
-      return { a, b, c, latex };
+      return { a, b, c, potencia, latex };
     }
     
     function calcularLogaritmo(base, numero) {
@@ -238,8 +239,8 @@
       pasosHTML += `<div class="calculo">${t.resolveText}</div>`;
       const valorDerecha = -funcionActual.c;
       const valorIntermedio = formatearNumero(-funcionActual.c / funcionActual.a);
-      pasosHTML += `<div class="calculo">\\(${funcionActual.a}\\cdot${funcionActual.b}^x ${funcionActual.c >= 0 ? '+' + funcionActual.c : funcionActual.c} = 0\\)</div>`;
-      pasosHTML += `<div class="calculo">\\(${funcionActual.a}\\cdot${funcionActual.b}^x = ${valorDerecha}\\)</div>`;
+      pasosHTML += `<div class="calculo">\\(${funcionActual.latex} = 0\\)</div>`;
+      pasosHTML += `<div class="calculo">\\(${funcionActual.potencia} = ${valorDerecha}\\)</div>`;
       pasosHTML += `<div class="calculo">\\(${funcionActual.b}^x = ${valorIntermedio}\\)</div>`;
       
       if (raiz !== null) {
@@ -270,19 +271,8 @@
           pasosHTML += `<div class="calculo">• ${t.alwaysNegativeInterval.replace("{interval}", "(" + corte + ",\\infty)")}</div>`;
         }
       } else {
-        if (funcionActual.a > 0) {
-          if (-funcionActual.c / funcionActual.a > 0) {
-            pasosHTML += `<div class="calculo">${t.alwaysPositiveFull}</div>`;
-          } else {
-            pasosHTML += `<div class="calculo">${t.alwaysNegativeFull}</div>`;
-          }
-        } else {
-          if (-funcionActual.c / funcionActual.a > 0) {
-            pasosHTML += `<div class="calculo">${t.alwaysNegativeFull}</div>`;
-          } else {
-            pasosHTML += `<div class="calculo">${t.alwaysPositiveFull}</div>`;
-          }
-        }
+        // Sin corte con el eje X, a·b^x y c tienen el mismo signo (o c = 0): manda el signo de a
+        pasosHTML += `<div class="calculo">${funcionActual.a > 0 ? t.alwaysPositiveFull : t.alwaysNegativeFull}</div>`;
       }
       
       pasos.innerHTML = pasosHTML;

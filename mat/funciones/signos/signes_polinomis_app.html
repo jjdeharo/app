@@ -194,6 +194,18 @@
       return termino;
     }
 
+    // Raíz racional -b/a como fracción reducida en LaTeX
+    function fraccion(num, den) {
+      const mcd = (x, y) => (y ? mcd(y, x % y) : Math.abs(x));
+      const m = mcd(num, den) * Math.sign(den);
+      const n = num / m, d = den / m;
+      if (d === 1) return String(n);
+      return `${n < 0 ? '-' : ''}\\frac{${Math.abs(n)}}{${d}}`;
+    }
+
+    // Valor del polinomio (coeficientes de mayor a menor grado)
+    const evaluar = (coefs, x) => coefs.reduce((s, c) => s * x + c, 0);
+
     function generarPolinomioGrado1() {
       const a = Math.floor(Math.random() * 5) + 1;
       const b = Math.floor(Math.random() * 10) - 5;
@@ -202,9 +214,9 @@
       if (latex.startsWith('+')) latex = latex.substring(1);
       return {
         latex: latex,
+        coefs: [a, b],
         raices: [raiz],
-        grado: 1,
-        coefPrincipal: a
+        raicesLatex: [fraccion(-b, a)]
       };
     }
 
@@ -219,26 +231,31 @@
       return {
         latex: latex,
         raices: [raiz1, raiz2].sort((a, b) => a - b),
-        grado: 2,
-        coefPrincipal: a
+        coefs: [a, b, c]
       };
     }
 
+    // a·(x - r)·(x² + px + q): el segundo factor tiene dos raíces enteras o ninguna real,
+    // de modo que siempre se conocen todas las raíces
     function generarPolinomioGrado3() {
+      const entero = () => Math.floor(Math.random() * 5) - 2;
       const a = Math.floor(Math.random() * 2) + 1;
-      const raizEntera = Math.floor(Math.random() * 5) - 2;
-      const b = Math.floor(Math.random() * 6) - 3;
-      const c = Math.floor(Math.random() * 6) - 3;
-      const d = -a * raizEntera * (raizEntera * raizEntera + b * raizEntera + c);
-      let latex = simplificarTermino(a, 3) + simplificarTermino(b, 2) +
-                  simplificarTermino(c, 1) + simplificarTermino(d, 0);
+      const r = entero();
+      let p, q, raices;
+      if (Math.random() < 0.7) {
+        const r2 = entero(), r3 = entero();
+        p = -(r2 + r3);
+        q = r2 * r3;
+        raices = [r, r2, r3];
+      } else {
+        p = Math.floor(Math.random() * 3) - 1;
+        q = Math.floor(Math.random() * 3) + 1;
+        raices = [r];
+      }
+      const coefs = [a, a * (p - r), a * (q - r * p), -a * r * q];
+      let latex = coefs.map((c, i) => simplificarTermino(c, 3 - i)).join('');
       if (latex.startsWith('+')) latex = latex.substring(1);
-      return {
-        latex: latex,
-        raices: [raizEntera],
-        grado: 3,
-        coefPrincipal: a
-      };
+      return { latex, coefs, raices };
     }
 
     function generarPolinomioGrado4() {
@@ -253,8 +270,7 @@
       return {
         latex: latex,
         raices: [raiz1, raiz2].sort((a, b) => a - b),
-        grado: 4,
-        coefPrincipal: 1
+        coefs: [1, b, c, d, e]
       };
     }
 
@@ -268,13 +284,16 @@
       }
     }
 
+    // El signo de cada intervalo se mira evaluando el polinomio en un punto de dentro:
+    // en una raíz doble el signo no cambia
     function calcularSignos(polinomio) {
       const raices = [...new Set(polinomio.raices)].sort((a, b) => a - b);
       const signos = [];
-      let signoActual = (polinomio.grado % 2 === 0) ? 1 : Math.sign(polinomio.coefPrincipal);
       for (let i = 0; i <= raices.length; i++) {
-        signos.push(signoActual);
-        signoActual *= -1;
+        const x = i === 0 ? raices[0] - 1
+          : i === raices.length ? raices[i - 1] + 1
+          : (raices[i - 1] + raices[i]) / 2;
+        signos.push(Math.sign(evaluar(polinomio.coefs, x)));
       }
       return signos;
     }
@@ -283,13 +302,14 @@
       const solucion = document.getElementById('solucion');
       const pasos = document.getElementById('pasos');
       const raices = [...new Set(polinomioActual.raices)].sort((a, b) => a - b);
+      const textos = polinomioActual.raicesLatex || raices.map(String);
       const signos = calcularSignos(polinomioActual);
       
       let pasosHTML = '';
       pasosHTML += `<div class="paso">${translations[currentLang].step1}</div>`;
       pasosHTML += `<div class="paso">${translations[currentLang].step2} `;
       if (raices.length > 0) {
-        pasosHTML += `x = ${raices.join(', x = ')}`;
+        pasosHTML += textos.map((r) => `\\(x = ${r}\\)`).join(', ');
       } else {
         pasosHTML += translations[currentLang].noXIntersections;
       }
@@ -301,8 +321,8 @@
       let intervalosNegativos = [];
       
       for (let i = 0; i <= raices.length; i++) {
-        const limiteInf = i === 0 ? '-\\infty' : raices[i - 1];
-        const limiteSup = i === raices.length ? '\\infty' : raices[i];
+        const limiteInf = i === 0 ? '-\\infty' : textos[i - 1];
+        const limiteSup = i === raices.length ? '\\infty' : textos[i];
         const intervalo = `(${limiteInf}, ${limiteSup})`;
         if (signos[i] > 0) {
           intervalosPositivos.push(intervalo);
@@ -333,7 +353,6 @@
       MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
     }
 
-    window.onload = nuevoEjercicio;
   </script>
 </body>
 </html>

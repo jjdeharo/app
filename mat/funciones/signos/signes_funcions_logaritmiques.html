@@ -81,7 +81,7 @@
   </div>
 
   <div class="footer">
-    <p id="footer-line1">Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
+    <p id="footer-line1">Aplicació feta per <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
     <p id="footer-line2">Aquesta obra està sota una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">llicència Creative Commons BY-SA</a></p>
   </div>
 
@@ -100,8 +100,7 @@
         polyDomain: "Intervals on el polinomi > 0 (domini de f):",
         step2: "2. Asímptotes verticals:",
         noVertical: "No hi ha solucions reals per polinomi=0 (o no existeixen)",
-        possibleVertical: "Possibles asímptotes en x =",
-        verticalNote: "(Cal que la funció s'acosti a ±∞ prop d'aquests punts en el domini)",
+        possibleVertical: "Asímptotes en x =",
         step3: "3. Punts de tall amb l'eix X (argument = 1):",
         noSolution: "No hi ha cap solució",
         step4: "4. Signes finals de la funció:",
@@ -124,14 +123,13 @@
         polyDomain: "Intervalos donde el polinomio > 0 (dominio de f):",
         step2: "2. Asíntotas verticales:",
         noVertical: "No hay soluciones reales para polinomio=0 (o no existen)",
-        possibleVertical: "Posibles asíntotas en x =",
-        verticalNote: "(Se requiere que la función se acerque a ±∞ cerca de estos puntos en el dominio)",
+        possibleVertical: "Asíntotas en x =",
         step3: "3. Puntos de corte con el eje X (argumento = 1):",
         noSolution: "No hay solución",
         step4: "4. Signos finales de la función:",
         funcPositive: "La función es positiva en el intervalo",
         funcNegative: "La función es negativa en el intervalo",
-        funcZero: "La función vale cero a x =",
+        funcZero: "La función vale cero en x =",
         noInterval: "No hay intervalos donde f(x) sea positiva, negativa o cero (dominio vacío?)",
         footerLine1: "Aplicación hecha por",
         footerLine2: "Esta obra está bajo una licencia Creative Commons BY-SA"
@@ -248,6 +246,7 @@
             let r1 = (-B - Math.sqrt(disc)) / (2*A);
             let r2 = (-B + Math.sqrt(disc)) / (2*A);
             arr.push(r1,r2);
+            arr.sort((x,y) => x-y);
           } else if (eq(disc,0)) {
             arr.push(-B/(2*A));
           }
@@ -269,6 +268,7 @@
             let r1 = (-B - Math.sqrt(disc)) / (2*A);
             let r2 = (-B + Math.sqrt(disc)) / (2*A);
             arr.push(r1,r2);
+            arr.sort((x,y) => x-y);
           } else if (eq(disc,0)) {
             arr.push(-B/(2*A));
           }
@@ -299,7 +299,9 @@
       for (let [domA, domB] of domIntervals) {
         let subInts = subintervalsEnDomini(domA, domB, eq1);
         for (let [A,B] of subInts) {
-          let mid = (A+B)/2;
+          // Un punto de dentro del intervalo, que puede llegar a -∞ o a +∞
+          let mid = Number.isFinite(A) && Number.isFinite(B) ? (A+B)/2
+            : Number.isFinite(A) ? A+1 : Number.isFinite(B) ? B-1 : 0;
           let valPoly = evalPolinomi(grado,m,n,p,q, mid);
           let signeLog = (valPoly>1)? 1 : (eq(valPoly,1)? 0 : -1);
           let signeFx;
@@ -361,26 +363,11 @@
         q = Math.floor(Math.random()*5) - 2;
       }
       const baseLatex = (b==='e')? '\\ln' : `\\log_{${b}}`;
-      let interior;
-      if (grado===1) {
-        if (m===1) {
-          interior = `x${n>=0?'+':''}${n}`;
-        } else if (m===-1) {
-          interior = `-x${n>=0?'+':''}${n}`;
-        } else {
-          interior = `${m}x${n>=0?'+':''}${n}`;
-        }
-      } else {
-        const sP = (p>=0)? `+${p}` : `${p}`;
-        const sQ = (q>=0)? `+${q}` : `${q}`;
-        if (m===1) {
-          interior = `x^2${sP}x${sQ}`;
-        } else if (m===-1) {
-          interior = `-x^2${sP}x${sQ}`;
-        } else {
-          interior = `${m}x^2${sP}x${sQ}`;
-        }
-      }
+      const termino = (c, x, primero) => c === 0 ? ''
+        : `${c < 0 ? '-' : primero ? '' : '+'}${Math.abs(c) === 1 && x ? '' : Math.abs(c)}${x}`;
+      const interior = grado===1
+        ? termino(m, 'x', true) + termino(n, '')
+        : termino(m, 'x^2', true) + termino(p, 'x') + termino(q, '');
       let latex;
       if (a===1) {
         latex = `${baseLatex}(${interior})`;
@@ -393,7 +380,10 @@
     }
     let funcionActual = null;
     function nuevoEjercicio() {
-      funcionActual = generarFuncionLogaritmica();
+      // Se descartan las que no existen en ningún punto
+      do {
+        funcionActual = generarFuncionLogaritmica();
+      } while (!intervalsDomini(funcionActual.grado, funcionActual.m, funcionActual.n, funcionActual.p, funcionActual.q).length);
       const enun = `${translations[currentLang].enunciado} \\[f(x) = ${funcionActual.latex}\\]`;
       document.getElementById('enunciado').innerHTML = enun;
       document.getElementById('solucion').style.display = 'none';
@@ -426,7 +416,6 @@
         html += `<div class="calculo">${translations[currentLang].noVertical}</div>`;
       } else {
         html += `<div class="calculo">${translations[currentLang].possibleVertical} ${av.map(x=>formatearNumero(x)).join(', ')}</div>`;
-        html += `<div class="calculo">${translations[currentLang].verticalNote}</div>`;
       }
       html += `<div class="paso">${translations[currentLang].step3}</div>`;
       if (!eq1.length) {

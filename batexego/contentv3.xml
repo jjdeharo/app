@@ -1,0 +1,3808 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<instance xmlns="http://www.exelearning.org/content/v0.3" reference="2" version="0.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://www.exelearning.org/content/v0.3 content.xsd" class="exe.engine.package.Package">
+ <dictionary>
+  <string role="key" value="_title"></string>
+  <unicode value="BatexeGo - Barra de accesibilidad para la web"></unicode>
+  <string role="key" value="idevices"></string>
+  <list></list>
+  <string role="key" value="_addExeLink"></string>
+  <bool value="1"></bool>
+  <string role="key" value="_addPagination"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_addSearchBox"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_author"></string>
+  <unicode value="Juan José de Haro (jjdeharo@gmail.com), con la colaboración de ChatGPT"></unicode>
+  <string role="key" value="_backgroundImg"></string>
+  <unicode value=""></unicode>
+  <string role="key" value="_contextMode"></string>
+  <unicode value="presencial"></unicode>
+  <string role="key" value="_contextPlace"></string>
+  <unicode value="classroom"></unicode>
+  <string role="key" value="_description"></string>
+  <unicode value="El código proporcionado en esta página cambia la fuente predeterminada por otras más accesibles, también permite aumentar o disminuir el tamaño de la fuente, así como leer el contenido en voz alta y traducir el texto a múltiples idiomas con la finalidad de aumentar la accesibilidad del recurso."></unicode>
+  <string role="key" value="_docType"></string>
+  <unicode value="HTML5"></unicode>
+  <string role="key" value="_exportElp"></string>
+  <bool value="1"></bool>
+  <string role="key" value="_extraHeadContent"></string>
+  <unicode value="&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Lato&amp;display=swap&quot; rel=&quot;stylesheet&quot;  type=&quot;text/css&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&amp;display=swap&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
+&lt;link href=&quot;https://fonts.cdnfonts.com/css/opendyslexic&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Open+Sans&amp;display=swap&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap&quot; rel=&quot;stylesheet&quot;  type=&quot;text/css&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Montserrat&amp;display=swap&quot; rel=&quot;stylesheet&quot;  type=&quot;text/css&quot;&gt;
+
+
+&lt;style&gt;
+  
+  .z-index {
+    z-index: 999;
+  }
+
+  .select-container {
+    display: inline-block;
+    position: relative;
+    z-index: 999;
+  }
+
+  .font-button {
+    padding: 8px 16px;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 8px;
+    text-align: center;
+    text-decoration: none;
+    background-color: white;
+    color: black;
+    z-index: 999;
+  }
+
+  .fontButtonContainer {
+     z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* establece el wrap para que los botones se distribuyan en varias líneas */
+    gap: 5px; /* ajusta el espacio entre los botones */
+    position: static; /* fija la barra de botones en la página: static para que aparezca en la parte superior, fixed para que quede flotando */
+    top: 40px; /* fija la barra de botones en la parte superior de la página */
+    left: 0; /* fija la barra de botones en el margen izquierdo */
+    right: 0; /* fija la barra de botones en el margen derecho */
+    margin: auto; /* centra la barra de botones horizontalmente */
+  }
+    
+  /* Estilo para el desplegable */
+  select {
+    padding: 8px 4px;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 6px;
+    text-align: center;
+    text-decoration: none;
+    background-color: white;
+  }
+  
+  select option {
+  text-align: left;
+  }
+  
+&lt;/style&gt;
+
+&lt;script&gt;
+
+// BatexeGo v3 Juan José de Haro 
+
+// Define los textos que se ven en pantalla. Reemplazar el texto entre comillas
+
+  // Textos del menú desplegable
+    const defaultText = 'Parámetros por defecto:'; //Descripción de la opción por defecto
+    const standardText = 'Fuente estándar'; // Fuente original del documento
+    
+    const dyslexicDesc = 'Dislexia:'; // Descripción de la opción OpenDyslexic  
+    const dyslexicText = 'OpenDyslexic'; 
+    
+    const hyperlegibleDesc = 'Deficiencias visuales:'; // Descripción de la opción Atkinson Hyperlegible
+    const hyperlegibleText = 'Atkinson Hyperlegible'; 
+    
+    const highLegibilityDesc = 'Alta legibilidad:'; // Descripción de las opciones de alta legibilidad
+    const opensansText = 'OpenSans'; 
+    const robotoText = 'Roboto'; 
+    const latoText = 'Lato'; 
+    const montserratText = 'Montserrat'; 
+
+  // Botones aumentar y disminuir fuente
+    const increaseFontText = 'A+'; // Botón para incrementar la fuente
+    const increaseFontTitle = 'Incrementa la fuente'; // Texto emergente al pasar el ratón
+    
+    const decreaseFontText = 'A-'; // Botón para reducir la fuente
+    const decreaseFontTitle = 'Reduce la fuente'; // Texto emergente al pasar el ratón
+
+  // Botón para traducir
+    const translateText = '🌐'; // Texto para el botón de traducción de Google
+    const translateTitle = 'Traduce la página'; // Texto emergente al pasar el ratón
+
+  // Botón para leer / detener la lectura en voz alta
+    let readText = 'Leer'; // Botón para leer en voz alta el contenido de la página
+    const readTextTitle ='Lee en voz alta la selección o la página entera'; // Texto emergente al pasar el ratón
+    
+    const stopText = 'Detener'; // Texto del botón para detener la lectura
+    const stopTextTitle = 'Detiene la lectura'; // Texto emergente al pasar el ratón
+  
+  // Botones para que los botones estén siempre visibles
+    let floatingFix = 'Fijar'; // Texto del botón flotante cuando está sobre el texto
+    let floatingFixTitle = 'Fija la barra de botones en la parte superior'; // Texto emergente al pasar el ratón
+    
+    let floatingFloat = 'Flotar'; //Texto del botón flotante cuando está fijo en la parte superior
+    let floatingFloatTitle = 'La barra permanecerá siempre visible';
+  
+  
+  // Enlace +Info
+    const infoText = '+Info'; // Texto del enlace +Info
+    const infoTextLink = 'https://batexego.bilateria.org'; // Destino del enlace de +Info
+
+// Fin 
+  
+
+  readText = `${readText} (${document.documentElement.lang})`; //Se añade el idioma al botón Leer
+  
+
+  let originalFont;
+  let currentFontSize;
+  let originalFontSize;
+  let isReading = false;
+  let utterance = new SpeechSynthesisUtterance();
+  let googleTranslateWidgetVisible = localStorage.getItem('googleTranslateWidgetVisible');
+
+  function setFont(font) {
+  document.body.style.fontFamily = font;
+  localStorage.setItem('font', font);
+  }
+
+  function setFontSize(size) {
+  currentFontSize = parseInt(window.getComputedStyle(document.body).getPropertyValue('font-size'));
+  currentFontSize += size;
+  document.body.style.fontSize = currentFontSize + 'px';
+  localStorage.setItem('fontSize', currentFontSize + 'px');
+  }
+  
+  
+
+function toggleGoogleTranslateWidget() {
+  if (!googleTranslateWidgetVisible) {
+    const script = document.createElement('script');
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.id = 'google-translate-script';
+    document.head.appendChild(script);
+    
+    const googleTranslateElement = document.createElement('div');
+    googleTranslateElement.id = 'google_translate_element';
+    googleTranslateElement.style.position = 'fixed';
+    googleTranslateElement.style.top = '0';
+    googleTranslateElement.style.right = '0';
+    googleTranslateElement.style.zIndex = '1000';
+    document.body.appendChild(googleTranslateElement);
+
+    window.googleTranslateElementInit = function() {
+      new google.translate.TranslateElement({pageLanguage: 'auto', layout: google.translate.TranslateElement.FloatPosition.TOP_RIGHT}, 'google_translate_element');
+    };
+
+    googleTranslateWidgetVisible = true;
+    
+  } else {
+    const script = document.getElementById('google-translate-script');
+    script.remove();
+    
+    const googleTranslateElement = document.getElementById('google_translate_element');
+    googleTranslateElement.remove();
+
+    googleTranslateWidgetVisible = false;
+  }
+  localStorage.setItem('googleTranslateWidgetVisible',googleTranslateWidgetVisible);
+}
+
+
+
+
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+
+    googleTranslateWidgetVisible = JSON.parse(localStorage.getItem('googleTranslateWidgetVisible'));
+  if(googleTranslateWidgetVisible) {
+    googleTranslateWidgetVisible = false;
+    toggleGoogleTranslateWidget();
+  }
+
+    
+  
+    originalFont = window.getComputedStyle(document.body).getPropertyValue('font-family');
+    localStorage.setItem('originalFont', originalFont);
+    let font = localStorage.getItem('font');
+    if (!font) {
+    font = originalFont;
+    }
+    document.body.style.fontFamily = font;
+
+    let fontSize = localStorage.getItem('fontSize');
+    originalFontSize = window.getComputedStyle(document.body).getPropertyValue('font-size');
+    localStorage.setItem('originalFontSize', originalFontSize);
+    if (!fontSize) {
+    fontSize = originalFontSize
+    localStorage.setItem('fontSize', fontSize);
+    }
+    document.body.style.fontSize = fontSize;
+
+    const fontButtonContainer = document.createElement('div');
+    fontButtonContainer.classList.add('fontButtonContainer'); 
+    
+    const selectContainer = document.createElement('div');
+    selectContainer.classList.add('select-container');
+    const select = document.createElement('select');
+    select.classList.add('z-index');
+    const standardOption = document.createElement('option');
+    standardOption.value = 'standard';
+    standardOption.text = standardText;
+
+    const defaultFontOptGroup = document.createElement('optgroup');
+    defaultFontOptGroup.label = defaultText;
+    defaultFontOptGroup.appendChild(standardOption);
+
+    select.appendChild(defaultFontOptGroup);
+
+
+    const dyslexicOption = document.createElement('option');
+    dyslexicOption.value = 'dyslexic';
+    dyslexicOption.text = dyslexicText;
+    select.add(dyslexicOption);
+
+    const dyslexicOptGroup = document.createElement('optgroup');
+    dyslexicOptGroup.label = dyslexicDesc;
+    dyslexicOptGroup.appendChild(dyslexicOption);
+    select.appendChild(dyslexicOptGroup);
+
+    const hyperlegibleOption = document.createElement('option');
+    hyperlegibleOption.value = 'hyperlegible';
+    hyperlegibleOption.text = hyperlegibleText;
+    select.add(hyperlegibleOption);
+
+    const hyperlegibleOptGroup = document.createElement('optgroup');
+    hyperlegibleOptGroup.label = hyperlegibleDesc;
+    hyperlegibleOptGroup.appendChild(hyperlegibleOption);
+    select.appendChild(hyperlegibleOptGroup);
+
+    const opensansOption = document.createElement('option');
+    opensansOption.value = 'Open Sans';
+    opensansOption.text = opensansText;
+    select.add(opensansOption);
+
+    const robotoOption = document.createElement('option');
+    robotoOption.value = 'Roboto';
+    robotoOption.text = robotoText;
+    select.add(robotoOption);
+
+    const latoOption = document.createElement('option');
+    latoOption.value = 'Lato';
+    latoOption.text = latoText;
+    select.add(latoOption);
+
+    const montserratOption = document.createElement('option');
+    montserratOption.value = 'Montserrat';
+    montserratOption.text = montserratText;
+    select.add(montserratOption);  
+    
+
+    const highLegibilityOptGroup = document.createElement('optgroup');
+    highLegibilityOptGroup.label = highLegibilityDesc;
+    highLegibilityOptGroup.appendChild(latoOption);
+    highLegibilityOptGroup.appendChild(montserratOption);
+    highLegibilityOptGroup.appendChild(opensansOption);
+    highLegibilityOptGroup.appendChild(robotoOption);
+    
+    
+    
+    select.appendChild(highLegibilityOptGroup);
+
+    // Seleccionar la opción correspondiente al cargar la página
+    if (font === originalFont) { // Nueva condición
+    select.selectedIndex = 0; // Nueva línea
+    } else if (font === 'OpenDyslexic') {
+    select.selectedIndex = 1;
+    } else if (font === 'Atkinson Hyperlegible') {
+    select.selectedIndex = 2;
+    } else if (font === 'Roboto') {
+    select.selectedIndex = 6;
+    } else if (font === 'Lato') {
+    select.selectedIndex = 3;
+    } else if (font === 'Open Sans') {
+    select.selectedIndex = 5;
+    } else if (font === 'Montserrat') {
+    select.selectedIndex = 4;
+    }
+
+    select.addEventListener('change', () =&gt; {
+    const font = select.value;
+    if (font === 'standard') {
+    setFont(originalFont);
+    fontSize = originalFontSize;
+    localStorage.setItem('fontSize', fontSize);
+    document.body.style.fontSize = localStorage.getItem('originalFontSize');
+    } else if (font === 'dyslexic') {
+    setFont('OpenDyslexic');
+    } else if (font === 'hyperlegible') {
+    setFont('Atkinson Hyperlegible');
+    } else if (font === 'Open Sans') {
+    setFont('Open Sans');
+    } else if (font === 'Roboto') {
+    setFont('Roboto');
+    } else if (font === 'Lato') {
+    setFont('Lato');
+    }  else if (font === 'Montserrat') {
+    setFont('Montserrat');
+    }
+    });
+
+    selectContainer.appendChild(select);
+    fontButtonContainer.appendChild(selectContainer);
+    
+
+    const increaseFontButton = document.createElement('button');
+    increaseFontButton.classList.add('font-button');
+    increaseFontButton.textContent = increaseFontText;
+    increaseFontButton.setAttribute('title', increaseFontTitle);
+    increaseFontButton.addEventListener('click', () =&gt; setFontSize(1));
+    fontButtonContainer.appendChild(increaseFontButton);
+
+    const decreaseFontButton = document.createElement('button');
+    decreaseFontButton.classList.add('font-button');
+    decreaseFontButton.textContent = decreaseFontText;
+    decreaseFontButton.setAttribute('title', decreaseFontTitle);
+    decreaseFontButton.addEventListener('click', () =&gt; setFontSize(-1));
+    fontButtonContainer.appendChild(decreaseFontButton);
+    
+    const translateButton = document.createElement('button');
+    translateButton.classList.add('font-button');
+    translateButton.textContent = translateText;
+    translateButton.setAttribute('title', translateTitle);
+    translateButton.addEventListener('click', toggleGoogleTranslateWidget);
+    fontButtonContainer.appendChild(translateButton);
+
+  // Botón para leer en voz alta
+    const readButton = document.createElement('button');
+    readButton.classList.add('font-button');
+    readButton.textContent = readText;
+    readButton.setAttribute('title', readTextTitle);
+    
+    readButton.addEventListener('click', () =&gt; {
+    let selectedText = window.getSelection().toString();
+    let text = '';
+    let lang = document.documentElement.lang;
+    if (selectedText !== '') {
+      text = selectedText;
+      let selectedNode = window.getSelection().anchorNode;
+      while (selectedNode &amp;&amp; selectedNode.nodeType !== Node.ELEMENT_NODE) {
+        selectedNode = selectedNode.parentNode;
+      }
+      if (selectedNode) {
+        const selectedLang = selectedNode.getAttribute('lang');
+        if (selectedLang) {
+          lang = selectedLang;
+        }
+      }
+    } else {
+      text = document.body.innerText;
+      const bodyLang = document.body.getAttribute('lang');
+      if (bodyLang) {
+        lang = bodyLang;
+      }
+    }
+
+    utterance.lang = lang;
+    utterance.text = text;
+
+    if (!isReading) {
+      isReading = true;
+      readButton.textContent = `${stopText} (${lang})`;
+      readButton.setAttribute('title', stopTextTitle);
+      speechSynthesis.speak(utterance);
+    } else {
+      isReading = false;
+      readButton.textContent = readText;
+      readButton.setAttribute('title', readTextTitle);
+      speechSynthesis.cancel();
+    }
+
+    utterance.addEventListener('end', () =&gt; {
+      isReading = false;
+      readButton.textContent = readText;
+      readButton.setAttribute('title', readTextTitle);
+    });
+  });  
+    
+    fontButtonContainer.appendChild(readButton);
+    
+  // Botón para que la barra esté siempre visible
+    const floatingButton = document.createElement('button');
+    floatingButton.classList.add('font-button');
+    floatingButton.textContent = floatingFloat;
+    floatingButton.setAttribute('title', floatingFloatTitle);
+    floatingButton.addEventListener('click', () =&gt; {
+    if (floatingButton.textContent === floatingFix) {
+      fontButtonContainer.style.position = 'static';
+      floatingButton.textContent = floatingFloat;
+      floatingButton.setAttribute('title', floatingFloatTitle);
+      localStorage.setItem('floatState', 'static');
+    } else {
+      fontButtonContainer.style.position = 'fixed';
+      floatingButton.textContent = floatingFix;
+      floatingButton.setAttribute('title', floatingFixTitle);
+      localStorage.setItem('floatState', 'fixed');
+    }
+  });
+
+    
+
+    let floatState = localStorage.getItem('floatState');
+    if (!floatState) {
+      floatState = 'static';
+      floatingButton.textContent = floatingFix;
+      floatingButton.setAttribute('title', floatingFixTitle);
+    }
+    if (floatState === 'fixed') {
+      fontButtonContainer.style.position = 'fixed';
+      floatingButton.textContent = floatingFix;
+      floatingButton.setAttribute('title', floatingFixTitle);
+    } else {
+      fontButtonContainer.style.position = 'static';
+      floatingButton.textContent = floatingFloat;
+      floatingButton.setAttribute('title', floatingFloatTitle);
+    }
+    
+    localStorage.setItem('floatState', floatState);
+    
+  fontButtonContainer.appendChild(floatingButton);
+
+
+    const infoLink = document.createElement('a');
+    infoLink.textContent = infoText;
+    infoLink.href = infoTextLink;
+    infoLink.target = '_blank';
+    infoLink.style.marginLeft = '8px';
+    infoLink.style.fontSize = '12px';
+    fontButtonContainer.appendChild(infoLink);
+
+    
+    infoLink.classList.add('z-index');
+
+    document.body.insertBefore(fontButtonContainer, document.body.firstChild);
+   
+  });
+  
+  
+
+&lt;/script&gt;
+
+"></unicode>
+  <string role="key" value="_fieldValidationInfo"></string>
+  <dictionary>
+   <unicode role="key" value="all"></unicode>
+   <dictionary>
+    <unicode role="key" value="mandatory_fields"></unicode>
+    <list>
+     <unicode value="pp_title"></unicode>
+     <unicode value="pp_lang"></unicode>
+     <unicode value="pp_description"></unicode>
+     <unicode value="pp_author"></unicode>
+     <unicode value="pp_newlicense"></unicode>
+    </list>
+   </dictionary>
+   <unicode role="key" value="procomun"></unicode>
+   <dictionary>
+    <unicode role="key" value="mandatory_fields"></unicode>
+    <list>
+     <unicode value="pp_learningResourceType"></unicode>
+    </list>
+    <unicode role="key" value="values_from_list"></unicode>
+    <dictionary>
+     <unicode role="key" value="pp_learningResourceType"></unicode>
+     <list>
+      <unicode value="master class"></unicode>
+      <unicode value="closed exercise or problem"></unicode>
+      <unicode value="real project"></unicode>
+      <unicode value="didactic game"></unicode>
+      <unicode value="webquest"></unicode>
+      <unicode value="open problem"></unicode>
+      <unicode value="simulation"></unicode>
+      <unicode value="questionnaire"></unicode>
+      <unicode value="conceptual map"></unicode>
+     </list>
+    </dictionary>
+   </dictionary>
+  </dictionary>
+  <string role="key" value="_intendedEndUserRoleGroup"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_intendedEndUserRoleTutor"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_intendedEndUserRoleType"></string>
+  <unicode value="learner"></unicode>
+  <string role="key" value="_isChanged"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_isTemplate"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_lang"></string>
+  <unicode value="es"></unicode>
+  <string role="key" value="_learningResourceType"></string>
+  <unicode value=""></unicode>
+  <string role="key" value="_levelNames"></string>
+  <list>
+   <unicode value="Tema"></unicode>
+   <unicode value="Secció"></unicode>
+   <unicode value="Apartat"></unicode>
+  </list>
+  <string role="key" value="_loadMathEngine"></string>
+  <bool value="0"></bool>
+  <string role="key" value="_name"></string>
+  <unicode value="fuente"></unicode>
+  <string role="key" value="_nextIdeviceId"></string>
+  <int value="20"></int>
+  <string role="key" value="_nextNodeId"></string>
+  <int value="8"></int>
+  <string role="key" value="_nodeIdDict"></string>
+  <dictionary>
+   <unicode role="key" value="0"></unicode>
+   <instance class="exe.engine.node.Node" reference="4">
+    <dictionary>
+     <string role="key" value="_title"></string>
+     <unicode value="BatexeGo"></unicode>
+     <string role="key" value="idevices"></string>
+     <list>
+      <instance class="exe.engine.jsidevice.JsIdevice" reference="1">
+       <dictionary>
+        <string role="key" value="_title"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="_attributes"></string>
+        <list>
+         <tuple>
+          <string value="title"></string>
+          <list>
+           <string value="Title"></string>
+           <int value="0"></int>
+           <int value="0"></int>
+          </list>
+         </tuple>
+         <tuple>
+          <string value="category"></string>
+          <list>
+           <string value="Category"></string>
+           <int value="0"></int>
+           <int value="1"></int>
+          </list>
+         </tuple>
+         <tuple>
+          <string value="css-class"></string>
+          <list>
+           <string value="CSS class"></string>
+           <int value="0"></int>
+           <int value="2"></int>
+          </list>
+         </tuple>
+         <tuple>
+          <string value="icon"></string>
+          <list>
+           <string value="Icon"></string>
+           <int value="0"></int>
+           <int value="3"></int>
+          </list>
+         </tuple>
+        </list>
+        <string role="key" value="_author"></string>
+        <string value=""></string>
+        <string role="key" value="_iDeviceDir"></string>
+        <string value="text"></string>
+        <string role="key" value="_purpose"></string>
+        <string value=""></string>
+        <string role="key" value="_tip"></string>
+        <string value=""></string>
+        <string role="key" value="_typeName"></string>
+        <unicode value="Text"></unicode>
+        <string role="key" value="_valid"></string>
+        <bool value="1"></bool>
+        <string role="key" value="class_"></string>
+        <unicode value="text"></unicode>
+        <string role="key" value="edit"></string>
+        <bool value="0"></bool>
+        <string role="key" value="emphasis"></string>
+        <int value="0"></int>
+        <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+        <int value="1"></int>
+        <string role="key" value="fields"></string>
+        <list>
+         <instance class="exe.engine.field.TextAreaField" reference="3">
+          <dictionary>
+           <string role="key" value="_id"></string>
+           <unicode value="127_2"></unicode>
+           <string role="key" value="_idevice"></string>
+           <reference key="1"></reference>
+           <string role="key" value="_instruc"></string>
+           <string value=""></string>
+           <string role="key" value="_name"></string>
+           <string value=""></string>
+           <string role="key" value="anchor_names"></string>
+           <list></list>
+           <string role="key" value="anchors_linked_from_fields"></string>
+           <dictionary></dictionary>
+           <string role="key" value="content_w_resourcePaths"></string>
+           <unicode content="true" value="&lt;div class=&quot;exe-text&quot;&gt;&lt;p&gt;En la parte superior de la página hay una barra con un desplegable y varios botones para aumentar la accesibilidad del material publicado en la web. Esta barra puede hacerse flotante para facilitar la lectura de párrafos concretos.&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center&quot; style=&quot;width: 639px;&quot;&gt;&lt;img style=&quot;max-width: 100%;&quot; src=&quot;resources/img0.jpeg&quot; alt=&quot;Descripción de BatexeGo&quot; width=&quot;639&quot; height=&quot;368&quot; /&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Descripción de los botones de accesibilidad&lt;/em&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;ul&gt;
+&lt;li&gt;El &lt;strong&gt;desplegable&lt;/strong&gt; permite cambiar la fuente de una página web. Estas fuentes han sido específicamente diseñadas para facilitar la accesibilidad e inclusión del material escrito. El botón 'Fuente estándar' restaura los parámetros de fuente y tamaño iniciales de la página.&lt;/li&gt;
+&lt;li&gt;Los &lt;strong&gt;botones + y -&lt;/strong&gt; amplían o reducen el tamaño de la fuente.&lt;/li&gt;
+&lt;li&gt;El botón &lt;strong&gt;traducir&lt;/strong&gt;: 🌐, sirve para traducir la página a múltiples idiomas.
+&lt;ul&gt;
+&lt;li&gt;El lector de voz la podrá leer en el idioma correcto.&lt;/li&gt;
+&lt;li&gt;Aparecerá la barra de traducción de Google que se mantendrá visible entre páginas del mismo sitio hasta que se vuelva a pulsar el botón traducir de nuevo. Al hacer esto, la barra de Google no desaparecerá, pero al cambiar de página ya no aparecerá más.&lt;/li&gt;
+&lt;li&gt;Podemos cerrar la barra de Google manualmente pulsando sobre la x que tiene en su derecha, pero mientras no pulsemos el botón traducir una segunda vez, seguirá apareciendo al cambiar de página.&lt;/li&gt;
+&lt;li&gt;La visualización de la barra de Google en dispositivos móviles no es correcta, ya que no cabe en la pantalla. Aun así, todavía es posible usarla, si es necesario colocando el móvil en posición horizontal.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;El &lt;strong&gt;botón Leer (idioma)&lt;/strong&gt; muestra entre paréntesis el&lt;strong&gt; idioma actual de la página&lt;/strong&gt; y lee en voz alta el contenido de la pantalla &lt;strong&gt;en este idioma&lt;/strong&gt;. Si se selecciona un fragmento de texto, leerá solo la selección.&lt;/li&gt;
+&lt;li&gt;El botón &lt;strong&gt;Flotar&lt;/strong&gt; hace que la barra permanezca siempre visible, volviéndolo a pulsar, vuelve a su posición inicial. De este modo se puede ir seleccionando el texto a leer sin necesidad de ir cada vez al inicio de la página.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;&lt;/div&gt;"></unicode>
+           <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+           <int value="4"></int>
+           <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+           <int value="2"></int>
+           <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+           <int value="3"></int>
+           <string role="key" value="htmlTag"></string>
+           <string value="div"></string>
+           <string role="key" value="images"></string>
+           <instance class="exe.engine.galleryidevice.GalleryImages">
+            <dictionary>
+             <string role="key" value=".listitems"></string>
+             <list>
+              <instance class="exe.engine.galleryidevice.GalleryImage">
+               <dictionary>
+                <string role="key" value="_caption"></string>
+                <instance class="exe.engine.field.TextField">
+                 <dictionary>
+                  <string role="key" value="_id"></string>
+                  <int value="469"></int>
+                  <string role="key" value="_idevice"></string>
+                  <none></none>
+                  <string role="key" value="_instruc"></string>
+                  <string value=""></string>
+                  <string role="key" value="_name"></string>
+                  <string value=""></string>
+                  <string role="key" value="content"></string>
+                  <string value=""></string>
+                  <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                  <int value="4"></int>
+                 </dictionary>
+                </instance>
+                <string role="key" value="_id"></string>
+                <unicode value="0_127_2.31"></unicode>
+                <string role="key" value="_imageResource"></string>
+                <instance class="exe.engine.resource.Resource" reference="5">
+                 <dictionary>
+                  <string role="key" value="_idevice"></string>
+                  <reference key="1"></reference>
+                  <string role="key" value="_package"></string>
+                  <reference key="2"></reference>
+                  <string role="key" value="_storageName"></string>
+                  <string value="img0.jpeg"></string>
+                  <string role="key" value="_userName"></string>
+                  <string value="/tmp/tmpRfhKuV/img0.jpeg"></string>
+                  <string role="key" value="checksum"></string>
+                  <string value="45fc5e6e55a5e2eb68f53daeca4882e5"></string>
+                  <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                  <int value="2"></int>
+                  <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                  <int value="2"></int>
+                  <string role="key" value="warningMsg"></string>
+                  <string value=""></string>
+                 </dictionary>
+                </instance>
+                <string role="key" value="_parent"></string>
+                <reference key="3"></reference>
+                <string role="key" value="_thumbnailResource"></string>
+                <none></none>
+                <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                <int value="3"></int>
+                <string role="key" value="makeThumbnail"></string>
+                <bool value="0"></bool>
+               </dictionary>
+              </instance>
+             </list>
+             <string role="key" value="idevice"></string>
+             <reference key="3"></reference>
+            </dictionary>
+           </instance>
+           <string role="key" value="intlinks_to_anchors"></string>
+           <dictionary></dictionary>
+           <string role="key" value="nextImageId"></string>
+           <int value="32"></int>
+           <string role="key" value="parentNode"></string>
+           <reference key="4"></reference>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="icon"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="id"></string>
+        <unicode value="0"></unicode>
+        <string role="key" value="ideviceCategory"></string>
+        <unicode value="Text and Tasks"></unicode>
+        <string role="key" value="lastIdevice"></string>
+        <bool value="0"></bool>
+        <string role="key" value="nextFieldId"></string>
+        <int value="3"></int>
+        <string role="key" value="originalicon"></string>
+        <string value=""></string>
+        <string role="key" value="parentNode"></string>
+        <reference key="4"></reference>
+        <string role="key" value="systemResources"></string>
+        <list></list>
+        <string role="key" value="undo"></string>
+        <bool value="1"></bool>
+        <string role="key" value="userResources"></string>
+        <list>
+         <reference key="5"></reference>
+        </list>
+        <string role="key" value="version"></string>
+        <int value="0"></int>
+       </dictionary>
+      </instance>
+      <instance class="exe.engine.notaidevice.NotaIdevice" reference="6">
+       <dictionary>
+        <string role="key" value="_title"></string>
+        <unicode value="Note"></unicode>
+        <string role="key" value="_author"></string>
+        <unicode value="exelearning.net"></unicode>
+        <string role="key" value="_commentInstruc"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="_purpose"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="_tip"></string>
+        <unicode value="Note"></unicode>
+        <string role="key" value="_typeName"></string>
+        <unicode value="Note"></unicode>
+        <string role="key" value="commentTextArea"></string>
+        <instance class="exe.engine.field.TextAreaField" reference="7">
+         <dictionary>
+          <string role="key" value="_id"></string>
+          <int value="134"></int>
+          <string role="key" value="_idevice"></string>
+          <reference key="6"></reference>
+          <string role="key" value="_instruc"></string>
+          <unicode value=""></unicode>
+          <string role="key" value="_name"></string>
+          <unicode value="Comment:"></unicode>
+          <string role="key" value="anchor_names"></string>
+          <list></list>
+          <string role="key" value="anchors_linked_from_fields"></string>
+          <dictionary></dictionary>
+          <string role="key" value="content_w_resourcePaths"></string>
+          <unicode content="true" value="&lt;p&gt;&lt;a href=&quot;https://bilateria.org/fuente&quot;&gt;https://bilateria.org/fuente&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://batexe.bilateria.org&quot;&gt;https://batexe.bilateria.org&lt;/a&gt;&lt;/p&gt;"></unicode>
+          <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+          <int value="4"></int>
+          <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+          <int value="2"></int>
+          <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+          <int value="3"></int>
+          <string role="key" value="htmlTag"></string>
+          <string value="div"></string>
+          <string role="key" value="images"></string>
+          <instance class="exe.engine.galleryidevice.GalleryImages">
+           <dictionary>
+            <string role="key" value=".listitems"></string>
+            <list></list>
+            <string role="key" value="idevice"></string>
+            <reference key="7"></reference>
+           </dictionary>
+          </instance>
+          <string role="key" value="intlinks_to_anchors"></string>
+          <dictionary></dictionary>
+          <string role="key" value="nextImageId"></string>
+          <int value="0"></int>
+          <string role="key" value="parentNode"></string>
+          <reference key="4"></reference>
+         </dictionary>
+        </instance>
+        <string role="key" value="edit"></string>
+        <bool value="0"></bool>
+        <string role="key" value="emphasis"></string>
+        <int value="1"></int>
+        <string role="key" value="exe.engine.notaidevice.NotaIdevice.persistenceVersion"></string>
+        <int value="7"></int>
+        <string role="key" value="icon"></string>
+        <string value=""></string>
+        <string role="key" value="id"></string>
+        <unicode value="8"></unicode>
+        <string role="key" value="lastIdevice"></string>
+        <bool value="0"></bool>
+        <string role="key" value="originalicon"></string>
+        <string value=""></string>
+        <string role="key" value="parentNode"></string>
+        <reference key="4"></reference>
+        <string role="key" value="systemResources"></string>
+        <list>
+         <string value="common.js"></string>
+        </list>
+        <string role="key" value="undo"></string>
+        <bool value="1"></bool>
+        <string role="key" value="userResources"></string>
+        <list></list>
+        <string role="key" value="version"></string>
+        <int value="0"></int>
+       </dictionary>
+      </instance>
+      <instance class="exe.engine.notaidevice.NotaIdevice" reference="8">
+       <dictionary>
+        <string role="key" value="_title"></string>
+        <unicode value="Logo"></unicode>
+        <string role="key" value="_author"></string>
+        <unicode value="exelearning.net"></unicode>
+        <string role="key" value="_commentInstruc"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="_purpose"></string>
+        <unicode value=""></unicode>
+        <string role="key" value="_tip"></string>
+        <unicode value="Note"></unicode>
+        <string role="key" value="_typeName"></string>
+        <unicode value="Note"></unicode>
+        <string role="key" value="commentTextArea"></string>
+        <instance class="exe.engine.field.TextAreaField" reference="9">
+         <dictionary>
+          <string role="key" value="_id"></string>
+          <int value="134"></int>
+          <string role="key" value="_idevice"></string>
+          <reference key="8"></reference>
+          <string role="key" value="_instruc"></string>
+          <unicode value=""></unicode>
+          <string role="key" value="_name"></string>
+          <unicode value="Comment:"></unicode>
+          <string role="key" value="anchor_names"></string>
+          <list></list>
+          <string role="key" value="anchors_linked_from_fields"></string>
+          <dictionary></dictionary>
+          <string role="key" value="content_w_resourcePaths"></string>
+          <unicode content="true" value="&lt;p&gt;&lt;img src=&quot;resources/batexe_logo80.png&quot; width=&quot;80&quot; height=&quot;59&quot; /&gt;&lt;/p&gt;"></unicode>
+          <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+          <int value="4"></int>
+          <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+          <int value="2"></int>
+          <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+          <int value="3"></int>
+          <string role="key" value="htmlTag"></string>
+          <string value="div"></string>
+          <string role="key" value="images"></string>
+          <instance class="exe.engine.galleryidevice.GalleryImages">
+           <dictionary>
+            <string role="key" value=".listitems"></string>
+            <list>
+             <instance class="exe.engine.galleryidevice.GalleryImage">
+              <dictionary>
+               <string role="key" value="_caption"></string>
+               <instance class="exe.engine.field.TextField">
+                <dictionary>
+                 <string role="key" value="_id"></string>
+                 <int value="466"></int>
+                 <string role="key" value="_idevice"></string>
+                 <none></none>
+                 <string role="key" value="_instruc"></string>
+                 <string value=""></string>
+                 <string role="key" value="_name"></string>
+                 <string value=""></string>
+                 <string role="key" value="content"></string>
+                 <string value=""></string>
+                 <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                 <int value="4"></int>
+                </dictionary>
+               </instance>
+               <string role="key" value="_id"></string>
+               <unicode value="14_134.15"></unicode>
+               <string role="key" value="_imageResource"></string>
+               <instance class="exe.engine.resource.Resource" reference="10">
+                <dictionary>
+                 <string role="key" value="_idevice"></string>
+                 <reference key="8"></reference>
+                 <string role="key" value="_package"></string>
+                 <reference key="2"></reference>
+                 <string role="key" value="_storageName"></string>
+                 <string value="batexe_logo80.png"></string>
+                 <string role="key" value="_userName"></string>
+                 <string value="/tmp/tmpRfhKuV/batexe_logo80.png"></string>
+                 <string role="key" value="checksum"></string>
+                 <string value="7e040ba6b102733a12870efc421fbe15"></string>
+                 <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                 <int value="2"></int>
+                 <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                 <int value="2"></int>
+                 <string role="key" value="warningMsg"></string>
+                 <string value=""></string>
+                </dictionary>
+               </instance>
+               <string role="key" value="_parent"></string>
+               <reference key="9"></reference>
+               <string role="key" value="_thumbnailResource"></string>
+               <none></none>
+               <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+               <int value="3"></int>
+               <string role="key" value="makeThumbnail"></string>
+               <bool value="0"></bool>
+              </dictionary>
+             </instance>
+            </list>
+            <string role="key" value="idevice"></string>
+            <reference key="9"></reference>
+           </dictionary>
+          </instance>
+          <string role="key" value="intlinks_to_anchors"></string>
+          <dictionary></dictionary>
+          <string role="key" value="nextImageId"></string>
+          <int value="16"></int>
+          <string role="key" value="parentNode"></string>
+          <reference key="4"></reference>
+         </dictionary>
+        </instance>
+        <string role="key" value="edit"></string>
+        <bool value="0"></bool>
+        <string role="key" value="emphasis"></string>
+        <int value="1"></int>
+        <string role="key" value="exe.engine.notaidevice.NotaIdevice.persistenceVersion"></string>
+        <int value="7"></int>
+        <string role="key" value="icon"></string>
+        <string value=""></string>
+        <string role="key" value="id"></string>
+        <unicode value="14"></unicode>
+        <string role="key" value="lastIdevice"></string>
+        <bool value="0"></bool>
+        <string role="key" value="originalicon"></string>
+        <string value=""></string>
+        <string role="key" value="parentNode"></string>
+        <reference key="4"></reference>
+        <string role="key" value="systemResources"></string>
+        <list>
+         <string value="common.js"></string>
+        </list>
+        <string role="key" value="undo"></string>
+        <bool value="1"></bool>
+        <string role="key" value="userResources"></string>
+        <list>
+         <reference key="10"></reference>
+        </list>
+        <string role="key" value="version"></string>
+        <int value="0"></int>
+       </dictionary>
+      </instance>
+     </list>
+     <string role="key" value="_id"></string>
+     <unicode value="0"></unicode>
+     <string role="key" value="_package"></string>
+     <reference key="2"></reference>
+     <string role="key" value="anchor_fields"></string>
+     <list></list>
+     <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+     <int value="2"></int>
+     <string role="key" value="exportType"></string>
+     <string value="website"></string>
+     <string role="key" value="last_full_node_path"></string>
+     <string value="exe-node:BatexeGo"></string>
+     <string role="key" value="parent"></string>
+     <none></none>
+     <string role="key" value="top_anchors_linked_from_fields"></string>
+     <list>
+      <instance class="exe.engine.field.TextAreaField" reference="11">
+       <dictionary>
+        <string role="key" value="_id"></string>
+        <unicode value="120_2"></unicode>
+        <string role="key" value="_idevice"></string>
+        <instance class="exe.engine.jsidevice.JsIdevice" reference="12">
+         <dictionary>
+          <string role="key" value="_title"></string>
+          <unicode value="Herramientas para el Diseño Universal para el Aprendizaje"></unicode>
+          <string role="key" value="_attributes"></string>
+          <list>
+           <tuple>
+            <string value="title"></string>
+            <list>
+             <string value="Title"></string>
+             <int value="0"></int>
+             <int value="0"></int>
+            </list>
+           </tuple>
+           <tuple>
+            <string value="category"></string>
+            <list>
+             <string value="Category"></string>
+             <int value="0"></int>
+             <int value="1"></int>
+            </list>
+           </tuple>
+           <tuple>
+            <string value="css-class"></string>
+            <list>
+             <string value="CSS class"></string>
+             <int value="0"></int>
+             <int value="2"></int>
+            </list>
+           </tuple>
+           <tuple>
+            <string value="icon"></string>
+            <list>
+             <string value="Icon"></string>
+             <int value="0"></int>
+             <int value="3"></int>
+            </list>
+           </tuple>
+          </list>
+          <string role="key" value="_author"></string>
+          <string value=""></string>
+          <string role="key" value="_iDeviceDir"></string>
+          <string value="text"></string>
+          <string role="key" value="_purpose"></string>
+          <string value=""></string>
+          <string role="key" value="_tip"></string>
+          <string value=""></string>
+          <string role="key" value="_typeName"></string>
+          <unicode value="Text"></unicode>
+          <string role="key" value="_valid"></string>
+          <bool value="1"></bool>
+          <string role="key" value="class_"></string>
+          <unicode value="text"></unicode>
+          <string role="key" value="edit"></string>
+          <bool value="0"></bool>
+          <string role="key" value="emphasis"></string>
+          <int value="1"></int>
+          <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+          <int value="1"></int>
+          <string role="key" value="fields"></string>
+          <list>
+           <reference key="11"></reference>
+          </list>
+          <string role="key" value="icon"></string>
+          <unicode value=""></unicode>
+          <string role="key" value="id"></string>
+          <unicode value="19"></unicode>
+          <string role="key" value="ideviceCategory"></string>
+          <unicode value="Text and Tasks"></unicode>
+          <string role="key" value="lastIdevice"></string>
+          <bool value="0"></bool>
+          <string role="key" value="nextFieldId"></string>
+          <int value="3"></int>
+          <string role="key" value="originalicon"></string>
+          <string value=""></string>
+          <string role="key" value="parentNode"></string>
+          <instance class="exe.engine.node.Node" reference="13">
+           <dictionary>
+            <string role="key" value="_title"></string>
+            <unicode value="Otros proyectos DUA"></unicode>
+            <string role="key" value="idevices"></string>
+            <list>
+             <reference key="12"></reference>
+            </list>
+            <string role="key" value="_id"></string>
+            <unicode value="7"></unicode>
+            <string role="key" value="_package"></string>
+            <reference key="2"></reference>
+            <string role="key" value="anchor_fields"></string>
+            <list></list>
+            <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+            <int value="2"></int>
+            <string role="key" value="exportType"></string>
+            <string value="website"></string>
+            <string role="key" value="last_full_node_path"></string>
+            <string value="exe-node:BatexeGo:Otros%20proyectos%20DUA"></string>
+            <string role="key" value="parent"></string>
+            <reference key="4"></reference>
+            <string role="key" value="top_anchors_linked_from_fields"></string>
+            <list></list>
+            <string role="key" value="children"></string>
+            <list></list>
+           </dictionary>
+          </instance>
+          <string role="key" value="systemResources"></string>
+          <list></list>
+          <string role="key" value="undo"></string>
+          <bool value="1"></bool>
+          <string role="key" value="userResources"></string>
+          <list></list>
+          <string role="key" value="version"></string>
+          <int value="0"></int>
+         </dictionary>
+        </instance>
+        <string role="key" value="_instruc"></string>
+        <string value=""></string>
+        <string role="key" value="_name"></string>
+        <string value=""></string>
+        <string role="key" value="anchor_names"></string>
+        <list></list>
+        <string role="key" value="anchors_linked_from_fields"></string>
+        <dictionary></dictionary>
+        <string role="key" value="content_w_resourcePaths"></string>
+        <unicode content="true" value="&lt;div class=&quot;exe-text&quot;&gt;&lt;p&gt;Además de la barra de accesibilidad &lt;a href=&quot;exe-node:BatexeGo#auto_top&quot;&gt;BatexeGo&lt;/a&gt;, existen las siguientes utilidades:&lt;/p&gt;
+&lt;h3&gt;Análisis de Legibilidad de recursos escritos&lt;/h3&gt;
+&lt;h4 style=&quot;padding-left: 30px;&quot;&gt;&lt;a href=&quot;https://jjdeharo.github.io/utilidades/legibilidad/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Calculadora de legibilidad&lt;/a&gt;&lt;/h4&gt;
+&lt;p style=&quot;padding-left: 30px;&quot;&gt;Los&lt;strong&gt; índices de legibilidad&lt;/strong&gt; son herramientas que ayudan a medir la dificultad de un texto en función de su estructura lingüística. La calculadora de índice de legibilidad utiliza fórmulas específicas para los idiomas castellano, catalán, gallego, euskera e inglés, con el fin de proporcionar una estimación de la dificultad del texto en esos idiomas.&lt;/p&gt;
+&lt;p style=&quot;padding-left: 30px;&quot;&gt;Con esta calculadora podemos comprobar si la complejidad de los textos que hacemos están en consonancia con los alumnos a los que van dirigidos. Puedes acceder a través del enlace &lt;a href=&quot;https://jjdeharo.github.io/utilidades/legibilidad/index.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;CAnálisis &lt;br /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;Análisis de la riqueza y complejidad léxica de los recursos de texto&lt;/h3&gt;
+&lt;h4 style=&quot;padding-left: 30px;&quot;&gt;&lt;a href=&quot;https://jjdeharo.github.io/utilidades/entropia/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Calculadora de Entropía, Redundancia y Densidad del Léxico&lt;/a&gt;&lt;/h4&gt;
+&lt;p style=&quot;padding-left: 30px;&quot;&gt;Esta herramienta facilita el análisis de la riqueza léxica en textos, respaldando el Diseño Universal para el Aprendizaje (DUA) al brindar información sobre la complejidad de los recursos escritos. Esto permite adaptar y personalizar contenidos para satisfacer las necesidades educativas del alumnado.&lt;/p&gt;
+&lt;h3&gt;COVOTE&lt;/h3&gt;
+&lt;h4 style=&quot;padding-left: 30px;&quot;&gt;&lt;a href=&quot;https://jjdeharo.github.io/utilidades/Conversor_de_Voz_a_Texto/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Conversor de Voz a Texto&lt;/a&gt;&lt;/h4&gt;
+&lt;p style=&quot;padding-left: 30px;&quot;&gt;Este conversor de código abierto, transforma lo que capta a través del micrófono en texto. No funciona con Firefox, pero va bien en Chrome o Edge.&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;&lt;/div&gt;"></unicode>
+        <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+        <int value="4"></int>
+        <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+        <int value="2"></int>
+        <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+        <int value="3"></int>
+        <string role="key" value="htmlTag"></string>
+        <string value="div"></string>
+        <string role="key" value="images"></string>
+        <instance class="exe.engine.galleryidevice.GalleryImages">
+         <dictionary>
+          <string role="key" value=".listitems"></string>
+          <list></list>
+          <string role="key" value="idevice"></string>
+          <reference key="11"></reference>
+         </dictionary>
+        </instance>
+        <string role="key" value="intlinks_to_anchors"></string>
+        <dictionary>
+         <unicode role="key" value="exe-node:BatexeGo#auto_top"></unicode>
+         <reference key="4"></reference>
+        </dictionary>
+        <string role="key" value="nextImageId"></string>
+        <int value="0"></int>
+        <string role="key" value="parentNode"></string>
+        <reference key="13"></reference>
+       </dictionary>
+      </instance>
+     </list>
+     <string role="key" value="children"></string>
+     <list>
+      <instance class="exe.engine.node.Node" reference="16">
+       <dictionary>
+        <string role="key" value="_title"></string>
+        <unicode value="Aspectos a tener en cuenta"></unicode>
+        <string role="key" value="idevices"></string>
+        <list>
+         <instance class="exe.engine.jsidevice.JsIdevice" reference="14">
+          <dictionary>
+           <string role="key" value="_title"></string>
+           <unicode value=""></unicode>
+           <string role="key" value="_attributes"></string>
+           <list>
+            <tuple>
+             <string value="title"></string>
+             <list>
+              <string value="Title"></string>
+              <int value="0"></int>
+              <int value="0"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="category"></string>
+             <list>
+              <string value="Category"></string>
+              <int value="0"></int>
+              <int value="1"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="css-class"></string>
+             <list>
+              <string value="CSS class"></string>
+              <int value="0"></int>
+              <int value="2"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="icon"></string>
+             <list>
+              <string value="Icon"></string>
+              <int value="0"></int>
+              <int value="3"></int>
+             </list>
+            </tuple>
+           </list>
+           <string role="key" value="_author"></string>
+           <string value=""></string>
+           <string role="key" value="_iDeviceDir"></string>
+           <string value="text"></string>
+           <string role="key" value="_purpose"></string>
+           <string value=""></string>
+           <string role="key" value="_tip"></string>
+           <string value=""></string>
+           <string role="key" value="_typeName"></string>
+           <unicode value="Text"></unicode>
+           <string role="key" value="_valid"></string>
+           <bool value="1"></bool>
+           <string role="key" value="class_"></string>
+           <unicode value="text"></unicode>
+           <string role="key" value="edit"></string>
+           <bool value="0"></bool>
+           <string role="key" value="emphasis"></string>
+           <int value="0"></int>
+           <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+           <int value="1"></int>
+           <string role="key" value="fields"></string>
+           <list>
+            <instance class="exe.engine.field.TextAreaField" reference="15">
+             <dictionary>
+              <string role="key" value="_id"></string>
+              <unicode value="120_2"></unicode>
+              <string role="key" value="_idevice"></string>
+              <reference key="14"></reference>
+              <string role="key" value="_instruc"></string>
+              <string value=""></string>
+              <string role="key" value="_name"></string>
+              <string value=""></string>
+              <string role="key" value="anchor_names"></string>
+              <list></list>
+              <string role="key" value="anchors_linked_from_fields"></string>
+              <dictionary></dictionary>
+              <string role="key" value="content_w_resourcePaths"></string>
+              <unicode content="true" value="&lt;div class=&quot;exe-text&quot;&gt;&lt;h3&gt;Lector de texto en voz alta&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;El lector (&lt;em&gt;SpeechSynthesis&lt;/em&gt;) es capaz de leer en muchos idiomas, pero la disponibilidad de los mismos depende del &lt;strong&gt;navegador&lt;/strong&gt; y del &lt;strong&gt;sistema operativo&lt;/strong&gt;. En las pruebas realizadas se ha visto que con Chrome y Firefox los resultados son buenos en general.&lt;/li&gt;
+&lt;li&gt;En algunos dispositivos móviles Android se ha visto que cuando el móvil está configurado en determinados idiomas, como el catalán, el lector de voz no funciona.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Leer texto en varios idiomas&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Si hemos traducido la página con el botón traducir, 🌐, el lector leerá en el idioma de la traducción. &lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cuando no se selecciona ningún texto, el lector utilizará el idioma del documento, que es el que aparece entre paréntesis en el botón &lt;span style=&quot;text-decoration: underline;&quot;&gt;Leer&lt;/span&gt;. &lt;/strong&gt;Este idioma se define en eXeLearning en&lt;strong&gt; la pestaña Propiedades &amp;gt; Idioma.&lt;br /&gt;&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Si queremos &lt;span style=&quot;text-decoration: underline;&quot;&gt;&lt;strong&gt;leer en un idioma diferente&lt;/strong&gt;&lt;/span&gt; al del resto del documento, debemos &lt;strong&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;seleccionar el párrafo y pulsar sobre Leer.&lt;/span&gt;&lt;/strong&gt; En este caso el lector de voz comprobará el idioma del párrafo y lo leerá en consecuencia. El idioma del párrafo tenemos que haberlo &lt;strong&gt;definido previamente de forma manual&lt;/strong&gt; durante su creación&lt;strong&gt;. Si&lt;/strong&gt; un párrafo no tiene idioma predefinido, el lector de voz usará el idioma por defecto del documento. A continuación se explica cómo definir uno o más párrafos en idiomas diferentes al del resto del texto en eXeLearning.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;exe-fx exe-accordion&quot;&gt;
+&lt;h2&gt;Definir el idioma de un fragmento de texto en eXeLearning&lt;/h2&gt;
+Seleccionamos el texto al que queremos cambiar el idioma y en el menú del editor de eXe seleccionamos: &lt;strong&gt;Editar &amp;gt; Insertar / Editar atributos &amp;gt; Idioma&lt;/strong&gt;. Aquí escribiremos el código del idioma que queramos definir para un párrafo en concreto, por ejemplo: &lt;strong&gt;en&lt;/strong&gt; para el inglés.
+&lt;p&gt;&lt;img src=&quot;resources/imatge.1.png&quot; alt=&quot;Definir idioma de la selección&quot; style=&quot;display: block; margin-left: auto; margin-right: auto;&quot; width=&quot;354&quot; height=&quot;316&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Aquí tenemos una lista de idiomas comunes:&lt;/p&gt;
+&lt;p&gt;Español: es&lt;br /&gt;Catalan: ca&lt;br /&gt;Gallego: gl&lt;br /&gt;Vasco: eu&lt;br /&gt;Inglés: en&lt;br /&gt;Francés: fr&lt;br /&gt;Alemán: de&lt;br /&gt;Italiano: it&lt;br /&gt;Japonés: ja&lt;br /&gt;Chino: zh&lt;/p&gt;
+&lt;p&gt;Podemos encontrar más códigos de idiomas en &lt;a href=&quot;https://es.wikipedia.org/wiki/ISO_639-1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Wikipedia&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Esto no quiere decir que el lector lea en todos estos idiomas, ya que&lt;strong&gt; la disponibilidad de idiomas depende del navegador y del sistema operativo.&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;Ejemplos con varios idiomas&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Selecciona el párrafo que deseas escuchar y después pulsa el botón Leer:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span lang=&quot;eu&quot;&gt;&lt;strong&gt;Euskara&lt;/strong&gt;: eXeLearning programa software libre da eta intuitiboa eta erabilgarria ikasteko materialak sortzeko. Honek eskaintzen dituen aukerak, personalizazioak eta adaptazioak ikastaroa denok erabil dezaketen egokitzea ahalbidetzen du. Adibidez, multimedia eta interaktibitatea erabiliz ikasleak ikasteko prozesua bizirik dagoen jakiteko aukera izan dezakete.&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span lang=&quot;gl&quot;&gt;&lt;strong&gt;Galego&lt;/strong&gt;: eXeLearning é un software libre intuitivo e fácil de usar para crear materiais de ensinanza. As opcións, personalizacións e adaptacións que ofrece permiten ajustar o curso para que o poidan usar todos. Por exemplo, o uso de multimedia e interactividade permite aos estudantes experimentar o proceso de aprendizaxe mentres está en marcha.&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span lang=&quot;ca&quot;&gt;&lt;strong&gt;Català&lt;/strong&gt;: eXeLearning és un programari de codi obert intuïtiu i fàcil d'utilitzar per a crear materials d'ensenyament. Les opcions, personalitzacions i adaptacions que ofereix permeten ajustar el curs perquè el pugui utilitzar tothom. Per exemple, l'ús de multimèdia i interactivitat permet als estudiants experimentar el procés d'aprenentatge mentre està en marxa.&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span lang=&quot;en&quot;&gt;&lt;strong&gt;English&lt;/strong&gt;: eXeLearning is an intuitive and user-friendly open source software for creating teaching materials. The options, customization, and adaptations it offers allow the course to be adjusted so that everyone can use it. For example, the use of multimedia and interactivity allows students to experience the learning process as it happens.&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;h3&gt;Fuentes y tamaños&lt;/h3&gt;
+&lt;p&gt;El desplegable y los botones no funcionarán correctamente en los siguientes casos:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;En el caso de que hayamos cambiado el tipo de letra y/o el tamaño de forma manual, es decir, seleccionándolo del menú del editor de eXeLearning.&lt;/li&gt;
+&lt;li&gt;En el caso de haber copiado y pegado un texto con formato, ya que de este modo se pega también el tipo de letra y el tamaño. En eXeLearning podemos limpiar el formato a través del menú: &lt;strong&gt;Formato &amp;gt; Limpiar formato&lt;/strong&gt; para que el desplegable y los botones funcionen correctamente.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;"></unicode>
+              <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+              <int value="4"></int>
+              <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+              <int value="2"></int>
+              <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+              <int value="3"></int>
+              <string role="key" value="htmlTag"></string>
+              <string value="div"></string>
+              <string role="key" value="images"></string>
+              <instance class="exe.engine.galleryidevice.GalleryImages">
+               <dictionary>
+                <string role="key" value=".listitems"></string>
+                <list>
+                 <instance class="exe.engine.galleryidevice.GalleryImage">
+                  <dictionary>
+                   <string role="key" value="_caption"></string>
+                   <instance class="exe.engine.field.TextField">
+                    <dictionary>
+                     <string role="key" value="_id"></string>
+                     <int value="468"></int>
+                     <string role="key" value="_idevice"></string>
+                     <none></none>
+                     <string role="key" value="_instruc"></string>
+                     <string value=""></string>
+                     <string role="key" value="_name"></string>
+                     <string value=""></string>
+                     <string role="key" value="content"></string>
+                     <string value=""></string>
+                     <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                     <int value="4"></int>
+                    </dictionary>
+                   </instance>
+                   <string role="key" value="_id"></string>
+                   <unicode value="7_120_2.30"></unicode>
+                   <string role="key" value="_imageResource"></string>
+                   <instance class="exe.engine.resource.Resource" reference="17">
+                    <dictionary>
+                     <string role="key" value="_idevice"></string>
+                     <reference key="14"></reference>
+                     <string role="key" value="_package"></string>
+                     <reference key="2"></reference>
+                     <string role="key" value="_storageName"></string>
+                     <string value="imatge.1.png"></string>
+                     <string role="key" value="_userName"></string>
+                     <string value="/tmp/tmpRfhKuV/imatge.1.png"></string>
+                     <string role="key" value="checksum"></string>
+                     <string value="71db84d36ec60bc56e8bb222aede48fc"></string>
+                     <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                     <int value="2"></int>
+                     <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                     <int value="2"></int>
+                     <string role="key" value="warningMsg"></string>
+                     <string value=""></string>
+                    </dictionary>
+                   </instance>
+                   <string role="key" value="_parent"></string>
+                   <reference key="15"></reference>
+                   <string role="key" value="_thumbnailResource"></string>
+                   <none></none>
+                   <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                   <int value="3"></int>
+                   <string role="key" value="makeThumbnail"></string>
+                   <bool value="0"></bool>
+                  </dictionary>
+                 </instance>
+                </list>
+                <string role="key" value="idevice"></string>
+                <reference key="15"></reference>
+               </dictionary>
+              </instance>
+              <string role="key" value="intlinks_to_anchors"></string>
+              <dictionary></dictionary>
+              <string role="key" value="nextImageId"></string>
+              <int value="31"></int>
+              <string role="key" value="parentNode"></string>
+              <reference key="16"></reference>
+             </dictionary>
+            </instance>
+           </list>
+           <string role="key" value="icon"></string>
+           <unicode value=""></unicode>
+           <string role="key" value="id"></string>
+           <unicode value="7"></unicode>
+           <string role="key" value="ideviceCategory"></string>
+           <unicode value="Text and Tasks"></unicode>
+           <string role="key" value="lastIdevice"></string>
+           <bool value="0"></bool>
+           <string role="key" value="nextFieldId"></string>
+           <int value="3"></int>
+           <string role="key" value="originalicon"></string>
+           <string value=""></string>
+           <string role="key" value="parentNode"></string>
+           <reference key="16"></reference>
+           <string role="key" value="systemResources"></string>
+           <list></list>
+           <string role="key" value="undo"></string>
+           <bool value="1"></bool>
+           <string role="key" value="userResources"></string>
+           <list>
+            <reference key="17"></reference>
+           </list>
+           <string role="key" value="version"></string>
+           <int value="0"></int>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="_id"></string>
+        <unicode value="5"></unicode>
+        <string role="key" value="_package"></string>
+        <reference key="2"></reference>
+        <string role="key" value="anchor_fields"></string>
+        <list></list>
+        <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+        <int value="2"></int>
+        <string role="key" value="exportType"></string>
+        <string value="website"></string>
+        <string role="key" value="last_full_node_path"></string>
+        <string value="exe-node:BatexeGo:Aspectos%20a%20tener%20en%20cuenta"></string>
+        <string role="key" value="parent"></string>
+        <reference key="4"></reference>
+        <string role="key" value="top_anchors_linked_from_fields"></string>
+        <list>
+         <instance class="exe.engine.field.TextAreaField" reference="18">
+          <dictionary>
+           <string role="key" value="_id"></string>
+           <unicode value="121_2"></unicode>
+           <string role="key" value="_idevice"></string>
+           <instance class="exe.engine.jsidevice.JsIdevice" reference="19">
+            <dictionary>
+             <string role="key" value="_title"></string>
+             <unicode value=""></unicode>
+             <string role="key" value="_attributes"></string>
+             <list>
+              <tuple>
+               <string value="title"></string>
+               <list>
+                <string value="Title"></string>
+                <int value="0"></int>
+                <int value="0"></int>
+               </list>
+              </tuple>
+              <tuple>
+               <string value="category"></string>
+               <list>
+                <string value="Category"></string>
+                <int value="0"></int>
+                <int value="1"></int>
+               </list>
+              </tuple>
+              <tuple>
+               <string value="css-class"></string>
+               <list>
+                <string value="CSS class"></string>
+                <int value="0"></int>
+                <int value="2"></int>
+               </list>
+              </tuple>
+              <tuple>
+               <string value="icon"></string>
+               <list>
+                <string value="Icon"></string>
+                <int value="0"></int>
+                <int value="3"></int>
+               </list>
+              </tuple>
+             </list>
+             <string role="key" value="_author"></string>
+             <string value=""></string>
+             <string role="key" value="_iDeviceDir"></string>
+             <string value="text"></string>
+             <string role="key" value="_purpose"></string>
+             <string value=""></string>
+             <string role="key" value="_tip"></string>
+             <string value=""></string>
+             <string role="key" value="_typeName"></string>
+             <unicode value="Text"></unicode>
+             <string role="key" value="_valid"></string>
+             <bool value="1"></bool>
+             <string role="key" value="class_"></string>
+             <unicode value="text"></unicode>
+             <string role="key" value="edit"></string>
+             <bool value="0"></bool>
+             <string role="key" value="emphasis"></string>
+             <int value="0"></int>
+             <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+             <int value="1"></int>
+             <string role="key" value="fields"></string>
+             <list>
+              <reference key="18"></reference>
+             </list>
+             <string role="key" value="icon"></string>
+             <unicode value=""></unicode>
+             <string role="key" value="id"></string>
+             <unicode value="10"></unicode>
+             <string role="key" value="ideviceCategory"></string>
+             <unicode value="Text and Tasks"></unicode>
+             <string role="key" value="lastIdevice"></string>
+             <bool value="0"></bool>
+             <string role="key" value="nextFieldId"></string>
+             <int value="3"></int>
+             <string role="key" value="originalicon"></string>
+             <string value=""></string>
+             <string role="key" value="parentNode"></string>
+             <instance class="exe.engine.node.Node" reference="22">
+              <dictionary>
+               <string role="key" value="_title"></string>
+               <unicode value="Código"></unicode>
+               <string role="key" value="idevices"></string>
+               <list>
+                <reference key="19"></reference>
+                <instance class="exe.engine.jsidevice.JsIdevice" reference="20">
+                 <dictionary>
+                  <string role="key" value="_title"></string>
+                  <unicode value="Agregar la barra de accesibilidad"></unicode>
+                  <string role="key" value="_attributes"></string>
+                  <list>
+                   <tuple>
+                    <string value="title"></string>
+                    <list>
+                     <string value="Title"></string>
+                     <int value="0"></int>
+                     <int value="0"></int>
+                    </list>
+                   </tuple>
+                   <tuple>
+                    <string value="category"></string>
+                    <list>
+                     <string value="Category"></string>
+                     <int value="0"></int>
+                     <int value="1"></int>
+                    </list>
+                   </tuple>
+                   <tuple>
+                    <string value="css-class"></string>
+                    <list>
+                     <string value="CSS class"></string>
+                     <int value="0"></int>
+                     <int value="2"></int>
+                    </list>
+                   </tuple>
+                   <tuple>
+                    <string value="icon"></string>
+                    <list>
+                     <string value="Icon"></string>
+                     <int value="0"></int>
+                     <int value="3"></int>
+                    </list>
+                   </tuple>
+                  </list>
+                  <string role="key" value="_author"></string>
+                  <string value=""></string>
+                  <string role="key" value="_iDeviceDir"></string>
+                  <string value="udl-content"></string>
+                  <string role="key" value="_purpose"></string>
+                  <string value=""></string>
+                  <string role="key" value="_tip"></string>
+                  <string value=""></string>
+                  <string role="key" value="_typeName"></string>
+                  <unicode value="UDL Content"></unicode>
+                  <string role="key" value="_valid"></string>
+                  <bool value="1"></bool>
+                  <string role="key" value="class_"></string>
+                  <unicode value="UDLcontent"></unicode>
+                  <string role="key" value="edit"></string>
+                  <bool value="0"></bool>
+                  <string role="key" value="emphasis"></string>
+                  <int value="1"></int>
+                  <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+                  <int value="1"></int>
+                  <string role="key" value="fields"></string>
+                  <list>
+                   <instance class="exe.engine.field.TextAreaField" reference="21">
+                    <dictionary>
+                     <string role="key" value="_id"></string>
+                     <unicode value="120_2"></unicode>
+                     <string role="key" value="_idevice"></string>
+                     <reference key="20"></reference>
+                     <string role="key" value="_instruc"></string>
+                     <string value=""></string>
+                     <string role="key" value="_name"></string>
+                     <string value=""></string>
+                     <string role="key" value="anchor_names"></string>
+                     <list></list>
+                     <string role="key" value="anchors_linked_from_fields"></string>
+                     <dictionary></dictionary>
+                     <string role="key" value="content_w_resourcePaths"></string>
+                     <unicode content="true" value="&lt;div class=&quot;exe-udlContent exe-udlContent-engagement&quot;&gt;&lt;section class=&quot;exe-udlContent-block js-hidden&quot;&gt;&lt;header class=&quot;exe-udlContent-header&quot;&gt;&lt;h2&gt;eXeLearning&lt;/h2&gt;&lt;/header&gt;&lt;div class=&quot;exe-udlContent-content&quot;&gt;&lt;div class=&quot;exe-udlContent-content-main&quot;&gt;&lt;p&gt;Una vez has copiado el código, en el editor de eXeLearning activa el &lt;strong&gt;modo avanzado&lt;/strong&gt;, copia y pega el código en la pestaña '&lt;strong&gt;Propiedades &amp;gt; Paquete &amp;gt; Opciones avanzadas &amp;gt; Personalizar la sección HEAD&lt;/strong&gt;'&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center&quot; style=&quot;width: 866px;&quot;&gt;&lt;img src=&quot;resources/imatge.4.png&quot; alt=&quot;El código debe pegar en la sección HEAD de la pestaña Propiedades&quot; width=&quot;866&quot; height=&quot;829&quot;&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;El código debe pegar en la sección HEAD de la pestaña Propiedades&lt;/em&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center license-CC0&quot; style=&quot;width: 800px;&quot;&gt;&lt;img src=&quot;resources/instalacion.gif&quot; alt=&quot;Instalación de la barra de accesibilidad en eXeLearning&quot; width=&quot;800&quot; height=&quot;557&quot;&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Instalación de la barra de accesibilidad en eXeLearning&lt;/em&gt;&lt;/span&gt; &lt;span class=&quot;license&quot;&gt;&lt;span class=&quot;sep&quot;&gt;(&lt;/span&gt;&lt;a href=&quot;http://creativecommons.org/publicdomain/zero/1.0/deed.es&quot; rel=&quot;license nofollow noopener&quot; target=&quot;_blank&quot; title=&quot;Creative Commons (CC0)&quot;&gt;CC0&lt;/a&gt;&lt;span class=&quot;sep&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;
+&lt;p&gt;Eso es todo, en cuanto guardes el proyecto esta barra aparecerá en el mismo editor de eXeLearning.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;exe-udlContent-block js-hidden&quot;&gt;&lt;header class=&quot;exe-udlContent-header&quot;&gt;&lt;h2&gt;TiddlyWiki&lt;/h2&gt;&lt;/header&gt;&lt;div class=&quot;exe-udlContent-content&quot;&gt;&lt;div class=&quot;exe-udlContent-content-main&quot;&gt;&lt;p&gt;En TiddlyWiki, los botones para ampliar y reducir la fuente, de entrada no funcionan. Si deseamos utilizarlos, debemos eliminar el tamaño de letra y la separación entre líneas del tiddler. Configuración &amp;gt; Aspecto &amp;gt; Ajustes del tema. Una vez allí eliminamos el contenido de &lt;strong&gt;Tamaño de fuente para el cuerpo del tiddler&lt;/strong&gt; y &lt;strong&gt;Altura de la línea para el cuerpo del tiddler. &lt;/strong&gt;En la siguiente imagen se ve cómo debe quedar:&lt;/p&gt;
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;img src=&quot;resources/imatge.3.png&quot; alt=&quot;Opciones a modificar en TiddlyWiki&quot; width=&quot;904&quot; height=&quot;184&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Para incorporar la barra de accesibilidad es muy sencillo:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Importa uno de los siguientes tiddlers en tu TiddlyWiki: Pulsa el botón derecho del ratón sobre el enlace y selecciona: Guardar enlace como, luego arrastra y suelta el archivo sobre tu TiddlyWiki:&lt;br&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/HTTPHeadersGoES.tid&quot; download=&quot;HTTPHeadersGoES.tid&quot;&gt;HTTPHeadersGoES.tid&lt;/a&gt;. Castellano.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/HTTPHeadersGoCA.tid&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;HTTPHeadersGoCA.tid&lt;/a&gt;.&amp;nbsp; Catalán.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/HTTPHeadersGoGL.tid&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;HTTPHeadersGoGL.tid&lt;/a&gt;. Gallego. Traducido por el Servicio de Innovación de la Consellería de Educación de la Xunta de Galicia.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;Guarda el archivo TiddlyWiki y actualízalo o vuélvelo a abrir y aparecerá la barra.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Aquí hay una animación del proceso:&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center license-CC0&quot; style=&quot;width: 800px;&quot;&gt;&lt;img src=&quot;resources/tiddlywiki.gif&quot; alt=&quot;Instalación de la barra de accesibilidad en TiddlyWiki&quot; width=&quot;800&quot; height=&quot;557&quot;&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Instalación de la barra de accesibilidad en TiddlyWiki&lt;/em&gt;&lt;/span&gt; &lt;span class=&quot;license&quot;&gt;&lt;span class=&quot;sep&quot;&gt;(&lt;/span&gt;&lt;a href=&quot;http://creativecommons.org/publicdomain/zero/1.0/deed.es&quot; rel=&quot;license nofollow noopener&quot; target=&quot;_blank&quot; title=&quot;Creative Commons (CC0)&quot;&gt;CC0&lt;/a&gt;&lt;span class=&quot;sep&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Si deseas traducir o cambiar el texto de los botones y del desplegable, abre el tiddler HTTPheadersGo que has importado antes y modifica los textos entre comillas que hay debajo de script&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center&quot; style=&quot;width: 827px;&quot;&gt;&lt;img src=&quot;resources/imatge.2.png&quot; alt=&quot;Códigio que puede traducirse o modificarse del tiddler HTTPheaders&quot; width=&quot;817&quot; height=&quot;653&quot;&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Código que puede traducirse o modificarse del tiddler HTTPheaders&lt;/em&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;exe-udlContent-block js-hidden&quot;&gt;&lt;header class=&quot;exe-udlContent-header&quot;&gt;&lt;h2&gt;WordPress&lt;/h2&gt;&lt;/header&gt;&lt;div class=&quot;exe-udlContent-content&quot;&gt;&lt;div class=&quot;exe-udlContent-content-main&quot;&gt;&lt;p&gt;Para añadir la barra de accesibilidad a WordPress dispones de varias posibilidades, aquí tienes un par de ellas.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Puedes modificar directamente la cabecera del tema seleccionando: &lt;strong&gt;Apariencia &amp;gt; Editor de archivos de temas &amp;gt; Cabecera del tema (header.php)&lt;/strong&gt; y pegando en la sección &lt;strong&gt;head&lt;/strong&gt; el código de la barra de accesibilidad.&lt;/li&gt;
+&lt;li&gt;Plugin de Insertar Headers y Footers: Este plugin te permite insertar cualquier tipo de código en el head o en el pie de página de tu sitio sin tener que editar archivos o código. Simplemente instala y activa el plugin, luego ve a Ajustes &amp;gt; Insertar Headers y Footers y agrega tu código.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Dependiendo del tema que tengas instalado es posible que alguno de los botones no funcione correctamente.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;exe-udlContent-block js-hidden&quot;&gt;&lt;header class=&quot;exe-udlContent-header&quot;&gt;&lt;h2&gt;Otras páginas web&lt;/h2&gt;&lt;/header&gt;&lt;div class=&quot;exe-udlContent-content&quot;&gt;&lt;div class=&quot;exe-udlContent-content-main&quot;&gt;&lt;p&gt;Si dispones de una página web, deberás acceder a la cabecera de la página y dentro de la sección &lt;code&gt;&lt;/code&gt; deberás pegar el código de la barra de accesibilidad.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;"></unicode>
+                     <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                     <int value="4"></int>
+                     <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+                     <int value="2"></int>
+                     <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+                     <int value="3"></int>
+                     <string role="key" value="htmlTag"></string>
+                     <string value="div"></string>
+                     <string role="key" value="images"></string>
+                     <instance class="exe.engine.galleryidevice.GalleryImages">
+                      <dictionary>
+                       <string role="key" value=".listitems"></string>
+                       <list>
+                        <instance class="exe.engine.galleryidevice.GalleryImage">
+                         <dictionary>
+                          <string role="key" value="_caption"></string>
+                          <instance class="exe.engine.field.TextField">
+                           <dictionary>
+                            <string role="key" value="_id"></string>
+                            <int value="460"></int>
+                            <string role="key" value="_idevice"></string>
+                            <none></none>
+                            <string role="key" value="_instruc"></string>
+                            <string value=""></string>
+                            <string role="key" value="_name"></string>
+                            <string value=""></string>
+                            <string role="key" value="content"></string>
+                            <string value=""></string>
+                            <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                            <int value="4"></int>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_id"></string>
+                          <unicode value="9_120_2.90"></unicode>
+                          <string role="key" value="_imageResource"></string>
+                          <instance class="exe.engine.resource.Resource" reference="23">
+                           <dictionary>
+                            <string role="key" value="_idevice"></string>
+                            <reference key="20"></reference>
+                            <string role="key" value="_package"></string>
+                            <reference key="2"></reference>
+                            <string role="key" value="_storageName"></string>
+                            <string value="tiddlywiki.gif"></string>
+                            <string role="key" value="_userName"></string>
+                            <string value="/tmp/tmpRfhKuV/tiddlywiki.gif"></string>
+                            <string role="key" value="checksum"></string>
+                            <string value="52fdde8bf8807a1c307db6d112a76269"></string>
+                            <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="warningMsg"></string>
+                            <string value=""></string>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_parent"></string>
+                          <reference key="21"></reference>
+                          <string role="key" value="_thumbnailResource"></string>
+                          <none></none>
+                          <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                          <int value="3"></int>
+                          <string role="key" value="makeThumbnail"></string>
+                          <bool value="0"></bool>
+                         </dictionary>
+                        </instance>
+                        <instance class="exe.engine.galleryidevice.GalleryImage">
+                         <dictionary>
+                          <string role="key" value="_caption"></string>
+                          <instance class="exe.engine.field.TextField">
+                           <dictionary>
+                            <string role="key" value="_id"></string>
+                            <int value="462"></int>
+                            <string role="key" value="_idevice"></string>
+                            <none></none>
+                            <string role="key" value="_instruc"></string>
+                            <string value=""></string>
+                            <string role="key" value="_name"></string>
+                            <string value=""></string>
+                            <string role="key" value="content"></string>
+                            <string value=""></string>
+                            <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                            <int value="4"></int>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_id"></string>
+                          <unicode value="9_120_2.91"></unicode>
+                          <string role="key" value="_imageResource"></string>
+                          <instance class="exe.engine.resource.Resource" reference="24">
+                           <dictionary>
+                            <string role="key" value="_idevice"></string>
+                            <reference key="20"></reference>
+                            <string role="key" value="_package"></string>
+                            <reference key="2"></reference>
+                            <string role="key" value="_storageName"></string>
+                            <string value="imatge.4.png"></string>
+                            <string role="key" value="_userName"></string>
+                            <string value="/tmp/tmpRfhKuV/imatge.4.png"></string>
+                            <string role="key" value="checksum"></string>
+                            <string value="0836b9bd8c94d258d10db51ef9a3a138"></string>
+                            <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="warningMsg"></string>
+                            <string value=""></string>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_parent"></string>
+                          <reference key="21"></reference>
+                          <string role="key" value="_thumbnailResource"></string>
+                          <none></none>
+                          <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                          <int value="3"></int>
+                          <string role="key" value="makeThumbnail"></string>
+                          <bool value="0"></bool>
+                         </dictionary>
+                        </instance>
+                        <instance class="exe.engine.galleryidevice.GalleryImage">
+                         <dictionary>
+                          <string role="key" value="_caption"></string>
+                          <instance class="exe.engine.field.TextField">
+                           <dictionary>
+                            <string role="key" value="_id"></string>
+                            <int value="463"></int>
+                            <string role="key" value="_idevice"></string>
+                            <none></none>
+                            <string role="key" value="_instruc"></string>
+                            <string value=""></string>
+                            <string role="key" value="_name"></string>
+                            <string value=""></string>
+                            <string role="key" value="content"></string>
+                            <string value=""></string>
+                            <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                            <int value="4"></int>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_id"></string>
+                          <unicode value="9_120_2.92"></unicode>
+                          <string role="key" value="_imageResource"></string>
+                          <instance class="exe.engine.resource.Resource" reference="25">
+                           <dictionary>
+                            <string role="key" value="_idevice"></string>
+                            <reference key="20"></reference>
+                            <string role="key" value="_package"></string>
+                            <reference key="2"></reference>
+                            <string role="key" value="_storageName"></string>
+                            <string value="imatge.3.png"></string>
+                            <string role="key" value="_userName"></string>
+                            <string value="/tmp/tmpRfhKuV/imatge.3.png"></string>
+                            <string role="key" value="checksum"></string>
+                            <string value="0903fb3256cfdd88191cdf7f0ce5f369"></string>
+                            <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="warningMsg"></string>
+                            <string value=""></string>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_parent"></string>
+                          <reference key="21"></reference>
+                          <string role="key" value="_thumbnailResource"></string>
+                          <none></none>
+                          <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                          <int value="3"></int>
+                          <string role="key" value="makeThumbnail"></string>
+                          <bool value="0"></bool>
+                         </dictionary>
+                        </instance>
+                        <instance class="exe.engine.galleryidevice.GalleryImage">
+                         <dictionary>
+                          <string role="key" value="_caption"></string>
+                          <instance class="exe.engine.field.TextField">
+                           <dictionary>
+                            <string role="key" value="_id"></string>
+                            <int value="465"></int>
+                            <string role="key" value="_idevice"></string>
+                            <none></none>
+                            <string role="key" value="_instruc"></string>
+                            <string value=""></string>
+                            <string role="key" value="_name"></string>
+                            <string value=""></string>
+                            <string role="key" value="content"></string>
+                            <string value=""></string>
+                            <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                            <int value="4"></int>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_id"></string>
+                          <unicode value="9_120_2.93"></unicode>
+                          <string role="key" value="_imageResource"></string>
+                          <instance class="exe.engine.resource.Resource" reference="26">
+                           <dictionary>
+                            <string role="key" value="_idevice"></string>
+                            <reference key="20"></reference>
+                            <string role="key" value="_package"></string>
+                            <reference key="2"></reference>
+                            <string role="key" value="_storageName"></string>
+                            <string value="imatge.2.png"></string>
+                            <string role="key" value="_userName"></string>
+                            <string value="/tmp/tmpRfhKuV/imatge.2.png"></string>
+                            <string role="key" value="checksum"></string>
+                            <string value="0e175fd99d12418a2875352bedaf6158"></string>
+                            <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="warningMsg"></string>
+                            <string value=""></string>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_parent"></string>
+                          <reference key="21"></reference>
+                          <string role="key" value="_thumbnailResource"></string>
+                          <none></none>
+                          <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                          <int value="3"></int>
+                          <string role="key" value="makeThumbnail"></string>
+                          <bool value="0"></bool>
+                         </dictionary>
+                        </instance>
+                        <instance class="exe.engine.galleryidevice.GalleryImage">
+                         <dictionary>
+                          <string role="key" value="_caption"></string>
+                          <instance class="exe.engine.field.TextField">
+                           <dictionary>
+                            <string role="key" value="_id"></string>
+                            <int value="467"></int>
+                            <string role="key" value="_idevice"></string>
+                            <none></none>
+                            <string role="key" value="_instruc"></string>
+                            <string value=""></string>
+                            <string role="key" value="_name"></string>
+                            <string value=""></string>
+                            <string role="key" value="content"></string>
+                            <string value=""></string>
+                            <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                            <int value="4"></int>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_id"></string>
+                          <unicode value="9_120_2.94"></unicode>
+                          <string role="key" value="_imageResource"></string>
+                          <instance class="exe.engine.resource.Resource" reference="27">
+                           <dictionary>
+                            <string role="key" value="_idevice"></string>
+                            <reference key="20"></reference>
+                            <string role="key" value="_package"></string>
+                            <reference key="2"></reference>
+                            <string role="key" value="_storageName"></string>
+                            <string value="instalacion.gif"></string>
+                            <string role="key" value="_userName"></string>
+                            <string value="/tmp/tmpRfhKuV/instalacion.gif"></string>
+                            <string role="key" value="checksum"></string>
+                            <string value="e04e213436b67d399e5dffdfd71cc3ae"></string>
+                            <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                            <int value="2"></int>
+                            <string role="key" value="warningMsg"></string>
+                            <string value=""></string>
+                           </dictionary>
+                          </instance>
+                          <string role="key" value="_parent"></string>
+                          <reference key="21"></reference>
+                          <string role="key" value="_thumbnailResource"></string>
+                          <none></none>
+                          <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                          <int value="3"></int>
+                          <string role="key" value="makeThumbnail"></string>
+                          <bool value="0"></bool>
+                         </dictionary>
+                        </instance>
+                       </list>
+                       <string role="key" value="idevice"></string>
+                       <reference key="21"></reference>
+                      </dictionary>
+                     </instance>
+                     <string role="key" value="intlinks_to_anchors"></string>
+                     <dictionary></dictionary>
+                     <string role="key" value="nextImageId"></string>
+                     <int value="95"></int>
+                     <string role="key" value="parentNode"></string>
+                     <reference key="22"></reference>
+                    </dictionary>
+                   </instance>
+                  </list>
+                  <string role="key" value="icon"></string>
+                  <unicode value=""></unicode>
+                  <string role="key" value="id"></string>
+                  <unicode value="9"></unicode>
+                  <string role="key" value="ideviceCategory"></string>
+                  <unicode value="Text and Tasks"></unicode>
+                  <string role="key" value="lastIdevice"></string>
+                  <bool value="0"></bool>
+                  <string role="key" value="nextFieldId"></string>
+                  <int value="3"></int>
+                  <string role="key" value="originalicon"></string>
+                  <string value=""></string>
+                  <string role="key" value="parentNode"></string>
+                  <reference key="22"></reference>
+                  <string role="key" value="systemResources"></string>
+                  <list></list>
+                  <string role="key" value="undo"></string>
+                  <bool value="1"></bool>
+                  <string role="key" value="userResources"></string>
+                  <list>
+                   <reference key="23"></reference>
+                   <reference key="24"></reference>
+                   <reference key="25"></reference>
+                   <reference key="26"></reference>
+                   <reference key="27"></reference>
+                  </list>
+                  <string role="key" value="version"></string>
+                  <int value="0"></int>
+                 </dictionary>
+                </instance>
+               </list>
+               <string role="key" value="_id"></string>
+               <unicode value="4"></unicode>
+               <string role="key" value="_package"></string>
+               <reference key="2"></reference>
+               <string role="key" value="anchor_fields"></string>
+               <list></list>
+               <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+               <int value="2"></int>
+               <string role="key" value="exportType"></string>
+               <string value="website"></string>
+               <string role="key" value="last_full_node_path"></string>
+               <string value="exe-node:BatexeGo:C%C3%B3digo"></string>
+               <string role="key" value="parent"></string>
+               <reference key="4"></reference>
+               <string role="key" value="top_anchors_linked_from_fields"></string>
+               <list>
+                <instance class="exe.engine.field.TextAreaField" reference="28">
+                 <dictionary>
+                  <string role="key" value="_id"></string>
+                  <unicode value="120_2"></unicode>
+                  <string role="key" value="_idevice"></string>
+                  <instance class="exe.engine.jsidevice.JsIdevice" reference="29">
+                   <dictionary>
+                    <string role="key" value="_title"></string>
+                    <unicode value=""></unicode>
+                    <string role="key" value="_attributes"></string>
+                    <list>
+                     <tuple>
+                      <string value="title"></string>
+                      <list>
+                       <string value="Title"></string>
+                       <int value="0"></int>
+                       <int value="0"></int>
+                      </list>
+                     </tuple>
+                     <tuple>
+                      <string value="category"></string>
+                      <list>
+                       <string value="Category"></string>
+                       <int value="0"></int>
+                       <int value="1"></int>
+                      </list>
+                     </tuple>
+                     <tuple>
+                      <string value="css-class"></string>
+                      <list>
+                       <string value="CSS class"></string>
+                       <int value="0"></int>
+                       <int value="2"></int>
+                      </list>
+                     </tuple>
+                     <tuple>
+                      <string value="icon"></string>
+                      <list>
+                       <string value="Icon"></string>
+                       <int value="0"></int>
+                       <int value="3"></int>
+                      </list>
+                     </tuple>
+                    </list>
+                    <string role="key" value="_author"></string>
+                    <string value=""></string>
+                    <string role="key" value="_iDeviceDir"></string>
+                    <string value="text"></string>
+                    <string role="key" value="_purpose"></string>
+                    <string value=""></string>
+                    <string role="key" value="_tip"></string>
+                    <string value=""></string>
+                    <string role="key" value="_typeName"></string>
+                    <unicode value="Text"></unicode>
+                    <string role="key" value="_valid"></string>
+                    <bool value="1"></bool>
+                    <string role="key" value="class_"></string>
+                    <unicode value="text"></unicode>
+                    <string role="key" value="edit"></string>
+                    <bool value="0"></bool>
+                    <string role="key" value="emphasis"></string>
+                    <int value="0"></int>
+                    <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+                    <int value="1"></int>
+                    <string role="key" value="fields"></string>
+                    <list>
+                     <reference key="28"></reference>
+                    </list>
+                    <string role="key" value="icon"></string>
+                    <unicode value=""></unicode>
+                    <string role="key" value="id"></string>
+                    <unicode value="17"></unicode>
+                    <string role="key" value="ideviceCategory"></string>
+                    <unicode value="Text and Tasks"></unicode>
+                    <string role="key" value="lastIdevice"></string>
+                    <bool value="0"></bool>
+                    <string role="key" value="nextFieldId"></string>
+                    <int value="3"></int>
+                    <string role="key" value="originalicon"></string>
+                    <string value=""></string>
+                    <string role="key" value="parentNode"></string>
+                    <instance class="exe.engine.node.Node" reference="31">
+                     <dictionary>
+                      <string role="key" value="_title"></string>
+                      <unicode value="Traducción de un proyecto eXeLearning con BatexeGo"></unicode>
+                      <string role="key" value="idevices"></string>
+                      <list>
+                       <reference key="29"></reference>
+                      </list>
+                      <string role="key" value="_id"></string>
+                      <unicode value="6"></unicode>
+                      <string role="key" value="_package"></string>
+                      <reference key="2"></reference>
+                      <string role="key" value="anchor_fields"></string>
+                      <list></list>
+                      <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+                      <int value="2"></int>
+                      <string role="key" value="exportType"></string>
+                      <string value="website"></string>
+                      <string role="key" value="last_full_node_path"></string>
+                      <string value="exe-node:BatexeGo:Traducci%C3%B3n%20de%20un%20proyecto%20eXeLearning%20con%20BatexeGo"></string>
+                      <string role="key" value="parent"></string>
+                      <reference key="4"></reference>
+                      <string role="key" value="top_anchors_linked_from_fields"></string>
+                      <list></list>
+                      <string role="key" value="children"></string>
+                      <list></list>
+                     </dictionary>
+                    </instance>
+                    <string role="key" value="systemResources"></string>
+                    <list></list>
+                    <string role="key" value="undo"></string>
+                    <bool value="1"></bool>
+                    <string role="key" value="userResources"></string>
+                    <list>
+                     <instance class="exe.engine.resource.Resource" reference="30">
+                      <dictionary>
+                       <string role="key" value="_idevice"></string>
+                       <reference key="29"></reference>
+                       <string role="key" value="_package"></string>
+                       <reference key="2"></reference>
+                       <string role="key" value="_storageName"></string>
+                       <string value="traducir.gif"></string>
+                       <string role="key" value="_userName"></string>
+                       <string value="/tmp/tmpRfhKuV/traducir.gif"></string>
+                       <string role="key" value="checksum"></string>
+                       <string value="b83620d5cbffd7718a8e95538f9ff315"></string>
+                       <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                       <int value="2"></int>
+                       <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                       <int value="2"></int>
+                       <string role="key" value="warningMsg"></string>
+                       <string value=""></string>
+                      </dictionary>
+                     </instance>
+                    </list>
+                    <string role="key" value="version"></string>
+                    <int value="0"></int>
+                   </dictionary>
+                  </instance>
+                  <string role="key" value="_instruc"></string>
+                  <string value=""></string>
+                  <string role="key" value="_name"></string>
+                  <string value=""></string>
+                  <string role="key" value="anchor_names"></string>
+                  <list></list>
+                  <string role="key" value="anchors_linked_from_fields"></string>
+                  <dictionary></dictionary>
+                  <string role="key" value="content_w_resourcePaths"></string>
+                  <unicode content="true" value="&lt;div class=&quot;exe-text&quot;&gt;&lt;p&gt;Es posible traducir un proyecto, con muy poco esfuerzo, siguiendo estos pasos:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Crea una copia del proyecto de eXeLearning que quieras traducir.&lt;/li&gt;
+&lt;li&gt;Si todavía no lo has hecho, &lt;a href=&quot;exe-node:BatexeGo:C%C3%B3digo#auto_top&quot;&gt;añade BatexeGo&lt;/a&gt; a la copia que acabas de hacer..&lt;/li&gt;
+&lt;li&gt;Activa la traducción en el idioma que desees, seleccionándolo de la lista.&lt;/li&gt;
+&lt;li&gt;Se traducirá todo automáticamente, pero para que quede guardado en el ELP deberás ir abriendo y guardando cada iDevice de forma individual. Algunas cosas como los títulos no se traducen al abrir el iDevice.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;La ventaja de utilizar este sistema es que el traductor respeta el formato original de cada página, de forma que no tendrás que hacer cambios en el formato, únicamente abrir y guardar cada iDevice.&lt;/p&gt;
+&lt;p&gt;Aquí tienes una animación donde se ve el proceso:&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center license-CC0&quot; style=&quot;width: 800px;&quot;&gt;&lt;img src=&quot;resources/traducir.gif&quot; alt=&quot;Uso de BatexeGo para traducir los proyectos de eXeLearning de forma semiautomática.&quot; width=&quot;800&quot; height=&quot;557&quot; /&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Uso de BatexeGo para traducir los proyectos de eXeLearning de forma semiautomática.&lt;/em&gt;&lt;/span&gt; &lt;span class=&quot;license&quot;&gt;&lt;span class=&quot;sep&quot;&gt;(&lt;/span&gt;&lt;a href=&quot;http://creativecommons.org/publicdomain/zero/1.0/deed.es&quot; rel=&quot;license nofollow noopener&quot; target=&quot;_blank&quot; title=&quot;Creative Commons (CC0)&quot;&gt;CC0&lt;/a&gt;&lt;span class=&quot;sep&quot;&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;De esta manera obtendremos un ELP por cada idioma. Pero si solo nos interesa que los alumnos lo lean en su idioma, basta con hacer la instalación de la barra y luego ellos mismos pueden pulsar el botón traducir y seleccionar su idioma, además la traducción se les guardará entre sesiones sucesivas. Haciéndolo de este modo no se necesitan de varios ELP.&lt;/p&gt;&lt;/div&gt;"></unicode>
+                  <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                  <int value="4"></int>
+                  <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+                  <int value="2"></int>
+                  <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+                  <int value="3"></int>
+                  <string role="key" value="htmlTag"></string>
+                  <string value="div"></string>
+                  <string role="key" value="images"></string>
+                  <instance class="exe.engine.galleryidevice.GalleryImages">
+                   <dictionary>
+                    <string role="key" value=".listitems"></string>
+                    <list>
+                     <instance class="exe.engine.galleryidevice.GalleryImage">
+                      <dictionary>
+                       <string role="key" value="_caption"></string>
+                       <instance class="exe.engine.field.TextField">
+                        <dictionary>
+                         <string role="key" value="_id"></string>
+                         <int value="464"></int>
+                         <string role="key" value="_idevice"></string>
+                         <none></none>
+                         <string role="key" value="_instruc"></string>
+                         <string value=""></string>
+                         <string role="key" value="_name"></string>
+                         <string value=""></string>
+                         <string role="key" value="content"></string>
+                         <string value=""></string>
+                         <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                         <int value="4"></int>
+                        </dictionary>
+                       </instance>
+                       <string role="key" value="_id"></string>
+                       <unicode value="17_120_2.8"></unicode>
+                       <string role="key" value="_imageResource"></string>
+                       <reference key="30"></reference>
+                       <string role="key" value="_parent"></string>
+                       <reference key="28"></reference>
+                       <string role="key" value="_thumbnailResource"></string>
+                       <none></none>
+                       <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                       <int value="3"></int>
+                       <string role="key" value="makeThumbnail"></string>
+                       <bool value="0"></bool>
+                      </dictionary>
+                     </instance>
+                    </list>
+                    <string role="key" value="idevice"></string>
+                    <reference key="28"></reference>
+                   </dictionary>
+                  </instance>
+                  <string role="key" value="intlinks_to_anchors"></string>
+                  <dictionary>
+                   <unicode role="key" value="exe-node:BatexeGo:C%C3%B3digo#auto_top"></unicode>
+                   <reference key="22"></reference>
+                  </dictionary>
+                  <string role="key" value="nextImageId"></string>
+                  <int value="9"></int>
+                  <string role="key" value="parentNode"></string>
+                  <reference key="31"></reference>
+                 </dictionary>
+                </instance>
+               </list>
+               <string role="key" value="children"></string>
+               <list></list>
+              </dictionary>
+             </instance>
+             <string role="key" value="systemResources"></string>
+             <list></list>
+             <string role="key" value="undo"></string>
+             <bool value="1"></bool>
+             <string role="key" value="userResources"></string>
+             <list>
+              <instance class="exe.engine.resource.Resource" reference="32">
+               <dictionary>
+                <string role="key" value="_idevice"></string>
+                <reference key="19"></reference>
+                <string role="key" value="_package"></string>
+                <reference key="2"></reference>
+                <string role="key" value="_storageName"></string>
+                <string value="imatge.png"></string>
+                <string role="key" value="_userName"></string>
+                <string value="/tmp/tmpRfhKuV/imatge.png"></string>
+                <string role="key" value="checksum"></string>
+                <string value="d8556d931cc4bb270b3752c11cbd669c"></string>
+                <string role="key" value="exe.engine.resource.Resource.persistenceVersion"></string>
+                <int value="2"></int>
+                <string role="key" value="exe.engine.resource._Resource.persistenceVersion"></string>
+                <int value="2"></int>
+                <string role="key" value="warningMsg"></string>
+                <string value=""></string>
+               </dictionary>
+              </instance>
+             </list>
+             <string role="key" value="version"></string>
+             <int value="0"></int>
+            </dictionary>
+           </instance>
+           <string role="key" value="_instruc"></string>
+           <string value=""></string>
+           <string role="key" value="_name"></string>
+           <string value=""></string>
+           <string role="key" value="anchor_names"></string>
+           <list></list>
+           <string role="key" value="anchors_linked_from_fields"></string>
+           <dictionary></dictionary>
+           <string role="key" value="content_w_resourcePaths"></string>
+           <unicode content="true" value="&lt;div class=&quot;exe-text&quot;&gt;&lt;p&gt;En esta página podrás descargar el código para añadir la barra de accesibilidad a tu recurso. Pero antes te recomendamos que leas los &lt;a href=&quot;exe-node:BatexeGo:Aspectos%20a%20tener%20en%20cuenta#auto_top&quot;&gt;Aspectos a tener en cuenta&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;El código que deberás copiar y pegar, excepto para TiddlyWiki (véase más abajo), lo puedes obtener de los siguientes enlaces, según el idioma que prefieras:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/batexego_es.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Batexe_es:&lt;/a&gt; Castellano.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/batexego_ca.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Batexe_ca:&lt;/a&gt; Catalán.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/jjdeharo/batexe/main/batexego/batexego_gl.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Batexe_gl:&lt;/a&gt; Gallego. Traducido por el Servicio de Innovación de la Consellería de Educación de la Xunta de Galicia.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Este código hay que pegarlo en la sección &lt;strong&gt;head&lt;/strong&gt; de la página web. Un poco más abajo tienes la explicación para eXeLearning, TiddlyWiki, WordPress y una página web.&lt;/p&gt;
+&lt;p&gt;Si deseas &lt;strong&gt;traducir o cambiar el texto&lt;/strong&gt; de los botones y del desplegable, así como el destino del enlace '+Info' lo puedes hacer modificando las líneas 75 a 118, justo debajo de &lt;strong&gt;script&lt;/strong&gt;. Reemplaza el texto actual, que está entre comillas simples, por el que prefieras.&lt;/p&gt;
+&lt;figure class=&quot;exe-figure exe-image position-center&quot; style=&quot;width: 1000px;&quot;&gt;&lt;img src=&quot;resources/imatge.png&quot; alt=&quot;Fragmento de código que puede ser modificado por el uisuafrio&quot; width=&quot;1000&quot; height=&quot;507&quot; /&gt;
+&lt;figcaption class=&quot;figcaption&quot;&gt;&lt;span class=&quot;title&quot;&gt;&lt;em&gt;Fragmento del código que puede ser cambiado por el usuario&lt;br /&gt;&lt;/em&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;br /&gt;&lt;br /&gt;&lt;/p&gt;&lt;/div&gt;"></unicode>
+           <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+           <int value="4"></int>
+           <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+           <int value="2"></int>
+           <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+           <int value="3"></int>
+           <string role="key" value="htmlTag"></string>
+           <string value="div"></string>
+           <string role="key" value="images"></string>
+           <instance class="exe.engine.galleryidevice.GalleryImages">
+            <dictionary>
+             <string role="key" value=".listitems"></string>
+             <list>
+              <instance class="exe.engine.galleryidevice.GalleryImage">
+               <dictionary>
+                <string role="key" value="_caption"></string>
+                <instance class="exe.engine.field.TextField">
+                 <dictionary>
+                  <string role="key" value="_id"></string>
+                  <int value="461"></int>
+                  <string role="key" value="_idevice"></string>
+                  <none></none>
+                  <string role="key" value="_instruc"></string>
+                  <string value=""></string>
+                  <string role="key" value="_name"></string>
+                  <string value=""></string>
+                  <string role="key" value="content"></string>
+                  <string value=""></string>
+                  <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+                  <int value="4"></int>
+                 </dictionary>
+                </instance>
+                <string role="key" value="_id"></string>
+                <unicode value="10_121_2.28"></unicode>
+                <string role="key" value="_imageResource"></string>
+                <reference key="32"></reference>
+                <string role="key" value="_parent"></string>
+                <reference key="18"></reference>
+                <string role="key" value="_thumbnailResource"></string>
+                <none></none>
+                <string role="key" value="exe.engine.galleryidevice.GalleryImage.persistenceVersion"></string>
+                <int value="3"></int>
+                <string role="key" value="makeThumbnail"></string>
+                <bool value="0"></bool>
+               </dictionary>
+              </instance>
+             </list>
+             <string role="key" value="idevice"></string>
+             <reference key="18"></reference>
+            </dictionary>
+           </instance>
+           <string role="key" value="intlinks_to_anchors"></string>
+           <dictionary>
+            <unicode role="key" value="exe-node:BatexeGo:Aspectos%20a%20tener%20en%20cuenta#auto_top"></unicode>
+            <reference key="16"></reference>
+           </dictionary>
+           <string role="key" value="nextImageId"></string>
+           <int value="29"></int>
+           <string role="key" value="parentNode"></string>
+           <reference key="22"></reference>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="children"></string>
+        <list></list>
+       </dictionary>
+      </instance>
+      <reference key="22"></reference>
+      <reference key="31"></reference>
+      <reference key="13"></reference>
+      <instance class="exe.engine.node.Node" reference="35">
+       <dictionary>
+        <string role="key" value="_title"></string>
+        <unicode value="Créditos y contacto"></unicode>
+        <string role="key" value="idevices"></string>
+        <list>
+         <instance class="exe.engine.jsidevice.JsIdevice" reference="33">
+          <dictionary>
+           <string role="key" value="_title"></string>
+           <unicode value="Download source file"></unicode>
+           <string role="key" value="_attributes"></string>
+           <list>
+            <tuple>
+             <string value="title"></string>
+             <list>
+              <string value="Title"></string>
+              <int value="0"></int>
+              <int value="0"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="category"></string>
+             <list>
+              <string value="Category"></string>
+              <int value="0"></int>
+              <int value="1"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="css-class"></string>
+             <list>
+              <string value="CSS class"></string>
+              <int value="0"></int>
+              <int value="2"></int>
+             </list>
+            </tuple>
+            <tuple>
+             <string value="icon"></string>
+             <list>
+              <string value="Icon"></string>
+              <int value="0"></int>
+              <int value="3"></int>
+             </list>
+            </tuple>
+           </list>
+           <string role="key" value="_author"></string>
+           <string value=""></string>
+           <string role="key" value="_iDeviceDir"></string>
+           <string value="download-package"></string>
+           <string role="key" value="_purpose"></string>
+           <string value=""></string>
+           <string role="key" value="_tip"></string>
+           <string value=""></string>
+           <string role="key" value="_typeName"></string>
+           <unicode value="Download source file"></unicode>
+           <string role="key" value="_valid"></string>
+           <bool value="1"></bool>
+           <string role="key" value="class_"></string>
+           <unicode value="download-package"></unicode>
+           <string role="key" value="edit"></string>
+           <bool value="0"></bool>
+           <string role="key" value="emphasis"></string>
+           <int value="1"></int>
+           <string role="key" value="exe.engine.jsidevice.JsIdevice.persistenceVersion"></string>
+           <int value="1"></int>
+           <string role="key" value="fields"></string>
+           <list>
+            <instance class="exe.engine.field.TextAreaField" reference="34">
+             <dictionary>
+              <string role="key" value="_id"></string>
+              <unicode value="121_2"></unicode>
+              <string role="key" value="_idevice"></string>
+              <reference key="33"></reference>
+              <string role="key" value="_instruc"></string>
+              <string value=""></string>
+              <string role="key" value="_name"></string>
+              <string value=""></string>
+              <string role="key" value="anchor_names"></string>
+              <list></list>
+              <string role="key" value="anchors_linked_from_fields"></string>
+              <dictionary></dictionary>
+              <string role="key" value="content_w_resourcePaths"></string>
+              <unicode content="true" value="&lt;div class=&quot;exe-download-package-instructions&quot;&gt;&lt;table class=&quot;exe-table&quot;&gt;&lt;caption&gt;&lt;/caption&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;th&gt;Título&lt;/th&gt;
+&lt;td&gt;BatexeGo - Botones de accesibilidad para la web&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;Descripción&lt;/th&gt;
+&lt;td&gt;El código proporcionado en esta página cambia la fuente predeterminada por otras más accesibles, también permite aumentar o disminuir el tamaño de la fuente, así como leer el contenido en voz alta y traducir el texto en múltiples idiomas con la finalidad de aumentar la accesibilidad del recurso.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;Autoría&lt;/th&gt;
+&lt;td&gt;Juan José de Haro (jjdeharo@gmail.com), con la colaboración de ChatGPT&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;Licencia&lt;/th&gt;
+&lt;td&gt;&lt;a href=&quot;https://creativecommons.org/licenses/by-sa/4.0/&quot; rel=&quot;license&quot; class=&quot;cc cc-by-sa&quot;&gt;&lt;span&gt;&lt;/span&gt;Creative Commons BY-SA 4.0&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;DOI&lt;/th&gt;
+&lt;td&gt;&lt;a href=&quot;https://doi.org/10.5281/zenodo.7602659&quot;&gt;10.5281/zenodo.7602659&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;GitHub&lt;/th&gt;
+&lt;td&gt;&lt;a href=&quot;https://github.com/jjdeharo/batexe&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;https://github.com/jjdeharo/batexe&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p style=&quot;text-align: center;&quot;&gt;Si tienes preguntas puedes contactar con el autor o hacer la consulta en los grupos de Telegram: &lt;a href=&quot;https://t.me/eXeLearning&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;eXeLearning&lt;/a&gt; o &lt;a href=&quot;https://t.me/tiddlywiki&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;EduTiddlyWiki&lt;/a&gt;.&lt;/p&gt;
+&lt;p style=&quot;text-align: center;&quot;&gt;Este contenido fue creado con &lt;a href=&quot;http://exelearning.net/&quot;&gt;eXeLearning&lt;/a&gt;, el editor libre y de fuente abierta diseñado para crear recursos educativos.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;exe-download-package-link&quot;&gt;&lt;a href=&quot;exe-package:elp&quot;&gt;Descargar el fichero .elp&lt;/a&gt;&lt;/p&gt;"></unicode>
+              <string role="key" value="exe.engine.field.Field.persistenceVersion"></string>
+              <int value="4"></int>
+              <string role="key" value="exe.engine.field.FieldWithResources.persistenceVersion"></string>
+              <int value="2"></int>
+              <string role="key" value="exe.engine.field.TextAreaField.persistenceVersion"></string>
+              <int value="3"></int>
+              <string role="key" value="htmlTag"></string>
+              <string value="div"></string>
+              <string role="key" value="images"></string>
+              <instance class="exe.engine.galleryidevice.GalleryImages">
+               <dictionary>
+                <string role="key" value=".listitems"></string>
+                <list></list>
+                <string role="key" value="idevice"></string>
+                <reference key="34"></reference>
+               </dictionary>
+              </instance>
+              <string role="key" value="intlinks_to_anchors"></string>
+              <dictionary></dictionary>
+              <string role="key" value="nextImageId"></string>
+              <int value="0"></int>
+              <string role="key" value="parentNode"></string>
+              <reference key="35"></reference>
+             </dictionary>
+            </instance>
+           </list>
+           <string role="key" value="icon"></string>
+           <unicode value=""></unicode>
+           <string role="key" value="id"></string>
+           <unicode value="13"></unicode>
+           <string role="key" value="ideviceCategory"></string>
+           <unicode value="Other Contents"></unicode>
+           <string role="key" value="lastIdevice"></string>
+           <bool value="0"></bool>
+           <string role="key" value="nextFieldId"></string>
+           <int value="3"></int>
+           <string role="key" value="originalicon"></string>
+           <string value=""></string>
+           <string role="key" value="parentNode"></string>
+           <reference key="35"></reference>
+           <string role="key" value="systemResources"></string>
+           <list></list>
+           <string role="key" value="undo"></string>
+           <bool value="1"></bool>
+           <string role="key" value="userResources"></string>
+           <list></list>
+           <string role="key" value="version"></string>
+           <int value="0"></int>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="_id"></string>
+        <unicode value="2"></unicode>
+        <string role="key" value="_package"></string>
+        <reference key="2"></reference>
+        <string role="key" value="anchor_fields"></string>
+        <list></list>
+        <string role="key" value="exe.engine.node.Node.persistenceVersion"></string>
+        <int value="2"></int>
+        <string role="key" value="exportType"></string>
+        <string value="website"></string>
+        <string role="key" value="last_full_node_path"></string>
+        <string value="exe-node:BatexeGo:Cr%C3%A9ditos%20y%20contacto"></string>
+        <string role="key" value="parent"></string>
+        <reference key="4"></reference>
+        <string role="key" value="top_anchors_linked_from_fields"></string>
+        <list></list>
+        <string role="key" value="children"></string>
+        <list></list>
+       </dictionary>
+      </instance>
+     </list>
+    </dictionary>
+   </instance>
+   <unicode role="key" value="2"></unicode>
+   <reference key="35"></reference>
+   <unicode role="key" value="4"></unicode>
+   <reference key="22"></reference>
+   <unicode role="key" value="5"></unicode>
+   <reference key="16"></reference>
+   <unicode role="key" value="6"></unicode>
+   <reference key="31"></reference>
+   <unicode role="key" value="7"></unicode>
+   <reference key="13"></reference>
+  </dictionary>
+  <string role="key" value="_objectives"></string>
+  <unicode value=""></unicode>
+  <string role="key" value="_preknowledge"></string>
+  <unicode value=""></unicode>
+  <string role="key" value="_templateFile"></string>
+  <string value="Base"></string>
+  <string role="key" value="anchor_nodes"></string>
+  <list>
+   <reference key="16"></reference>
+   <reference key="22"></reference>
+   <reference key="4"></reference>
+  </list>
+  <string role="key" value="backgroundImgTile"></string>
+  <bool value="0"></bool>
+  <string role="key" value="currentNode"></string>
+  <reference key="22"></reference>
+  <string role="key" value="dublinCore"></string>
+  <instance class="exe.engine.package.DublinCore">
+   <dictionary>
+    <string role="key" value="contributors"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="coverage"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="creator"></string>
+    <unicode value="Juan José de Haro (jjdeharo@gmail.com), con la colaboración de ChatGPT"></unicode>
+    <string role="key" value="date"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="description"></string>
+    <unicode value="El código proporcionado en esta página cambia la fuente predeterminada por otras más accesibles, también permite aumentar o disminuir el tamaño de la fuente, así como leer el contenido en voz alta y traducir el texto a múltiples idiomas con la finalidad de aumentar la accesibilidad del recurso."></unicode>
+    <string role="key" value="format"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="identifier"></string>
+    <unicode value="4a7d755e-34a5-410a-a7d4-601881136623"></unicode>
+    <string role="key" value="language"></string>
+    <unicode value="es"></unicode>
+    <string role="key" value="publisher"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="relation"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="rights"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="source"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="subject"></string>
+    <unicode value=""></unicode>
+    <string role="key" value="title"></string>
+    <unicode value="BatexeGo - Barra de accesibilidad para la web"></unicode>
+    <string role="key" value="type"></string>
+    <unicode value=""></unicode>
+   </dictionary>
+  </instance>
+  <string role="key" value="exe.engine.package.Package.persistenceVersion"></string>
+  <int value="16"></int>
+  <string role="key" value="exportMetadataType"></string>
+  <unicode value="LOMES"></unicode>
+  <string role="key" value="exportSource"></string>
+  <bool value="1"></bool>
+  <string role="key" value="footer"></string>
+  <unicode value=""></unicode>
+  <string role="key" value="isLoading"></string>
+  <bool value="0"></bool>
+  <string role="key" value="license"></string>
+  <unicode value="creative commons: attribution - share alike 4.0"></unicode>
+  <string role="key" value="lom"></string>
+  <instance class="exe.engine.lom.lomsubs.lomSub">
+   <dictionary>
+    <string role="key" value="__index__"></string>
+    <dictionary></dictionary>
+    <string role="key" value="__oldchild__"></string>
+    <none></none>
+    <string role="key" value="annotation"></string>
+    <list></list>
+    <string role="key" value="classification"></string>
+    <list></list>
+    <string role="key" value="educational"></string>
+    <list>
+     <instance class="exe.engine.lom.lomsubs.educationalSub">
+      <dictionary>
+       <string role="key" value="cognitiveProcess"></string>
+       <list></list>
+       <string role="key" value="context"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.contextSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOMv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.contextValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="other"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+        <instance class="exe.engine.lom.lomsubs.contextSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOMv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.contextValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="school"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="description"></string>
+       <list></list>
+       <string role="key" value="difficulty"></string>
+       <none></none>
+       <string role="key" value="intendedEndUserRole"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.intendedEndUserRoleSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOMv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.intendedEndUserRoleValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="learner"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="interactivityLevel"></string>
+       <none></none>
+       <string role="key" value="interactivityType"></string>
+       <none></none>
+       <string role="key" value="language"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="es"></string>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="learningResourceType"></string>
+       <list></list>
+       <string role="key" value="semanticDensity"></string>
+       <none></none>
+       <string role="key" value="typicalAgeRange"></string>
+       <list></list>
+       <string role="key" value="typicalLearningTime"></string>
+       <none></none>
+      </dictionary>
+     </instance>
+    </list>
+    <string role="key" value="general"></string>
+    <instance class="exe.engine.lom.lomsubs.generalSub">
+     <dictionary>
+      <string role="key" value="aggregationLevel"></string>
+      <instance class="exe.engine.lom.lomsubs.aggregationLevelSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="source"></string>
+        <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="string"></string>
+          <list></list>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="source"></string>
+          <string role="key" value="valueOf_"></string>
+          <string value="LOMv1.0"></string>
+         </dictionary>
+        </instance>
+        <string role="key" value="uniqueElementName"></string>
+        <string value="aggregationLevel"></string>
+        <string role="key" value="value"></string>
+        <instance class="exe.engine.lom.lomsubs.aggregationLevelValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <none></none>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="value"></string>
+          <string role="key" value="value"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="2"></string>
+         </dictionary>
+        </instance>
+       </dictionary>
+      </instance>
+      <string role="key" value="coverage"></string>
+      <list></list>
+      <string role="key" value="description"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.descriptionSub">
+        <dictionary>
+         <string role="key" value="extensiontype_"></string>
+         <none></none>
+         <string role="key" value="string"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.LangStringSub">
+           <dictionary>
+            <string role="key" value="language"></string>
+            <string value="es"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="El c\xc3\xb3digo proporcionado en esta p\xc3\xa1gina cambia la fuente predeterminada por otras m\xc3\xa1s accesibles, tambi\xc3\xa9n permite aumentar o disminuir el tama\xc3\xb1o de la fuente, as\xc3\xad como leer el contenido en voz alta y traducir el texto a m\xc3\xbaltiples idiomas con la finalidad de aumentar la accesibilidad del recurso."></string>
+           </dictionary>
+          </instance>
+         </list>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="identifier"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.identifierSub">
+        <dictionary>
+         <string role="key" value="catalog"></string>
+         <instance class="exe.engine.lom.lomsubs.catalogSub">
+          <dictionary>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="catalog"></string>
+           <string role="key" value="valueOf_"></string>
+           <unicode value="My Catalog"></unicode>
+          </dictionary>
+         </instance>
+         <string role="key" value="entry"></string>
+         <instance class="exe.engine.lom.lomsubs.entrySub">
+          <dictionary>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="entry"></string>
+           <string role="key" value="valueOf_"></string>
+           <unicode value="4a7d755e-34a5-410a-a7d4-601881136623"></unicode>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="keyword"></string>
+      <list></list>
+      <string role="key" value="language"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+        <dictionary>
+         <string role="key" value="extensiontype_"></string>
+         <none></none>
+         <string role="key" value="valueOf_"></string>
+         <string value="es"></string>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="structure"></string>
+      <none></none>
+      <string role="key" value="title"></string>
+      <instance class="exe.engine.lom.lomsubs.titleSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="string"></string>
+        <list>
+         <instance class="exe.engine.lom.lomsubs.LangStringSub">
+          <dictionary>
+           <string role="key" value="language"></string>
+           <string value="es"></string>
+           <string role="key" value="valueOf_"></string>
+           <string value="BatexeGo - Barra de accesibilidad para la web"></string>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="uniqueElementName"></string>
+        <none></none>
+       </dictionary>
+      </instance>
+      <string role="key" value="uniqueElementName"></string>
+      <string value="general"></string>
+     </dictionary>
+    </instance>
+    <string role="key" value="lifeCycle"></string>
+    <instance class="exe.engine.lom.lomsubs.lifeCycleSub">
+     <dictionary>
+      <string role="key" value="contribute"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.contributeSub">
+        <dictionary>
+         <string role="key" value="date"></string>
+         <instance class="exe.engine.lom.lomsubs.dateSub">
+          <dictionary>
+           <string role="key" value="dateTime"></string>
+           <instance class="exe.engine.lom.lomsubs.DateTimeValueSub">
+            <dictionary>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="dateTime"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="2023-02-02T17:55:41.00+01:00"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="description"></string>
+           <instance class="exe.engine.lom.lomsubs.LanguageStringSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list>
+              <instance class="exe.engine.lom.lomsubs.LangStringSub">
+               <dictionary>
+                <string role="key" value="language"></string>
+                <string value="es"></string>
+                <string role="key" value="valueOf_"></string>
+                <string value="Fecha de creaci\xc3\xb3n de los metadatos"></string>
+               </dictionary>
+              </instance>
+             </list>
+            </dictionary>
+           </instance>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="uniqueElementName"></string>
+           <none></none>
+           <string role="key" value="valueOf_"></string>
+           <none></none>
+          </dictionary>
+         </instance>
+         <string role="key" value="entity"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.entitySub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="BEGIN:VCARD VERSION:3.0 FN:Juan Jos\xc3\xa9 de Haro (jjdeharo@gmail.com), con la colaboraci\xc3\xb3n de ChatGPT EMAIL;TYPE=INTERNET: ORG: END:VCARD"></string>
+           </dictionary>
+          </instance>
+         </list>
+         <string role="key" value="role"></string>
+         <instance class="exe.engine.lom.lomsubs.roleSub">
+          <dictionary>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="source"></string>
+           <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list></list>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="source"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="LOMv1.0"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="role"></string>
+           <string role="key" value="value"></string>
+           <instance class="exe.engine.lom.lomsubs.roleValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="source"></string>
+             <none></none>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="value"></string>
+             <string role="key" value="value"></string>
+             <none></none>
+             <string role="key" value="valueOf_"></string>
+             <string value="author"></string>
+            </dictionary>
+           </instance>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="status"></string>
+      <none></none>
+      <string role="key" value="uniqueElementName"></string>
+      <none></none>
+      <string role="key" value="version"></string>
+      <none></none>
+     </dictionary>
+    </instance>
+    <string role="key" value="metaMetadata"></string>
+    <instance class="exe.engine.lom.lomsubs.metaMetadataSub">
+     <dictionary>
+      <string role="key" value="contribute"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.contributeMetaSub">
+        <dictionary>
+         <string role="key" value="date"></string>
+         <instance class="exe.engine.lom.lomsubs.dateSub">
+          <dictionary>
+           <string role="key" value="dateTime"></string>
+           <instance class="exe.engine.lom.lomsubs.DateTimeValueSub">
+            <dictionary>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="dateTime"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="2023-02-02T17:51:03.00+01:00"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="description"></string>
+           <instance class="exe.engine.lom.lomsubs.LanguageStringSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list>
+              <instance class="exe.engine.lom.lomsubs.LangStringSub">
+               <dictionary>
+                <string role="key" value="language"></string>
+                <string value="es"></string>
+                <string role="key" value="valueOf_"></string>
+                <string value="Fecha de creaci\xc3\xb3n de los metadatos"></string>
+               </dictionary>
+              </instance>
+             </list>
+            </dictionary>
+           </instance>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="uniqueElementName"></string>
+           <none></none>
+           <string role="key" value="valueOf_"></string>
+           <none></none>
+          </dictionary>
+         </instance>
+         <string role="key" value="entity"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.entitySub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="BEGIN:VCARD VERSION:3.0 FN:Juan Jos\xc3\xa9 de Haro (jjdeharo@gmail.com), con la colaboraci\xc3\xb3n de ChatGPT EMAIL;TYPE=INTERNET: ORG: END:VCARD"></string>
+           </dictionary>
+          </instance>
+         </list>
+         <string role="key" value="role"></string>
+         <instance class="exe.engine.lom.lomsubs.roleSub">
+          <dictionary>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="source"></string>
+           <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list></list>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="source"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="LOMv1.0"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="role"></string>
+           <string role="key" value="value"></string>
+           <instance class="exe.engine.lom.lomsubs.roleValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="source"></string>
+             <none></none>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="value"></string>
+             <string role="key" value="value"></string>
+             <none></none>
+             <string role="key" value="valueOf_"></string>
+             <string value="creator"></string>
+            </dictionary>
+           </instance>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="identifier"></string>
+      <list></list>
+      <string role="key" value="language"></string>
+      <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="valueOf_"></string>
+        <string value="es"></string>
+       </dictionary>
+      </instance>
+      <string role="key" value="metadataSchema"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.metadataSchemaSub">
+        <dictionary>
+         <string role="key" value="valueOf_"></string>
+         <string value="LOMv1.0"></string>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="uniqueElementName"></string>
+      <string value="metaMetadata"></string>
+     </dictionary>
+    </instance>
+    <string role="key" value="relation"></string>
+    <list></list>
+    <string role="key" value="rights"></string>
+    <instance class="exe.engine.lom.lomsubs.rightsSub">
+     <dictionary>
+      <string role="key" value="access"></string>
+      <none></none>
+      <string role="key" value="copyrightAndOtherRestrictions"></string>
+      <instance class="exe.engine.lom.lomsubs.copyrightAndOtherRestrictionsSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="source"></string>
+        <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="string"></string>
+          <list></list>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="source"></string>
+          <string role="key" value="valueOf_"></string>
+          <string value="LOMv1.0"></string>
+         </dictionary>
+        </instance>
+        <string role="key" value="uniqueElementName"></string>
+        <string value="copyrightAndOtherRestrictions"></string>
+        <string role="key" value="value"></string>
+        <instance class="exe.engine.lom.lomsubs.copyrightAndOtherRestrictionsValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <none></none>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="value"></string>
+          <string role="key" value="value"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="yes"></string>
+         </dictionary>
+        </instance>
+       </dictionary>
+      </instance>
+      <string role="key" value="cost"></string>
+      <none></none>
+      <string role="key" value="description"></string>
+      <none></none>
+      <string role="key" value="uniqueElementName"></string>
+      <none></none>
+     </dictionary>
+    </instance>
+    <string role="key" value="technical"></string>
+    <none></none>
+   </dictionary>
+  </instance>
+  <string role="key" value="lomEs"></string>
+  <instance class="exe.engine.lom.lomsubs.lomSub">
+   <dictionary>
+    <string role="key" value="__index__"></string>
+    <dictionary></dictionary>
+    <string role="key" value="__oldchild__"></string>
+    <none></none>
+    <string role="key" value="annotation"></string>
+    <list></list>
+    <string role="key" value="classification"></string>
+    <list></list>
+    <string role="key" value="educational"></string>
+    <list>
+     <instance class="exe.engine.lom.lomsubs.educationalSub">
+      <dictionary>
+       <string role="key" value="cognitiveProcess"></string>
+       <list></list>
+       <string role="key" value="context"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.contextSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOM-ESv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.contextValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="presencial"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+        <instance class="exe.engine.lom.lomsubs.contextSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOM-ESv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.contextValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="classroom"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="description"></string>
+       <list></list>
+       <string role="key" value="difficulty"></string>
+       <none></none>
+       <string role="key" value="intendedEndUserRole"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.intendedEndUserRoleSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOM-ESv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.intendedEndUserRoleValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="learner"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="interactivityLevel"></string>
+       <none></none>
+       <string role="key" value="interactivityType"></string>
+       <none></none>
+       <string role="key" value="language"></string>
+       <list>
+        <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="es"></string>
+         </dictionary>
+        </instance>
+       </list>
+       <string role="key" value="learningResourceType"></string>
+       <list></list>
+       <string role="key" value="semanticDensity"></string>
+       <none></none>
+       <string role="key" value="typicalAgeRange"></string>
+       <list></list>
+       <string role="key" value="typicalLearningTime"></string>
+       <none></none>
+      </dictionary>
+     </instance>
+    </list>
+    <string role="key" value="general"></string>
+    <instance class="exe.engine.lom.lomsubs.generalSub">
+     <dictionary>
+      <string role="key" value="aggregationLevel"></string>
+      <instance class="exe.engine.lom.lomsubs.aggregationLevelSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="source"></string>
+        <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="string"></string>
+          <list></list>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="source"></string>
+          <string role="key" value="valueOf_"></string>
+          <string value="LOM-ESv1.0"></string>
+         </dictionary>
+        </instance>
+        <string role="key" value="uniqueElementName"></string>
+        <string value="aggregationLevel"></string>
+        <string role="key" value="value"></string>
+        <instance class="exe.engine.lom.lomsubs.aggregationLevelValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <none></none>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="value"></string>
+          <string role="key" value="value"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="2"></string>
+         </dictionary>
+        </instance>
+       </dictionary>
+      </instance>
+      <string role="key" value="coverage"></string>
+      <list></list>
+      <string role="key" value="description"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.descriptionSub">
+        <dictionary>
+         <string role="key" value="extensiontype_"></string>
+         <none></none>
+         <string role="key" value="string"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.LangStringSub">
+           <dictionary>
+            <string role="key" value="language"></string>
+            <string value="es"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="El c\xc3\xb3digo proporcionado en esta p\xc3\xa1gina cambia la fuente predeterminada por otras m\xc3\xa1s accesibles, tambi\xc3\xa9n permite aumentar o disminuir el tama\xc3\xb1o de la fuente, as\xc3\xad como leer el contenido en voz alta y traducir el texto a m\xc3\xbaltiples idiomas con la finalidad de aumentar la accesibilidad del recurso."></string>
+           </dictionary>
+          </instance>
+         </list>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="identifier"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.identifierSub">
+        <dictionary>
+         <string role="key" value="catalog"></string>
+         <instance class="exe.engine.lom.lomsubs.catalogSub">
+          <dictionary>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="catalog"></string>
+           <string role="key" value="valueOf_"></string>
+           <unicode value="My Catalog"></unicode>
+          </dictionary>
+         </instance>
+         <string role="key" value="entry"></string>
+         <instance class="exe.engine.lom.lomsubs.entrySub">
+          <dictionary>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="entry"></string>
+           <string role="key" value="valueOf_"></string>
+           <unicode value="4a7d755e-34a5-410a-a7d4-601881136623"></unicode>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="keyword"></string>
+      <list></list>
+      <string role="key" value="language"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+        <dictionary>
+         <string role="key" value="extensiontype_"></string>
+         <none></none>
+         <string role="key" value="valueOf_"></string>
+         <string value="es"></string>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="structure"></string>
+      <none></none>
+      <string role="key" value="title"></string>
+      <instance class="exe.engine.lom.lomsubs.titleSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="string"></string>
+        <list>
+         <instance class="exe.engine.lom.lomsubs.LangStringSub">
+          <dictionary>
+           <string role="key" value="language"></string>
+           <string value="es"></string>
+           <string role="key" value="valueOf_"></string>
+           <string value="BatexeGo - Barra de accesibilidad para la web"></string>
+          </dictionary>
+         </instance>
+        </list>
+        <string role="key" value="uniqueElementName"></string>
+        <none></none>
+       </dictionary>
+      </instance>
+      <string role="key" value="uniqueElementName"></string>
+      <string value="general"></string>
+     </dictionary>
+    </instance>
+    <string role="key" value="lifeCycle"></string>
+    <instance class="exe.engine.lom.lomsubs.lifeCycleSub">
+     <dictionary>
+      <string role="key" value="contribute"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.contributeSub">
+        <dictionary>
+         <string role="key" value="date"></string>
+         <instance class="exe.engine.lom.lomsubs.dateSub">
+          <dictionary>
+           <string role="key" value="dateTime"></string>
+           <instance class="exe.engine.lom.lomsubs.DateTimeValueSub">
+            <dictionary>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="dateTime"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="2023-02-02T17:55:41.00+01:00"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="description"></string>
+           <instance class="exe.engine.lom.lomsubs.LanguageStringSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list>
+              <instance class="exe.engine.lom.lomsubs.LangStringSub">
+               <dictionary>
+                <string role="key" value="language"></string>
+                <string value="es"></string>
+                <string role="key" value="valueOf_"></string>
+                <string value="Fecha de creaci\xc3\xb3n de los metadatos"></string>
+               </dictionary>
+              </instance>
+             </list>
+            </dictionary>
+           </instance>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="uniqueElementName"></string>
+           <none></none>
+           <string role="key" value="valueOf_"></string>
+           <none></none>
+          </dictionary>
+         </instance>
+         <string role="key" value="entity"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.entitySub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="BEGIN:VCARD VERSION:3.0 FN:Juan Jos\xc3\xa9 de Haro (jjdeharo@gmail.com), con la colaboraci\xc3\xb3n de ChatGPT EMAIL;TYPE=INTERNET: ORG: END:VCARD"></string>
+           </dictionary>
+          </instance>
+         </list>
+         <string role="key" value="role"></string>
+         <instance class="exe.engine.lom.lomsubs.roleSub">
+          <dictionary>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="source"></string>
+           <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list></list>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="source"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="LOM-ESv1.0"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="role"></string>
+           <string role="key" value="value"></string>
+           <instance class="exe.engine.lom.lomsubs.roleValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="source"></string>
+             <none></none>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="value"></string>
+             <string role="key" value="value"></string>
+             <none></none>
+             <string role="key" value="valueOf_"></string>
+             <string value="author"></string>
+            </dictionary>
+           </instance>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="status"></string>
+      <none></none>
+      <string role="key" value="uniqueElementName"></string>
+      <none></none>
+      <string role="key" value="version"></string>
+      <none></none>
+     </dictionary>
+    </instance>
+    <string role="key" value="metaMetadata"></string>
+    <instance class="exe.engine.lom.lomsubs.metaMetadataSub">
+     <dictionary>
+      <string role="key" value="contribute"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.contributeMetaSub">
+        <dictionary>
+         <string role="key" value="date"></string>
+         <instance class="exe.engine.lom.lomsubs.dateSub">
+          <dictionary>
+           <string role="key" value="dateTime"></string>
+           <instance class="exe.engine.lom.lomsubs.DateTimeValueSub">
+            <dictionary>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="dateTime"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="2023-02-02T17:51:03.00+01:00"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="description"></string>
+           <instance class="exe.engine.lom.lomsubs.LanguageStringSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list>
+              <instance class="exe.engine.lom.lomsubs.LangStringSub">
+               <dictionary>
+                <string role="key" value="language"></string>
+                <string value="es"></string>
+                <string role="key" value="valueOf_"></string>
+                <string value="Fecha de creaci\xc3\xb3n de los metadatos"></string>
+               </dictionary>
+              </instance>
+             </list>
+            </dictionary>
+           </instance>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="uniqueElementName"></string>
+           <none></none>
+           <string role="key" value="valueOf_"></string>
+           <none></none>
+          </dictionary>
+         </instance>
+         <string role="key" value="entity"></string>
+         <list>
+          <instance class="exe.engine.lom.lomsubs.entitySub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="BEGIN:VCARD VERSION:3.0 FN:Juan Jos\xc3\xa9 de Haro (jjdeharo@gmail.com), con la colaboraci\xc3\xb3n de ChatGPT EMAIL;TYPE=INTERNET: ORG: END:VCARD"></string>
+           </dictionary>
+          </instance>
+         </list>
+         <string role="key" value="role"></string>
+         <instance class="exe.engine.lom.lomsubs.roleSub">
+          <dictionary>
+           <string role="key" value="extensiontype_"></string>
+           <none></none>
+           <string role="key" value="source"></string>
+           <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="string"></string>
+             <list></list>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="source"></string>
+             <string role="key" value="valueOf_"></string>
+             <string value="LOM-ESv1.0"></string>
+            </dictionary>
+           </instance>
+           <string role="key" value="uniqueElementName"></string>
+           <string value="role"></string>
+           <string role="key" value="value"></string>
+           <instance class="exe.engine.lom.lomsubs.roleValueSub">
+            <dictionary>
+             <string role="key" value="extensiontype_"></string>
+             <none></none>
+             <string role="key" value="source"></string>
+             <none></none>
+             <string role="key" value="uniqueElementName"></string>
+             <string value="value"></string>
+             <string role="key" value="value"></string>
+             <none></none>
+             <string role="key" value="valueOf_"></string>
+             <string value="creator"></string>
+            </dictionary>
+           </instance>
+          </dictionary>
+         </instance>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="identifier"></string>
+      <list></list>
+      <string role="key" value="language"></string>
+      <instance class="exe.engine.lom.lomsubs.LanguageIdSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="valueOf_"></string>
+        <string value="es"></string>
+       </dictionary>
+      </instance>
+      <string role="key" value="metadataSchema"></string>
+      <list>
+       <instance class="exe.engine.lom.lomsubs.metadataSchemaSub">
+        <dictionary>
+         <string role="key" value="valueOf_"></string>
+         <string value="LOM-ESv1.0"></string>
+        </dictionary>
+       </instance>
+      </list>
+      <string role="key" value="uniqueElementName"></string>
+      <string value="metaMetadata"></string>
+     </dictionary>
+    </instance>
+    <string role="key" value="relation"></string>
+    <list></list>
+    <string role="key" value="rights"></string>
+    <instance class="exe.engine.lom.lomsubs.rightsSub">
+     <dictionary>
+      <string role="key" value="access"></string>
+      <instance class="exe.engine.lom.lomsubs.accessSub">
+       <dictionary>
+        <string role="key" value="accessType"></string>
+        <instance class="exe.engine.lom.lomsubs.accessTypeSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="string"></string>
+            <list></list>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="source"></string>
+            <string role="key" value="valueOf_"></string>
+            <string value="LOM-ESv1.0"></string>
+           </dictionary>
+          </instance>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="accessType"></string>
+          <string role="key" value="value"></string>
+          <instance class="exe.engine.lom.lomsubs.accessTypeValueSub">
+           <dictionary>
+            <string role="key" value="extensiontype_"></string>
+            <none></none>
+            <string role="key" value="source"></string>
+            <none></none>
+            <string role="key" value="uniqueElementName"></string>
+            <string value="value"></string>
+            <string role="key" value="value"></string>
+            <none></none>
+            <string role="key" value="valueOf_"></string>
+            <string value="universal"></string>
+           </dictionary>
+          </instance>
+         </dictionary>
+        </instance>
+        <string role="key" value="description"></string>
+        <instance class="exe.engine.lom.lomsubs.LanguageStringSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="string"></string>
+          <list>
+           <instance class="exe.engine.lom.lomsubs.LangStringSub">
+            <dictionary>
+             <string role="key" value="language"></string>
+             <string value="en"></string>
+             <string role="key" value="valueOf_"></string>
+             <unicode value="Default"></unicode>
+            </dictionary>
+           </instance>
+          </list>
+         </dictionary>
+        </instance>
+        <string role="key" value="uniqueElementName"></string>
+        <string value="access"></string>
+       </dictionary>
+      </instance>
+      <string role="key" value="copyrightAndOtherRestrictions"></string>
+      <instance class="exe.engine.lom.lomsubs.copyrightAndOtherRestrictionsSub">
+       <dictionary>
+        <string role="key" value="extensiontype_"></string>
+        <none></none>
+        <string role="key" value="source"></string>
+        <instance class="exe.engine.lom.lomsubs.sourceValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="string"></string>
+          <list></list>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="source"></string>
+          <string role="key" value="valueOf_"></string>
+          <string value="LOM-ESv1.0"></string>
+         </dictionary>
+        </instance>
+        <string role="key" value="uniqueElementName"></string>
+        <string value="copyrightAndOtherRestrictions"></string>
+        <string role="key" value="value"></string>
+        <instance class="exe.engine.lom.lomsubs.copyrightAndOtherRestrictionsValueSub">
+         <dictionary>
+          <string role="key" value="extensiontype_"></string>
+          <none></none>
+          <string role="key" value="source"></string>
+          <none></none>
+          <string role="key" value="uniqueElementName"></string>
+          <string value="value"></string>
+          <string role="key" value="value"></string>
+          <none></none>
+          <string role="key" value="valueOf_"></string>
+          <string value="creative commons: attribution - share alike"></string>
+         </dictionary>
+        </instance>
+       </dictionary>
+      </instance>
+      <string role="key" value="cost"></string>
+      <none></none>
+      <string role="key" value="description"></string>
+      <none></none>
+      <string role="key" value="uniqueElementName"></string>
+      <string value="rights"></string>
+     </dictionary>
+    </instance>
+    <string role="key" value="technical"></string>
+    <none></none>
+   </dictionary>
+  </instance>
+  <string role="key" value="mxmlforcemediaonly"></string>
+  <bool value="0"></bool>
+  <string role="key" value="mxmlheight"></string>
+  <string value=""></string>
+  <string role="key" value="mxmlprofilelist"></string>
+  <string value=""></string>
+  <string role="key" value="mxmlwidth"></string>
+  <string value=""></string>
+  <string role="key" value="release"></string>
+  <string value="2.8.1"></string>
+  <string role="key" value="resources"></string>
+  <dictionary>
+   <string role="key" value="0836b9bd8c94d258d10db51ef9a3a138"></string>
+   <list>
+    <reference key="24"></reference>
+   </list>
+   <string role="key" value="0903fb3256cfdd88191cdf7f0ce5f369"></string>
+   <list>
+    <reference key="25"></reference>
+   </list>
+   <string role="key" value="0e175fd99d12418a2875352bedaf6158"></string>
+   <list>
+    <reference key="26"></reference>
+   </list>
+   <string role="key" value="45fc5e6e55a5e2eb68f53daeca4882e5"></string>
+   <list>
+    <reference key="5"></reference>
+   </list>
+   <string role="key" value="52fdde8bf8807a1c307db6d112a76269"></string>
+   <list>
+    <reference key="23"></reference>
+   </list>
+   <string role="key" value="71db84d36ec60bc56e8bb222aede48fc"></string>
+   <list>
+    <reference key="17"></reference>
+   </list>
+   <string role="key" value="7e040ba6b102733a12870efc421fbe15"></string>
+   <list>
+    <reference key="10"></reference>
+   </list>
+   <string role="key" value="b83620d5cbffd7718a8e95538f9ff315"></string>
+   <list>
+    <reference key="30"></reference>
+   </list>
+   <string role="key" value="d8556d931cc4bb270b3752c11cbd669c"></string>
+   <list>
+    <reference key="32"></reference>
+   </list>
+   <string role="key" value="e04e213436b67d399e5dffdfd71cc3ae"></string>
+   <list>
+    <reference key="27"></reference>
+   </list>
+  </dictionary>
+  <string role="key" value="root"></string>
+  <reference key="4"></reference>
+  <string role="key" value="scolinks"></string>
+  <bool value="0"></bool>
+  <string role="key" value="scowsinglepage"></string>
+  <bool value="0"></bool>
+  <string role="key" value="scowwebsite"></string>
+  <bool value="0"></bool>
+  <string role="key" value="style"></string>
+  <unicode value="cedec"></unicode>
+  <string role="key" value="sugaractivityname"></string>
+  <string value=""></string>
+  <string role="key" value="sugarservicename"></string>
+  <string value=""></string>
+  <string role="key" value="tempFile"></string>
+  <bool value="0"></bool>
+ </dictionary>
+</instance>

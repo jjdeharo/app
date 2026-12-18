@@ -1,0 +1,38 @@
+# 1. Las aplicaciones de bilateria.org viven aquí
+
+Fecha: 2026-12-18 · Estado: aceptado
+
+## Contexto
+
+Unas sesenta páginas de las que reúne Escuela Bilateria seguían en el hosting de bilateria.org, sin historial de cambios.
+Juanjo pidió pasarlas a GitHub y dejar allí solo una redirección, que se borrará a los seis meses.
+
+## Decisión
+
+- Van a este repositorio, que ya servía en `jjdeharo.github.io/app/`, con la misma ruta que tenían en
+  `bilateria.org/app/`. Cambian solo `Parejas Aleatorias.html` (`utils_clas/parejas-aleatorias.html`), `aeim`
+  (`estudio/asistente/`), `docs/bilateria/clave-dicotomica-insectos.html` (en la raíz) y los tres subdominios:
+  `batexe` (`batexego/`), `latex` (`formulas-latex/`) y `capython` (`python/`).
+- bilateria.org responde con una redirección 301, con reglas en los `.htaccess`, hasta el **18 de junio de 2027**.
+- Los accesos a las aplicaciones de Gemini eran un programa en PHP que contaba las visitas; aquí son una página que
+  redirige, sin contador.
+- `.nojekyll`: sin él, GitHub Pages no sirve los archivos de eXeLearning cuyo nombre empieza por `_`.
+
+## Alternativas descartadas
+
+- Un repositorio por aplicación, como el ajedrez o el Voronoi: demasiados para páginas de un solo archivo.
+- `jjdeharo/bilateria`: es una copia antigua, con versiones que ya no se usan.
+
+## Lo que se queda en bilateria.org
+
+El blog, que es WordPress, y lo que necesita un servidor: Vilamussol, los contadores, los datos de Temps a Montflorit y
+el campus de Vibe Coding Educativo.
+
+## Evidencia
+
+El primer commit del traslado lleva los archivos tal como estaban. Comparadas una a una con las de bilateria.org en
+Chromium de escritorio y Firefox de móvil, las páginas dan el mismo contenido y los mismos errores (ninguno).
+
+En el mismo traslado se corrigieron ocho aplicaciones de matemáticas que daban soluciones falsas (los cuatro de signo,
+tres de monotonía y las derivadas compuestas). Cada solución se comparó con un cálculo numérico independiente: de 200
+ejercicios de cada una, las versiones antiguas de signo y monotonía fallaban entre 67 y 179; las corregidas, ninguno.

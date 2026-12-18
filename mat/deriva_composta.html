@@ -149,7 +149,7 @@
                 'next': 'Siguiente problema ⟶',
                 'correct': 'Correcto! 🎉',
                 'incorrect': 'Incorrecto. La respuesta correcta era:',
-                'footer': 'Aplicación hecha por <a href="https://bilateria.org">Juan José de Haro</a> | <a href="https://creativecommons.org/licenses/by-sa/4.0/">Esta obra está bajo una licencia Creative Commons BY-SA</a>'
+                'footer': 'Aplicación hecha por <a href="https://jjdeharo.github.io/">Juan José de Haro</a> | <a href="https://creativecommons.org/licenses/by-sa/4.0/">Esta obra está bajo una licencia Creative Commons BY-SA</a>'
             },
             'ca': {
                 'title': 'Pràctica de derivades compostes',
@@ -158,7 +158,7 @@
                 'next': 'Següent problema ⟶',
                 'correct': 'Correcte! 🎉',
                 'incorrect': 'Incorrecte. La resposta correcta era:',
-                'footer': 'Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a> | <a href="https://creativecommons.org/licenses/by-sa/4.0/">Aquesta obra està sota una llicència Creative Commons BY-SA</a>'
+                'footer': 'Aplicació feta per <a href="https://jjdeharo.github.io/">Juan José de Haro</a> | <a href="https://creativecommons.org/licenses/by-sa/4.0/">Aquesta obra està sota una llicència Creative Commons BY-SA</a>'
             }
         };
 
@@ -199,163 +199,103 @@
             }
         }
 
+        // Cada función: f(u) y d(u) la escriben, ella y su derivada, con u dentro;
+        // nf y nd la calculan, para comprobar que las opciones son distintas
         const functionTypes = {
-            power(n) { 
-                return {
-                    func: `x^${n}`, 
-                    deriv: `${n}x^${n-1}` 
-                };
-            },
-            nthRoot(n) {
-                return {
-                    func: `\\sqrt[${n}]{x}`,
-                    deriv: `\\frac{1}{${n}\\sqrt[${n}]{x^{${n-1}}}}` 
-                };
-            },
-            generalExp(a) {
-                return {
-                    func: `${a}^x`,
-                    deriv: `${a}^x\\ln(${a})`
-                };
-            },
-            generalLog(a) {
-                return {
-                    func: `\\log_{${a}}(x)`,
-                    deriv: `\\frac{1}{x\\ln(${a})}`
-                };
-            },
-            sin: { 
-                func: '\\sin(x)', 
-                deriv: '\\cos(x)'
-            },
-            cos: { 
-                func: '\\cos(x)', 
-                deriv: '-\\sin(x)'
-            },
-            tan: { 
-                func: '\\tan(x)', 
-                deriv: '\\sec^2(x)'
-            },
-            exp: { 
-                func: 'e^x', 
-                deriv: 'e^x'
-            },
-            ln: { 
-                func: '\\ln(x)', 
-                deriv: '\\frac{1}{x}'
-            },
-            sqrt: { 
-                func: '\\sqrt{x}', 
-                deriv: '\\frac{1}{2\\sqrt{x}}'
-            }
+            power: (n) => ({
+                f: (u) => `${base(u)}^{${n}}`,
+                d: (u) => n === 2 ? `2${base(u)}` : `${n}${base(u)}^{${n - 1}}`,
+                nf: (x) => x ** n,
+                nd: (x) => n * x ** (n - 1)
+            }),
+            nthRoot: (n) => ({
+                f: (u) => `\\sqrt[${n}]{${u}}`,
+                d: (u) => `\\frac{1}{${n}\\sqrt[${n}]{${base(u)}^{${n - 1}}}}`,
+                nf: (x) => Math.sign(x) * Math.abs(x) ** (1 / n),
+                nd: (x) => Math.abs(x) ** (1 / n - 1) / n
+            }),
+            generalExp: (a) => ({
+                f: (u) => `${a}^{${u}}`,
+                d: (u) => `${a}^{${u}}\\ln(${a})`,
+                nf: (x) => a ** x,
+                nd: (x) => a ** x * Math.log(a)
+            }),
+            generalLog: (a) => ({
+                f: (u) => `\\log_{${a}}(${u})`,
+                d: (u) => `\\frac{1}{${base(u)}\\ln(${a})}`,
+                nf: (x) => Math.log(Math.abs(x)) / Math.log(a),
+                nd: (x) => 1 / (x * Math.log(a))
+            }),
+            sin: () => ({ f: (u) => `\\sin(${u})`, d: (u) => `\\cos(${u})`, nf: Math.sin, nd: Math.cos }),
+            cos: () => ({ f: (u) => `\\cos(${u})`, d: (u) => `-\\sin(${u})`, nf: Math.cos, nd: (x) => -Math.sin(x) }),
+            tan: () => ({ f: (u) => `\\tan(${u})`, d: (u) => `\\sec^2(${u})`, nf: Math.tan, nd: (x) => 1 / Math.cos(x) ** 2 }),
+            exp: () => ({ f: (u) => `e^{${u}}`, d: (u) => `e^{${u}}`, nf: Math.exp, nd: Math.exp }),
+            ln: () => ({ f: (u) => `\\ln(${u})`, d: (u) => `\\frac{1}{${u}}`, nf: (x) => Math.log(Math.abs(x)), nd: (x) => 1 / x }),
+            sqrt: () => ({ f: (u) => `\\sqrt{${u}}`, d: (u) => `\\frac{1}{2\\sqrt{${u}}}`, nf: (x) => Math.sqrt(Math.abs(x)), nd: (x) => 1 / (2 * Math.sqrt(Math.abs(x))) })
         };
 
+        // Lo que se eleva o se multiplica va entre paréntesis, salvo la x sola
+        function base(u) {
+            return u === 'x' ? 'x' : `(${u})`;
+        }
+
         function getRandomFunction() {
-            const types = ['power', 'nthRoot', 'generalExp', 'generalLog', 'sin', 'cos', 'tan', 'exp', 'ln', 'sqrt'];
-            const selectedType = types[Math.floor(Math.random() * types.length)];
-            
-            switch(selectedType) {
-                case 'power':
-                    return functionTypes.power(Math.floor(Math.random() * 5) + 2); // Del 2 al 6
-                case 'nthRoot':
-                    return functionTypes.nthRoot(Math.floor(Math.random() * 4) + 3); // Del 3 al 6
-                case 'generalExp':
-                    return functionTypes.generalExp(Math.floor(Math.random() * 5) + 2); // Del 2 al 6
-                case 'generalLog':
-                    return functionTypes.generalLog(Math.floor(Math.random() * 9) + 2); // Del 2 al 10
-                default:
-                    return functionTypes[selectedType];
-            }
+            const entre = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+            const types = Object.keys(functionTypes);
+            const type = types[Math.floor(Math.random() * types.length)];
+            const n = { power: entre(2, 6), nthRoot: entre(3, 6), generalExp: entre(2, 6), generalLog: entre(2, 10) }[type];
+            return { type, n, ...functionTypes[type](n) };
         }
 
-        function composeFunction(outer, inner) {
-            let derivative;
-            const innerFunc = inner.func;
-            const innerDeriv = inner.deriv;
+        const PUNTOS = [0.7, 1.3, 1.9];
 
-            if (outer.func.includes('ln')) {
-                derivative = `\\frac{${innerDeriv}}{${innerFunc}}`;
-                return {
-                    original: `\\ln(${innerFunc})`,
-                    derivative: derivative
-                };
-            } 
-            
-            if (outer.func.includes('e^')) {
-                derivative = `e^{${innerFunc}} \\cdot (${innerDeriv})`;
-                return {
-                    original: `e^{${innerFunc}}`,
-                    derivative: derivative
-                };
-            }
-            
-            if (outer.func.includes('sqrt')) {
-                derivative = `\\frac{${innerDeriv}}{2\\sqrt{${innerFunc}}}`;
-                return {
-                    original: `\\sqrt{${innerFunc}}`,
-                    derivative: derivative
-                };
-            }
-            
-            const outerFunc = outer.func.replace('(x)', '');
-            const outerDeriv = outer.deriv.replace('(x)', '');
-            
-            derivative = `${outerDeriv.replace('x', `(${innerFunc})`)} \\cdot (${innerDeriv})`;
+        // Regla de la cadena: g'(h(x)) · h'(x). Las opciones falsas son los errores habituales
+        function generateComposedFunction(g, h) {
+            const u = h.f('x');
+            const dentro = `(${h.d('x')})`;
             return {
-                original: `${outerFunc}(${innerFunc})`,
-                derivative: derivative
+                original: g.f(u),
+                opciones: [
+                    { latex: `${g.d(u)} \\cdot ${dentro}`, valor: (x) => g.nd(h.nf(x)) * h.nd(x) },
+                    { latex: g.d(u), valor: (x) => g.nd(h.nf(x)) },
+                    { latex: g.d(h.d('x')), valor: (x) => g.nd(h.nd(x)) },
+                    { latex: `${g.f(u)} \\cdot ${dentro}`, valor: (x) => g.nf(h.nf(x)) * h.nd(x) },
+                    { latex: `${g.d('x')} \\cdot ${dentro}`, valor: (x) => g.nd(x) * h.nd(x) },
+                    { latex: `${g.d(u)} \\cdot ${base(u)}`, valor: (x) => g.nd(h.nf(x)) * h.nf(x) }
+                ]
             };
         }
 
-        function generateComposedFunction() {
-            const outer = getRandomFunction();
-            const inner = getRandomFunction();
-            const composed = composeFunction(outer, inner);
-            
+        // Derivada de un cociente: (f'·g - f·g') / g²
+        function generateQuotient(f, g) {
+            const [F, G, dF, dG] = [f.f('x'), g.f('x'), f.d('x'), g.d('x')];
             return {
-                original: composed.original,
-                derivative: composed.derivative,
-                isComposed: true
+                original: `\\frac{${F}}{${G}}`,
+                opciones: [
+                    { latex: `\\frac{${dF} \\cdot ${G} - ${F} \\cdot ${dG}}{(${G})^2}`, valor: (x) => (f.nd(x) * g.nf(x) - f.nf(x) * g.nd(x)) / g.nf(x) ** 2 },
+                    { latex: `\\frac{${dF}}{${dG}}`, valor: (x) => f.nd(x) / g.nd(x) },
+                    { latex: `\\frac{${dF} \\cdot ${G} + ${F} \\cdot ${dG}}{(${G})^2}`, valor: (x) => (f.nd(x) * g.nf(x) + f.nf(x) * g.nd(x)) / g.nf(x) ** 2 },
+                    { latex: `\\frac{${dF} \\cdot ${G} - ${F} \\cdot ${dG}}{${G}}`, valor: (x) => (f.nd(x) * g.nf(x) - f.nf(x) * g.nd(x)) / g.nf(x) },
+                    { latex: `\\frac{${dF} \\cdot ${G}}{(${G})^2}`, valor: (x) => f.nd(x) / g.nf(x) }
+                ]
             };
         }
 
+        // Devuelve la función, su derivada y tres opciones falsas que no valgan lo mismo que otra
         function generateRandomFunction() {
-            const isComposed = Math.random() < 0.5;
-            
-            if (isComposed) {
-                return generateComposedFunction();
-            } else {
+            for (;;) {
                 const f = getRandomFunction();
                 const g = getRandomFunction();
-                
-                if (g.func.includes('sin') || g.func.includes('cos')) {
-                    return generateComposedFunction();
-                }
-                
-                return {
-                    original: `\\frac{${f.func}}{${g.func}}`,
-                    derivative: `\\frac{${f.deriv} \\cdot ${g.func} - ${f.func} \\cdot ${g.deriv}}{(${g.func})^2}`,
-                    isComposed: false
-                };
+                const cociente = Math.random() < 0.5 && !['sin', 'cos'].includes(g.type);
+                if (f.type === g.type && (cociente || ['ln', 'generalLog', 'exp', 'generalExp', 'tan'].includes(f.type))) continue;
+                const { original, opciones } = cociente ? generateQuotient(f, g) : generateComposedFunction(f, g);
+                const valores = (o) => PUNTOS.map(o.valor);
+                const iguales = (a, b) => valores(a).every((v, i) => Math.abs(v - valores(b)[i]) < 1e-6 * (1 + Math.abs(v)));
+                const elegidas = [];
+                for (const o of opciones) if (!elegidas.some((e) => iguales(e, o))) elegidas.push(o);
+                if (elegidas.length < 4) continue;
+                return { original, derivative: elegidas[0].latex, wrong: elegidas.slice(1, 4).map((o) => o.latex) };
             }
-        }
-
-        function generateWrongOptions(correct, isComposed) {
-            const wrongOptions = [];
-            const f = getRandomFunction();
-            const g = getRandomFunction();
-            
-            if (isComposed) {
-                wrongOptions.push(`${f.deriv.replace('x', `(${g.func})`)} \\cdot ${g.func}`);
-                wrongOptions.push(`${f.func.replace('x', `(${g.deriv})`)} \\cdot ${g.deriv}`);
-                wrongOptions.push(`${f.deriv.replace('x', `(${g.deriv})`)} \\cdot ${g.deriv}`);
-            } else {
-                wrongOptions.push(`\\frac{${f.deriv}}{${g.deriv}}`);
-                wrongOptions.push(`\\frac{${f.deriv} \\cdot ${g.func}}{(${g.func})^2}`);
-                wrongOptions.push(`\\frac{${f.func} \\cdot ${g.deriv}}{${g.func}^2}`);
-            }
-            
-            return wrongOptions;
         }
 
         function checkAnswer(selected) {
@@ -381,9 +321,8 @@
 
         function generateProblem() {
             currentFunction = generateRandomFunction();
-            const wrongOptions = generateWrongOptions(currentFunction.derivative, currentFunction.isComposed);
             
-            const allOptions = [...wrongOptions, currentFunction.derivative]
+            const allOptions = [...currentFunction.wrong, currentFunction.derivative]
                 .sort(() => Math.random() - 0.5);
 
             document.getElementById('function').innerHTML = `$$f(x) = ${currentFunction.original}$$`;
