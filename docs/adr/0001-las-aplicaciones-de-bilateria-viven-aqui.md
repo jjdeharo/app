@@ -41,3 +41,18 @@ El mismo día se trajeron después tres que seguían en otras carpetas de bilate
 `mat/funciones/domini_app.html` y `mat/sector-circular.html`. La de probabilidad preguntaba imposibles (14 caras con 5
 monedas) y las dos primeras podían repetir la opción correcta y dar una de ellas por mala; ahora las cuatro opciones son
 siempre distintas (300 y 400 ejercicios comprobados aparte, sin fallos). El sector circular solo se movía con el ratón.
+
+## Accesos a Gemini retirados (18-12-2026)
+
+Se quitaron cinco, porque Gemini o Gemini Notebook ya hacen de serie algo muy parecido y los enlaces dependen de que Google
+los mantenga. Las aplicaciones siguen en Gemini, por si hay que recuperar alguna:
+
+| Aplicación | Estaba en | Enlace |
+|---|---|---|
+| Asistente de estudio inteligente | `estudio/asistente/` | https://gemini.google.com/share/b61767f00f15 |
+| Tutor IA | `estudio/tutor_ia_estudio/` | https://gemini.google.com/share/1828179f8c3c |
+| Tutor socrático | `estudio/socrates/` | https://gemini.google.com/share/5b43890edb62 |
+| Tutor del teorema de Bayes | `probabilidad/bayes/` | https://gemini.google.com/share/92e2f1578085 |
+| Tutor de diseño experimental | `bio/ia_de/` | https://gemini.google.com/share/aef20dff5464 |
+
+Siguen los tres juegos y los formularios de Google, que hacen algo que un chat no da hecho.
