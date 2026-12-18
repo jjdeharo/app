@@ -38,7 +38,6 @@ Simplemente abre el archivo `index.html` en cualquier navegador web moderno.
 
 * **Aplicación hecha por**: Juan José de Haro
 * **Sitio web**: [https://bilateria.org](https://bilateria.org)
-* **Laboratorio de aplicaciones educativas**: [https://labia.tiddlyhost.com](https://labia.tiddlyhost.com)
 
 ---
 
