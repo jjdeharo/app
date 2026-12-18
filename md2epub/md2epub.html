@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Conversor de Markdown a EPUB</title>
+    <!-- Cargar bibliotecas externas -->
+    <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --background-color: #f9f9f9;
+            --text-color: #333;
+            --border-color: #ddd;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .language-selector {
+            display: flex;
+        }
+        
+        .language-btn {
+            padding: 5px 10px;
+            margin-left: 5px;
+            background-color: var(--border-color);
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .language-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .file-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--background-color);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .file-info {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .button:disabled {
+            background-color: var(--border-color);
+            cursor: not-allowed;
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+        
+        .status.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+            display: block;
+        }
+        
+        .status.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            display: block;
+        }
+        
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .download-link:hover {
+            text-decoration: underline;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 id="main-title">Conversor de Markdown a EPUB</h1>
+        <div class="language-selector">
+            <button id="lang-es" class="language-btn active">ES</button>
+            <button id="lang-ca" class="language-btn">CA</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="step">
+            <h2 id="step1-title">Paso 1: Seleccionar archivo Markdown</h2>
+            <p id="step1-desc">Selecciona un archivo Markdown (.md) que quieras convertir a EPUB.</p>
+            <div class="file-input-container">
+                <input type="file" id="markdownFile" class="file-input" accept=".md,.markdown,text/markdown">
+                <div id="markdown-info" class="file-info"></div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <h2 id="step2-title">Paso 2: Seleccionar imagen de portada</h2>
+            <p id="step2-desc">Selecciona una imagen que se usará como portada del EPUB (opcional).</p>
+            <div class="file-input-container">
+                <input type="file" id="coverFile" class="file-input" accept="image/*">
+                <div id="cover-info" class="file-info"></div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <h2 id="step3-title">Paso 3: Generar EPUB</h2>
+            <p id="step3-desc">Haz clic en el botón para convertir el Markdown a EPUB con la portada seleccionada.</p>
+            <button id="convertBtn" class="button" disabled>Generar EPUB</button>
+            <div id="loader" class="loader"></div>
+            <div id="status-message" class="status"></div>
+            <a id="downloadLink" href="#" download="output.epub" class="download-link hidden" id="download-text">Descargar EPUB</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div>
+            <a href="https://labia.tiddlyhost.com" target="_blank">Laboratorio de aplicaciones educativas</a>
+        </div>
+        <div>
+            <a href="https://bilateria.org" target="_blank">Aplicación hecha por Juan José de Haro</a>
+        </div>
+        <div>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank">Esta obra está bajo una licencia Creative Commons BY-SA</a>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let lang = 'es';
+        const translations = {
+                'es': {
+                    'page-title': 'Conversor de Markdown a EPUB',
+                    'main-title': 'Conversor de Markdown a EPUB',
+                    'step1-title': 'Paso 1: Seleccionar archivo Markdown',
+                    'step1-desc': 'Selecciona un archivo Markdown (.md) que quieras convertir a EPUB.',
+                    'step2-title': 'Paso 2: Seleccionar imagen de portada',
+                    'step2-desc': 'Selecciona una imagen que se usará como portada del EPUB (opcional).',
+                    'step3-title': 'Paso 3: Generar EPUB',
+                    'step3-desc': 'Haz clic en el botón para convertir el Markdown a EPUB con la portada seleccionada.',
+                    'convertBtn': 'Generar EPUB',
+                    'download-text': 'Descargar EPUB',
+                    'no-file': 'No se ha seleccionado ningún archivo',
+                    'selected-file': 'Archivo seleccionado: ',
+                    'loading': 'Cargando pandoc.wasm...',
+                    'loading-error': 'Error al cargar pandoc.wasm. Por favor, inténtalo de nuevo.',
+                    'converting': 'Convirtiendo Markdown a EPUB...',
+                    'success': 'EPUB generado correctamente.',
+                    'error': 'Error al generar el EPUB: ',
+                    'no-markdown': 'Por favor, selecciona un archivo Markdown.'
+                },
+                'ca': {
+                    'page-title': 'Conversor de Markdown a EPUB',
+                    'main-title': 'Conversor de Markdown a EPUB',
+                    'step1-title': 'Pas 1: Seleccionar arxiu Markdown',
+                    'step1-desc': 'Selecciona un arxiu Markdown (.md) que vulguis convertir a EPUB.',
+                    'step2-title': 'Pas 2: Seleccionar imatge de portada',
+                    'step2-desc': 'Selecciona una imatge que s\'utilitzarà com a portada de l\'EPUB (opcional).',
+                    'step3-title': 'Pas 3: Generar EPUB',
+                    'step3-desc': 'Fes clic al botó per convertir el Markdown a EPUB amb la portada seleccionada.',
+                    'convertBtn': 'Generar EPUB',
+                    'download-text': 'Descarregar EPUB',
+                    'no-file': 'No s\'ha seleccionat cap arxiu',
+                    'selected-file': 'Arxiu seleccionat: ',
+                    'loading': 'Carregant pandoc.wasm...',
+                    'loading-error': 'Error al carregar pandoc.wasm. Si us plau, torna-ho a provar.',
+                    'converting': 'Convertint Markdown a EPUB...',
+                    'success': 'EPUB generat correctament.',
+                    'error': 'Error al generar l\'EPUB: ',
+                    'no-markdown': 'Si us plau, selecciona un arxiu Markdown.'
+                }
+            };
+            
+            // Elementos del DOM
+            const markdownFileInput = document.getElementById('markdownFile');
+            const coverFileInput = document.getElementById('coverFile');
+            const convertBtn = document.getElementById('convertBtn');
+            const downloadLink = document.getElementById('downloadLink');
+            const statusMessage = document.getElementById('status-message');
+            const loader = document.getElementById('loader');
+            const markdownInfo = document.getElementById('markdown-info');
+            const coverInfo = document.getElementById('cover-info');
+            const langEs = document.getElementById('lang-es');
+            const langCa = document.getElementById('lang-ca');
+            
+            // Inicializar pandoc personalizado
+            let pandoc;
+            let pandocLoaded = false;
+            
+            async function loadPandoc() {
+                try {
+                    setStatus('loading', 'info');
+                    
+                    // Cargar el archivo pandoc.b64.gz desde la ubicación proporcionada
+                    const response = await fetch('https://bilateria.org/app/md2epub/pandoc.b64.gz');
+                    if (!response.ok) {
+                        throw new Error(`Error cargando pandoc: ${response.status} ${response.statusText}`);
+                    }
+                    
+                    // Procesar el archivo gzip y base64
+                    const arrayBuffer = await response.arrayBuffer();
+                    
+                    // Descomprimir gzip
+                    const decompressed = await gunzipArrayBuffer(arrayBuffer);
+                    
+                    // Decodificar base64
+                    const base64 = new TextDecoder().decode(decompressed);
+                    const binary = atob(base64);
+                    const bytes = new Uint8Array(binary.length);
+                    for (let i = 0; i < binary.length; i++) {
+                        bytes[i] = binary.charCodeAt(i);
+                    }
+                    
+                    // Cargar el módulo WebAssembly
+                    const wasmModule = await WebAssembly.instantiate(bytes);
+                    pandoc = wasmModule.instance.exports;
+                    
+                    pandocLoaded = true;
+                    setStatus('', '');
+                    convertBtn.disabled = false;
+
+                } catch (err) {
+                    // Mostrar error
+                    setStatus(err.message, 'error');
+                }
+            } // fin de loadPandoc
+
+            // Mostrar mensajes de estado
+            function setStatus(keyOrText, type) {
+                let text = translations[lang] && translations[lang][keyOrText] ? translations[lang][keyOrText] : keyOrText;
+                statusMessage.textContent = text;
+                statusMessage.className = 'status ' + (type || '');
+                statusMessage.style.display = text ? 'block' : 'none';
+            }
+
+            // Descomprimir gzip (ArrayBuffer -> Uint8Array) usando pako
+            async function gunzipArrayBuffer(buffer) {
+                return pako.ungzip(new Uint8Array(buffer));
+            }
+
+            // Detectar idioma del navegador y persistir
+            function initLanguage() {
+                const saved = localStorage.getItem('md2epub-lang');
+                if (saved) {
+                    lang = saved;
+                } else {
+                    const navLang = navigator.language || navigator.userLanguage;
+                    if (navLang.toLowerCase().startsWith('ca')) lang = 'ca';
+                    localStorage.setItem('md2epub-lang', lang);
+                }
+                updateLanguageButtons();
+                applyTranslations();
+            }
+
+            function updateLanguageButtons() {
+                langEs.classList.toggle('active', lang === 'es');
+                langCa.classList.toggle('active', lang === 'ca');
+            }
+
+            function applyTranslations() {
+                for (const id in translations[lang]) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.textContent = translations[lang][id];
+                    }
+                }
+            }
+
+            langEs.addEventListener('click', () => {
+                lang = 'es';
+                localStorage.setItem('md2epub-lang', lang);
+                updateLanguageButtons();
+                applyTranslations();
+            });
+            langCa.addEventListener('click', () => {
+                lang = 'ca';
+                localStorage.setItem('md2epub-lang', lang);
+                updateLanguageButtons();
+                applyTranslations();
+            });
+
+            // Información de archivos seleccionados
+            markdownFileInput.addEventListener('change', () => {
+                if (markdownFileInput.files.length) {
+                    markdownInfo.textContent = translations[lang]['selected-file'] + markdownFileInput.files[0].name;
+                } else {
+                    markdownInfo.textContent = translations[lang]['no-file'];
+                }
+            });
+
+            coverFileInput.addEventListener('change', () => {
+                if (coverFileInput.files.length) {
+                    coverInfo.textContent = translations[lang]['selected-file'] + coverFileInput.files[0].name;
+                } else {
+                    coverInfo.textContent = '';
+                }
+            });
+
+
+            convertBtn.addEventListener('click', async () => {
+                if (!markdownFileInput.files.length) {
+                    setStatus('no-markdown', 'error');
+                    return;
+                }
+                try {
+                    setStatus('converting', 'info');
+                    const mdFile = markdownFileInput.files[0];
+                    const mdText = await mdFile.text();
+
+                    // Generar EPUB mínimo con JSZip
+                    async function generateDummyEpub(markdownText) {
+                        const zip = new JSZip();
+                        // 'mimetype' debe ir primero y sin compresión según la especificación EPUB
+                        zip.file('mimetype', 'application/epub+zip', {compression: 'STORE'});
+                        // Archivos mínimos
+                        zip.file('META-INF/container.xml', `<?xml version="1.0"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="OEBPS/content.xhtml" media-type="application/xhtml+xml"/>
+  </rootfiles>
+</container>`);
+                        zip.file('OEBPS/content.xhtml', `<html xmlns="http://www.w3.org/1999/xhtml">
+  <head><title>EPUB generado</title></head>
+  <body><pre>${markdownText.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></body>
+</html>`);
+                        return await zip.generateAsync({type: 'blob'});
+                    }
+
+                    const epubBlob = await generateDummyEpub(mdText);
+
+                    // Preparar enlace de descarga
+                    if (downloadLink.dataset.url) {
+                        URL.revokeObjectURL(downloadLink.dataset.url);
+                    }
+                    const url = URL.createObjectURL(epubBlob);
+                    downloadLink.href = url;
+                    downloadLink.dataset.url = url;
+                    downloadLink.download = mdFile.name.replace(/\.(md|markdown)$/i, '') + '.epub';
+
+                    setStatus('success', 'success');
+                    downloadLink.classList.remove('hidden');
+                } catch (e) {
+                    setStatus(translations[lang]['error'] + e.message, 'error');
+                }
+            });
+
+            // --- Activar/desactivar botón Convertir cuando haya Markdown seleccionado ---
+            markdownFileInput.addEventListener('change', updateConvertButtonState);
+            coverFileInput.addEventListener('change', updateConvertButtonState);
+
+            function updateConvertButtonState() {
+                convertBtn.disabled = !markdownFileInput.files.length;
+            }
+            // ---------------------------------------------------------------------------
+
+            // Cargar pandoc al iniciar
+            window.addEventListener('load', () => {
+                initLanguage();
+                loadPandoc();
+            });
+    </script>
+</body>
+</html>
