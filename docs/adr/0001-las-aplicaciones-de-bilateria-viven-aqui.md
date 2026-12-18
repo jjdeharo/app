@@ -36,3 +36,8 @@ Chromium de escritorio y Firefox de móvil, las páginas dan el mismo contenido 
 En el mismo traslado se corrigieron ocho aplicaciones de matemáticas que daban soluciones falsas (los cuatro de signo,
 tres de monotonía y las derivadas compuestas). Cada solución se comparó con un cálculo numérico independiente: de 200
 ejercicios de cada una, las versiones antiguas de signo y monotonía fallaban entre 67 y 179; las corregidas, ninguno.
+
+El mismo día se trajeron después tres que seguían en otras carpetas de bilateria.org: `probabilidad/probabilidad_basica.html`,
+`mat/funciones/domini_app.html` y `mat/sector-circular.html`. La de probabilidad preguntaba imposibles (14 caras con 5
+monedas) y las dos primeras podían repetir la opción correcta y dar una de ellas por mala; ahora las cuatro opciones son
+siempre distintas (300 y 400 ejercicios comprobados aparte, sin fallos). El sector circular solo se movía con el ratón.

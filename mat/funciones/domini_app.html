@@ -68,190 +68,172 @@
       text-align: center;
       font-size: 0.9em;
     }
+        .language-buttons { text-align: right; margin-bottom: 10px; }
+        .lang-btn { background-color: #e9ecef; color: #333; padding: 6px 12px; margin: 0 0 0 4px; border: 1px solid #ced4da; border-radius: 5px; cursor: pointer; }
+        .lang-btn:hover { background-color: #dee2e6; }
+        .lang-btn.active { background-color: #0056b3; color: white; border-color: #0056b3; }
+        #options > div { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+        #options label { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
   </style>
 </head>
 <body>
+    <div class="language-buttons">
+        <button id="ca-btn" class="lang-btn" onclick="setLanguage('ca')">CA</button>
+        <button id="es-btn" class="lang-btn" onclick="setLanguage('es')">ES</button>
+    </div>
   <div class="container">
-    <h1>Domini de funcions</h1>
+    <h1 id="t-titol">Domini de funcions</h1>
     <div id="question" class="question">
-      <p>Carregant pregunta...</p>
+      
     </div>
     <div id="options"></div>
-    <button onclick="checkAnswer()">Comprovar</button>
-    <button onclick="generateQuestion()">Nova funció</button>
+    <button id="t-comprova" onclick="checkAnswer()">Comprovar</button>
+    <button id="t-nova" onclick="generateQuestion()">Nova funció</button>
     <div id="feedback" class="feedback"></div>
   </div>
   <footer>
-    <p>Aplicació feta per <a href="https://bilateria.org">Juan José de Haro</a></p>
-    <p>Aquesta obra està sota una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">llicència Creative Commons BY-SA</a></p>
+    <p><span id="t-by">Aplicació feta per</span> <a href="https://jjdeharo.github.io/">Juan José de Haro</a></p>
+    <p><a id="t-lic" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">Aquesta obra està sota una llicència Creative Commons BY-SA</a></p>
   </footer>
 
   <script>
-    // Funcions bàsiques
+    const textos = {
+      ca: {
+        titol: "Domini de funcions", comprova: "Comprovar", nova: "Nova funció", pregunta: "Quin és el domini d'aquesta funció?",
+        by: "Aplicació feta per", lic: "Aquesta obra està sota una llicència Creative Commons BY-SA",
+        tria: "Si us plau, selecciona una resposta.", be: "Correcte!", malament: "Incorrecte.",
+        poli: "El domini d'una funció polinòmica és tot $(-\\infty, \\infty)$.",
+        log: (arg, sol) => `El domini s'obté de $${arg} > 0$, és a dir, $${sol}$.`
+      },
+      es: {
+        titol: "Dominio de funciones", comprova: "Comprobar", nova: "Nueva función", pregunta: "¿Cuál es el dominio de esta función?",
+        by: "Aplicación hecha por", lic: "Esta obra está bajo una licencia Creative Commons BY-SA",
+        tria: "Selecciona una respuesta, por favor.", be: "¡Correcto!", malament: "Incorrecto.",
+        poli: "El dominio de una función polinómica es todo $(-\\infty, \\infty)$.",
+        log: (arg, sol) => `El dominio se obtiene de $${arg} > 0$, es decir, $${sol}$.`
+      }
+    };
+
+    let idioma = (navigator.language || "ca").toLowerCase().startsWith("ca") ? "ca" : "es";
+    let currentQuestion = null;
+
     function randomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
     function randomNonZero(min, max) {
       let num;
-      do {
-        num = randomInt(min, max);
-      } while (num === 0);
+      do { num = randomInt(min, max); } while (num === 0);
       return num;
     }
-    function formatNumber(x) {
-      return Number.isInteger(x) ? x.toString() : x.toFixed(2);
+
+    // a·variable + b, sense «1x» ni «+0»
+    function expressio(a, variable, b) {
+      const coeficient = a === 1 ? "" : a === -1 ? "-" : a;
+      return coeficient + variable + (b > 0 ? "+" + b : b < 0 ? b : "");
     }
 
-    // Per barrejar les opcions i escollir l'índex correcte
-    function shuffleOptions(correctOption, distractors) {
-      const allOptions = [...distractors];
-      const randomIndex = Math.floor(Math.random() * (allOptions.length + 1));
-      allOptions.splice(randomIndex, 0, correctOption);
-      return { shuffled: allOptions, correctIndex: randomIndex };
+    // La fracció num/den simplificada, exacta
+    function fraccio(num, den) {
+      if (num === 0) return "0";
+      const mcd = (x, y) => y ? mcd(y, x % y) : x;
+      const d = mcd(Math.abs(num), Math.abs(den));
+      const n = Math.abs(num) / d, m = Math.abs(den) / d;
+      return (num * den < 0 ? "-" : "") + (m === 1 ? n : "\\frac{" + n + "}{" + m + "}");
     }
 
-    // -------------- A) Exemple de generador polinòmic --------------
+    const interval = (a, b, tancatA, tancatB) =>
+      "\\left" + (tancatA ? "[" : "(") + a + ", " + b + "\\right" + (tancatB ? "]" : ")");
+
+    // La primera opció és la correcta; després es barregen
     function generatePolynomialFunction() {
+      return {
+        latex: "f(x)=" + expressio(randomNonZero(-5, 5), "x^2", randomInt(-5, 5)),
+        options: [interval("-\\infty", "\\infty"), interval("0", "\\infty"), interval("-\\infty", "0"), interval("0", "\\infty", true)],
+        explicacio: t => t.poli
+      };
+    }
+
+    function generateLogarithmicFunction() {
+      const base = randomInt(2, 5);
       const a = randomNonZero(-5, 5);
       const b = randomInt(-5, 5);
+      const argument = expressio(a, "x", b);
+      const limit = fraccio(-b, a);   // on l'argument val 0
 
-      const latexString = "f(x)=" + a + "x^2" + (b >= 0 ? "+" : "") + b;
-      const expString = "El domini d'una funció polinòmica és tot $(-\\infty,\\infty)$.";
-      
-      const correctDomain = "(-\\infty,\\infty)";
-      const distractors = [
-        "(0,\\infty)",
-        "\\mathbb{R}^+",
-        "[0,\\infty)"
-      ];
-      const { shuffled, correctIndex } = shuffleOptions(correctDomain, distractors);
-
+      const dreta = interval(limit, "\\infty"), esquerra = interval("-\\infty", limit);
       return {
-        latex: latexString,
-        options: shuffled,
-        correct: correctIndex,
-        explanation: expString
+        latex: "f(x)=\\log_{" + base + "}\\left(" + argument + "\\right)",
+        options: a > 0
+          ? [dreta, esquerra, interval(limit, "\\infty", true), interval("-\\infty", "\\infty")]
+          : [esquerra, dreta, interval("-\\infty", limit, false, true), interval("-\\infty", "\\infty")],
+        explicacio: t => t.log(argument, "x " + (a > 0 ? ">" : "<") + " " + limit)
       };
     }
-
-    // -------------- B) Exemple de generador logarítmic (lineal) --------------
-    function generateLogarithmicFunction() {
-      const base = randomNonZero(2, 5);
-      // a pot ser positiu o negatiu. b pot ser qualsevol.
-      const a = randomNonZero(-5, 5); 
-      const b = randomInt(-5, 5);
-
-      // Construcció de la funció en LaTeX
-      const latexString =
-        "f(x)=\\log_{" + base + "}(" +
-        a + "x" + (b >= 0 ? "+" : "") + b + ")";
-
-      // Calculem el punt on l'argument = 0 => a x + b = 0 => x = -b/a
-      const boundary = -b / a;   // atenció signe
-      const boundaryFormatted = formatNumber(boundary);
-
-      let correctDomain = "";
-      let expString = "";
-
-      if (a > 0) {
-        // a x + b > 0 => x > -b/a
-        correctDomain = "(" + boundaryFormatted + ", \\infty)";
-        expString = 
-          "El domini s'obté d'" +
-          "$" + a + "x" + (b >= 0 ? "+" : "") + b + " > 0$" +
-          ", és a dir, $" + "x > " + boundaryFormatted + "$.";
-      } else {
-        // a < 0 => a x + b > 0 => x < -b/a
-        correctDomain = "(-\\infty, " + boundaryFormatted + ")";
-        expString =
-          "El domini s'obté d'" +
-          "$" + a + "x" + (b >= 0 ? "+" : "") + b + " > 0$" +
-          ", és a dir, $" + "x < " + boundaryFormatted + "$.";
-      }
-
-      // Distractors genèrics. Pots canviar-los si vols
-      const distractors = [
-        "(0,\\infty)",
-        "\\varnothing",
-        "(-\\infty,0) \\cup (0,\\infty)"
-      ];
-
-      const { shuffled, correctIndex } = shuffleOptions(correctDomain, distractors);
-
-      return {
-        latex: latexString,
-        options: shuffled,
-        correct: correctIndex,
-        explanation: expString
-      };
-    }
-
-    // -------------- C) Exemple de la resta de funcions (amb placeholders) --------------
-    // Pots copiar-ne d'altres (racional lineal, racional quadràtic, etc.) adaptant la lògica
-
-    // Nomes per a demo: polinòmica repetida
-    function generatePolynomialFunction2() {
-      return generatePolynomialFunction();
-    }
-
-    // -------------- Generador principal --------------
-    let currentQuestion = null;
 
     function generateQuestion() {
-      const generators = [
-        generatePolynomialFunction,
-        generateLogarithmicFunction,
-        generatePolynomialFunction2
-      ];
-
-      const chosen = generators[Math.floor(Math.random() * generators.length)];
-      currentQuestion = chosen();
+      currentQuestion = Math.random() < 1 / 3 ? generatePolynomialFunction() : generateLogarithmicFunction();
+      const ordre = [0, 1, 2, 3];
+      for (let i = 3; i > 0; i--) {
+        const j = randomInt(0, i);
+        [ordre[i], ordre[j]] = [ordre[j], ordre[i]];
+      }
+      currentQuestion.ordre = ordre;
+      currentQuestion.resposta = null;
       displayQuestion();
+    }
+
+    function compon(elements) {
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(elements);
     }
 
     function displayQuestion() {
       const questionDiv = document.getElementById("question");
-      questionDiv.innerHTML =
-        "<p>$$" + currentQuestion.latex + "$$</p>" +
-        "<p>Quin és el domini d'aquesta funció?</p>";
-
-      let optionsHTML = "";
-      currentQuestion.options.forEach((option, index) => {
-        optionsHTML +=
-          "<div>" +
-          "<input type='radio' name='answer' value='" + index + "' id='option" + index + "'>" +
-          "<label for='option" + index + "'>$$" + option + "$$</label>" +
-          "</div>";
-      });
-
-      document.getElementById("options").innerHTML = optionsHTML;
+      const optionsDiv = document.getElementById("options");
+      questionDiv.innerHTML = "<p>$$" + currentQuestion.latex + "$$</p><p>" + textos[idioma].pregunta + "</p>";
+      optionsDiv.innerHTML = currentQuestion.ordre.map(i =>
+        "<div><input type='radio' name='answer' value='" + i + "' id='option" + i + "'>" +
+        "<label for='option" + i + "'>$" + currentQuestion.options[i] + "$</label></div>").join("");
       document.getElementById("feedback").innerHTML = "";
-
-      MathJax.typesetPromise([questionDiv, document.getElementById("options")]);
+      compon([questionDiv, optionsDiv]);
     }
 
     function checkAnswer() {
       const selectedAnswer = document.querySelector('input[name="answer"]:checked');
-      const feedbackDiv = document.getElementById("feedback");
-
-      if (!selectedAnswer) {
-        feedbackDiv.innerHTML = "Si us plau, selecciona una resposta.";
-        MathJax.typesetPromise([feedbackDiv]);
-        return;
-      }
-
-      const isCorrect = parseInt(selectedAnswer.value) === currentQuestion.correct;
-      const message = (isCorrect ? "Correcte!" : "Incorrecte.") + " " + currentQuestion.explanation;
-
-      feedbackDiv.innerHTML =
-        "<div class='" + (isCorrect ? "correct" : "incorrect") + "'>" +
-        message +
-        "</div>";
-
-      MathJax.typesetPromise([feedbackDiv]);
+      currentQuestion.resposta = selectedAnswer ? parseInt(selectedAnswer.value) : -1;
+      mostraResultat();
     }
 
-    // Carrega la primera pregunta
+    function mostraResultat() {
+      const feedbackDiv = document.getElementById("feedback");
+      const t = textos[idioma];
+      if (currentQuestion.resposta === -1) {
+        feedbackDiv.textContent = t.tria;
+        return;
+      }
+      const be = currentQuestion.resposta === 0;
+      feedbackDiv.innerHTML = "<div class='feedback " + (be ? "correct" : "incorrect") + "'>" +
+        (be ? t.be : t.malament) + " " + currentQuestion.explicacio(t) + "</div>";
+      compon([feedbackDiv]);
+    }
+
+    function setLanguage(lang) {
+      idioma = lang;
+      const t = textos[lang];
+      document.documentElement.lang = lang;
+      document.title = t.titol;
+      ["titol", "comprova", "nova", "by", "lic"].forEach(k => { document.getElementById("t-" + k).textContent = t[k]; });
+      document.getElementById("t-lic").href = "https://creativecommons.org/licenses/by-sa/4.0/deed." + lang;
+      document.getElementById("ca-btn").classList.toggle("active", lang === "ca");
+      document.getElementById("es-btn").classList.toggle("active", lang === "es");
+      if (!currentQuestion) return;
+      const triada = document.querySelector('input[name="answer"]:checked');
+      const resposta = currentQuestion.resposta;
+      displayQuestion();
+      if (triada) document.getElementById(triada.id).checked = true;
+      if (resposta !== null) mostraResultat();
+    }
+
+    setLanguage(idioma);
     generateQuestion();
   </script>
 </body>

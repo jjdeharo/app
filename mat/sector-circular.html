@@ -13,17 +13,22 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 16px;
             background-color: #f0f4f8;
             color: #333;
         }
         .container {
             display: flex;
-            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px 40px;
             background-color: white;
             padding: 30px;
             border-radius: 15px;
@@ -32,6 +37,18 @@
         #canvas {
             border: 1px solid #ddd;
             border-radius: 10px;
+            max-width: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+        .panel {
+            width: 302px;
+            max-width: 100%;
+        }
+        footer {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.9em;
         }
         .info {
             display: flex;
@@ -75,7 +92,7 @@
 </head>
 <body>
     <div class="container">
-        <div>
+        <div class="panel">
             <canvas id="canvas" width="300" height="300"></canvas>
             <div>
                 <label for="radiusInput">Radio: </label>
@@ -103,6 +120,10 @@
             </div>
         </div>
     </div>
+
+    <footer>
+        <p>Aplicación hecha por <a href="https://jjdeharo.github.io/">Juan José de Haro</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Licencia Creative Commons BY-SA</a></p>
+    </footer>
 
     <script>
         const canvas = document.getElementById('canvas');
@@ -158,27 +179,34 @@
         }
 
         function updateRadius() {
-            radius = parseFloat(radiusInput.value);
-            if (isNaN(radius) || radius <= 0) {
-                radius = 1;
-                radiusInput.value = 1;
-            }
+            const valor = parseFloat(radiusInput.value);
+            if (isNaN(valor) || valor <= 0) return;   // a medio escribir: «0» antes de «0.5»
+            radius = valor;
             scale = 100 / radius;
             drawCircle();
             updateInfo();
         }
 
-        canvas.addEventListener('mousemove', (e) => {
-            if (e.buttons !== 1) return;
+        // Ratón, dedo o lápiz: basta con pulsar o arrastrar dentro del recuadro
+        function mueve(e) {
             const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left - centerX;
-            const y = e.clientY - rect.top - centerY;
+            const x = (e.clientX - rect.left) * canvas.width / rect.width - centerX;
+            const y = (e.clientY - rect.top) * canvas.height / rect.height - centerY;
             angle = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
             drawCircle();
             updateInfo();
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            canvas.setPointerCapture(e.pointerId);
+            mueve(e);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (canvas.hasPointerCapture(e.pointerId)) mueve(e);
         });
 
         radiusInput.addEventListener('input', updateRadius);
+        radiusInput.addEventListener('change', () => { radiusInput.value = radius; });
 
         updateRadius();
         drawCircle();
