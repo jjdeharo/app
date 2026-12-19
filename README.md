@@ -8,9 +8,9 @@ GitHub Pages en `https://jjdeharo.github.io/app/` y se encuentran, por temas y c
 |---|---|
 | `mat/` | Funciones, derivadas, sistemas de ecuaciones, sector circular y editor de LaTeX |
 | `estadistica/`, `probabilidad/` | Intervalos de confianza, probabilidad básica, distribuciones, Bayes |
-| `bio/`, `bilateria/`, `cn/`, `clave-dicotomica-insectos.html` | Biología y ciencias |
+| `bio/`, `cn/`, `clave-dicotomica-insectos.html` | Biología y ciencias |
 | `estudio/`, `mecanografia/` | Temporizadores y mecanografía |
-| `utils_clas/`, `utils_text/`, `utils_infor/`, `utils_IA/`, `md2epub/`, `varios/`, `pruebas/` | Utilidades |
+| `utils_clas/`, `utils_text/`, `utils_infor/`, `utils_IA/`, `md2epub/`, `varios/` | Utilidades |
 | `juegos/` | Accesos a los juegos con IA |
 | `batexego/`, `formulas-latex/`, `python/` | Páginas de BatexeGo, guía de fórmulas con LaTeX y curso de Python, hechas con eXeLearning |
 

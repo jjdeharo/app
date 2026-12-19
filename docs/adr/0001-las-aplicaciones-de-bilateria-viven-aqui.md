@@ -56,3 +56,11 @@ los mantenga. Las aplicaciones siguen en Gemini, por si hay que recuperar alguna
 | Tutor de diseño experimental | `bio/ia_de/` | https://gemini.google.com/share/aef20dff5464 |
 
 Siguen los tres juegos y los formularios de Google, que hacen algo que un chat no da hecho.
+
+## Páginas borradas (19-12-2026)
+
+- `bilateria/biomas-terrestres.html`: ocho fichas breves y un botón que abría Grok. Era el ejemplo de un artículo del blog
+  (entrada 2855), que ahora enseña una captura en lugar del enlace.
+- `pruebas/poema-app.html`: solo abría un chatbot con un prompt, y nadie la enlazaba.
+
+Quedan en el historial. En bilateria.org responden 410 desde ese día, sin esperar a junio.
