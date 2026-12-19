@@ -62,5 +62,7 @@ Siguen los tres juegos y los formularios de Google, que hacen algo que un chat n
 - `bilateria/biomas-terrestres.html`: ocho fichas breves y un botón que abría Grok. Era el ejemplo de un artículo del blog
   (entrada 2855), que ahora enseña una captura en lugar del enlace.
 - `pruebas/poema-app.html`: solo abría un chatbot con un prompt, y nadie la enlazaba.
+- `utils_infor/localStorage-tester-completo.html`: comprobaba si el navegador guarda datos. Solo la enlazaba el Laboratorio,
+  ya descontinuado.
 
 Quedan en el historial. En bilateria.org responden 410 desde ese día, sin esperar a junio.
