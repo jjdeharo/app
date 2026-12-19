@@ -66,3 +66,8 @@ Siguen los tres juegos y los formularios de Google, que hacen algo que un chat n
   ya descontinuado.
 
 Quedan en el historial. En bilateria.org responden 410 desde ese día, sin esperar a junio.
+
+## De otros repositorios (19-12-2026)
+
+`utils_infor/generador_enlaces_google.html` viene de `jjdeharo/labia`, donde era lo único que quedaba. Aquel repositorio deja
+una redirección hasta el 18-06-2027 y está archivado.

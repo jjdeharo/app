@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generador de enlaces de Google Drive</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;padding:1rem;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333}
+    .container{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.1);display:flex;flex-direction:column;overflow:hidden}
+    .header{background:linear-gradient(135deg,#4285f4 0%,#34a853 100%);color:#fff;padding:2rem;text-align:center}
+    .header h1{margin:0;font-size:1.8rem;font-weight:600}
+    .content{padding:2rem;flex:1 1 auto}
+    .app-description{background:#e9f5ff;border-left:4px solid #4285f4;padding:1rem;margin-bottom:2rem;line-height:1.6;color:#2c3e50}
+    .warning{background:#fff3cd;border:1px solid #ffeaa7;border-radius:8px;padding:1rem;margin-bottom:2rem;display:flex;align-items:center;gap:.5rem}
+    .warning-icon{font-size:1.2rem;color:#856404}
+    .form-group{margin-bottom:1.5rem}
+    .form-group label{display:block;font-weight:600;margin-bottom:.5rem;color:#2c3e50}
+    .form-group .description{font-size:.9rem;color:#6c757d;margin-bottom:.8rem;line-height:1.4}
+    input[type=text],select{width:100%;padding:.75rem;border:2px solid #e9ecef;border-radius:8px;font-size:1rem;transition:border-color .3s ease}
+    select{background:#fff;cursor:pointer}
+    input[type=text]:focus,select:focus{outline:none;border-color:#4285f4;box-shadow:0 0 0 3px rgba(66,133,244,.1)}
+    #inputUrl{border-color:#4285f4;background:#f8f9ff}
+    .button-group{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}
+    button{padding:.75rem 1.5rem;border:none;border-radius:8px;font-size:1rem;font-weight:500;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    button:disabled{background-color:#ccc;cursor:not-allowed}
+    .btn-primary{background:#4285f4;color:#fff}
+    .btn-primary:not(:disabled):hover{background:#3367d6;transform:translateY(-1px)}
+    .btn-secondary{background:#6c757d;color:#fff}
+    .btn-secondary:not(:disabled):hover{background:#5a6268}
+    .btn-action{background:#28a745;color:#fff;display:none}
+    .btn-action:not(:disabled):hover{background:#218838;transform:translateY(-1px)}
+    .output-section{margin-top:2rem}
+    .output-box{background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:1rem;margin-top:1rem;font-family:'Courier New',monospace;word-break:break-word;white-space:pre-wrap;max-height:400px;overflow-y:auto;position:relative}
+    .loader{position:absolute;top:50%;left:50%;border:4px solid #f3f3f3;border-radius:50%;border-top:4px solid #4285f4;width:40px;height:40px;animation:spin 1s linear infinite;transform:translate(-50%,-50%)}
+    @keyframes spin{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+    .html-render, .image-render, .md-render{font-family:inherit;white-space:normal;overflow-x:auto}
+    .md-render{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+    .image-render img{max-width:100%;border-radius:8px;border:1px solid #ddd;margin-top:1rem;}
+    .html-render table, .md-render table{width:100%;border-collapse:collapse;margin-top:1rem}
+    .html-render th, .html-render td, .md-render th, .md-render td{border:1px solid #ddd;padding:.5rem;text-align:left}
+    .html-render th, .md-render th{background-color:#f2f2f2}
+    .url-output{background:#e8f5e8;border-color:#28a745}
+    .url-output a{color:#155724;text-decoration:none;font-weight:500}
+    .url-output a:hover{text-decoration:underline}
+    .section-title{font-weight:600;color:#2c3e50;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+    .tiny-btn{margin-left:.5rem;font-size:.75rem;padding:.15rem .6rem;line-height:1;display:none;border:none;border-radius:6px;cursor:pointer}
+    .tiny-btn.toggle{background:#6c757d;color:#fff}
+    .tiny-btn.toggle:hover{background:#5a6268}
+    .tiny-btn.copy{background:#28a745;color:#fff}
+    .tiny-btn.copy:hover{background:#218838}
+    footer{text-align:center;padding:1.5rem;background:#f1f3f5;font-size:.9rem;border-top:1px solid #dee2e6}
+    footer p{margin:.3rem 0;color:#495057}
+    footer a{color:#4285f4;text-decoration:none}
+    footer a:hover{text-decoration:underline}
+    @media(max-width:768px){body{padding:.5rem}.content{padding:1rem}.header{padding:1.5rem}.header h1{font-size:1.5rem}.button-group{flex-direction:column}button{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Generador de enlaces de Google Drive</h1>
+      <div style="font-size:.9rem;opacity:.8;margin-top:.5rem">Versión 4.1</div>
+    </div>
+
+    <div class="content">
+      <div class="app-description">
+        <strong>¿Qué hace esta aplicación?</strong> Pega la URL de un documento de Google Drive y esta herramienta generará un enlace directo de descarga o de datos, listo para usar en tus proyectos.
+      </div>
+      
+      <div class="warning"><span class="warning-icon">⚠️</span><div><strong>Requisito:</strong> el documento debe ser público (“Cualquiera con el enlace puede ver”).</div></div>
+
+      <div class="form-group">
+        <label for="inputUrl"><span class="icon">🔗</span> URL del documento de Google Drive</label>
+        <input type="text" id="inputUrl" placeholder="https://docs.google.com/..." />
+      </div>
+
+      <div class="form-group" id="sheetNameGroup" style="display:none;">
+        <label for="sheetName"><span class="icon">📋</span> Nombre de la hoja (opcional)</label>
+        <input type="text" id="sheetName" placeholder="Hoja1, Datos…" />
+      </div>
+
+      <div class="form-group">
+        <label for="outputFormat"><span class="icon">⚙️</span> Formato de salida</label>
+        <select id="outputFormat">
+            <option value="">Pega una URL para ver los formatos disponibles</option>
+        </select>
+      </div>
+      
+      <div class="form-group" id="linkTypeGroup" style="display:none;">
+        <label for="linkType">Tipo de enlace</label>
+        <select id="linkType">
+          <option value="download">Descarga directa</option>
+          <option value="preview">Previsualización (incrustable)</option>
+        </select>
+      </div>
+      
+      <div class="form-group" id="slideIdGroup" style="display:none;">
+        <label for="slideId"><span class="icon">🖼️</span> ID de la diapositiva (opcional)</label>
+        <input type="text" id="slideId" placeholder="g12345678_0_0" />
+      </div>
+
+      <div class="button-group">
+        <button class="btn-primary" id="btnGenerate"><span>🔄</span> Generar URL</button>
+        <button class="btn-action" id="copyUrlButton"><span>📋</span> Copiar URL</button>
+        <button class="btn-secondary" id="btnClear"><span>🗑️</span> Limpiar</button>
+      </div>
+
+      <div class="output-section">
+        <div class="section-title"><span class="icon">🔗</span> URL generada</div>
+        <div id="output" class="output-box">Esperando...</div>
+      </div>
+
+      <div class="output-section">
+        <div class="section-title"><span class="icon">📄</span> Vista previa 
+          <button id="btnToggleView" class="tiny-btn toggle">código</button>
+          <button id="btnCopyPreview" class="tiny-btn copy"><span>📋</span> Copiar código</button>
+        </div>
+        <div id="rawTextOutput" class="output-box">Vista previa no disponible. Genera una URL primero.</div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Aplicación hecha por <a href="https://jjdeharo.github.io/" target="_blank">Juan José de Haro</a></p>
+      <p>Esta obra está bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank">Creative Commons BY-SA</a></p>
+    </footer>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // --- ELEMENTOS DEL DOM ---
+  const inputUrlEl = document.getElementById('inputUrl');
+  const sheetNameGroup = document.getElementById('sheetNameGroup');
+  const sheetNameEl = document.getElementById('sheetName');
+  const outputFormatEl = document.getElementById('outputFormat');
+  const linkTypeGroup = document.getElementById('linkTypeGroup');
+  const linkTypeEl = document.getElementById('linkType');
+  const slideIdGroup = document.getElementById('slideIdGroup');
+  const slideIdEl = document.getElementById('slideId');
+  const btnGenerate = document.getElementById('btnGenerate');
+  const copyUrlButton = document.getElementById('copyUrlButton');
+  const btnClear = document.getElementById('btnClear');
+  const outputEl = document.getElementById('output');
+  const previewEl = document.getElementById('rawTextOutput');
+  const btnToggleView = document.getElementById('btnToggleView');
+  const btnCopyPreview = document.getElementById('btnCopyPreview');
+
+  // --- VARIABLES DE ESTADO ---
+  let generatedUrl = '';
+  let previewContent = '';
+  let isRendered = true;
+  
+  // --- CONSTANTES ---
+  const formats = {
+    sheets: [
+        { group: 'Datos sin formato', options: [
+            {value: 'csv', text: 'CSV'},
+            {value: 'json', text: 'JSON'}, 
+            {value: 'jsonp', text: 'JSONP (para web)'},
+            {value: 'html', text: 'HTML'}, 
+            {value: 'tsv', text: 'TSV'}
+        ]},
+        { group: 'Archivos de documento', options: [{value: 'pdf', text: 'PDF'}, {value: 'xlsx', text: 'XLSX (Excel)'}, {value: 'ods', text: 'ODS (OpenDocument)'}] }
+    ],
+    docs: [
+        { group: 'Datos sin formato', options: [{value: 'md', text: 'Markdown (.md)'}, {value: 'txt', text: 'TXT (Texto plano)'}] },
+        { group: 'Archivos de documento', options: [{value: 'pdf', text: 'PDF'}, {value: 'docx', text: 'DOCX (Word)'}, {value: 'odt', text: 'ODT (OpenDocument)'}, {value: 'epub', text: 'EPUB'}] }
+    ],
+    slides: [
+        { group: 'Archivos de documento', options: [{value: 'pdf', text: 'PDF'}, {value: 'pptx', text: 'PPTX (PowerPoint)'}, {value: 'odp', text: 'ODP (OpenDocument)'}] },
+        { group: 'Imagen de la diapositiva actual', options: [{value: 'jpeg', text: 'JPEG'}, {value: 'png', text: 'PNG'}, {value: 'svg', text: 'SVG'}] }
+    ],
+    drawings: [
+        { group: 'Archivos de imagen', options: [{value: 'pdf', text: 'PDF'}, {value: 'jpeg', text: 'JPEG'}, {value: 'png', text: 'PNG'}, {value: 'svg', text: 'SVG'}] }
+    ],
+    unknown: [{ group: 'Formatos', options: [{value: '', text: 'Pega una URL válida para ver los formatos'}] }]
+  };
+
+  const converter = new showdown.Converter({tables: true, strikethrough: true, tasklists: true});
+
+  const IMAGE_FORMATS = ['jpeg', 'png', 'svg'];
+  
+  // --- FUNCIONES AUXILIARES ---
+  
+  const detectDocType = (url) => {
+    if (url.includes('/spreadsheets/')) return 'sheets';
+    if (url.includes('/document/')) return 'docs';
+    if (url.includes('/presentation/')) return 'slides';
+    if (url.includes('/drawings/')) return 'drawings';
+    return 'unknown';
+  };
+
+  const updateFormatOptions = (docType) => {
+    outputFormatEl.innerHTML = '';
+    const formatGroups = formats[docType] || formats.unknown;
+    
+    formatGroups.forEach(groupData => {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = groupData.group;
+      groupData.options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.text;
+        optgroup.appendChild(option);
+      });
+      outputFormatEl.appendChild(optgroup);
+    });
+    toggleSelectors();
+  };
+  
+  const toggleSelectors = () => {
+    const docType = detectDocType(inputUrlEl.value);
+    const format = outputFormatEl.value;
+    
+    const isPreviewable = format === 'pdf' || IMAGE_FORMATS.includes(format);
+    linkTypeGroup.style.display = isPreviewable ? 'block' : 'none';
+
+    const isSlideImageExport = docType === 'slides' && IMAGE_FORMATS.includes(format);
+    slideIdGroup.style.display = isSlideImageExport ? 'block' : 'none';
+  };
+
+  const stripGviz = (raw) => {
+    const trimmedRaw = raw.trim();
+    if (trimmedRaw.toLowerCase().startsWith('<!doctype html')) {
+      throw new Error("La API de Google devolvió una página HTML en lugar de datos. Comprueba los permisos del documento.");
+    }
+    try {
+      const startIndex = trimmedRaw.indexOf('{');
+      const endIndex = trimmedRaw.lastIndexOf('}');
+      if (startIndex === -1 || endIndex === -1) throw new Error("La respuesta de Google no contiene datos JSON válidos.");
+      const jsonString = trimmedRaw.substring(startIndex, endIndex + 1);
+      const data = JSON.parse(jsonString);
+      if (data.status === 'error') {
+        const errorMessages = data.errors.map(e => e.detailed_message || e.message).join('\n');
+        throw new Error(`Error de la API de Google: ${errorMessages}`);
+      }
+      return data;
+    } catch (e) {
+      console.error("Error al procesar la respuesta de Google:", e);
+      throw e;
+    }
+  };
+  
+  const buildHtmlTable = (table) => {
+      let html = '<table>';
+      if (table.cols && table.cols.length > 0) {
+          html += '<thead><tr>';
+          table.cols.forEach(col => { html += `<th>${col.label || ''}</th>`; });
+          html += '</tr></thead>';
+      }
+      if (table.rows && table.rows.length > 0) {
+          html += '<tbody>';
+          table.rows.forEach(row => {
+              html += '<tr>';
+              row.c.forEach(cell => { html += `<td>${cell ? (cell.f || cell.v) : ''}</td>`; });
+              html += '</tr>';
+          });
+          html += '</tbody>';
+      }
+      return html + '</table>';
+  };
+  
+  const formatCell = (cell, separator) => {
+    let value = cell ? (cell.f !== null && cell.f !== undefined ? cell.f : cell.v) : '';
+    if (value === null || typeof value === 'undefined') value = '';
+    let strValue = String(value);
+    if (separator === ',' && (strValue.includes('"') || strValue.includes(','))) {
+        return `"${strValue.replace(/"/g, '""')}"`;
+    }
+    return strValue;
+  };
+  
+  const jsonToText = (data, separator) => {
+    const table = data.table;
+    if (!table) return "";
+    const headers = table.cols.map(col => formatCell({v: col.label}, separator));
+    let text = headers.join(separator) + '\r\n';
+    table.rows.forEach(row => {
+        const rowData = row.c.map(cell => formatCell(cell, separator));
+        text += rowData.join(separator) + '\r\n';
+    });
+    return text;
+  };
+
+  const copyToClipboard = (text, button) => {
+    if (!text) return;
+    const originalText = button.innerHTML;
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        document.execCommand('copy');
+        button.innerHTML = '<span>✅</span> ¡Copiado!';
+    } catch (err) {
+        console.error('Error al copiar:', err);
+        button.innerHTML = '<span>❌</span> Error';
+    }
+    document.body.removeChild(textarea);
+    setTimeout(() => {
+        button.innerHTML = originalText;
+    }, 2000);
+  };
+
+  const resetApp = () => {
+    inputUrlEl.value = '';
+    sheetNameEl.value = '';
+    slideIdEl.value = '';
+    outputEl.innerHTML = 'Esperando...';
+    outputEl.classList.remove('url-output');
+    previewEl.innerHTML = 'Vista previa no disponible. Genera una URL primero.';
+    copyUrlButton.style.display = 'none';
+    btnToggleView.style.display = 'none';
+    btnCopyPreview.style.display = 'none';
+    generatedUrl = '';
+    previewContent = '';
+    updateFormatOptions('unknown');
+  };
+  
+  // --- EVENT LISTENERS ---
+  inputUrlEl.addEventListener('input', () => {
+    const url = inputUrlEl.value;
+    const docType = detectDocType(url);
+    sheetNameGroup.style.display = (docType === 'sheets') ? 'block' : 'none';
+    const slideIdMatch = url.match(/#slide=id\.([^&]+)/);
+    slideIdEl.value = slideIdMatch && slideIdMatch[1] ? slideIdMatch[1] : '';
+    updateFormatOptions(docType);
+  });
+  
+  outputFormatEl.addEventListener('change', toggleSelectors);
+  btnClear.addEventListener('click', resetApp);
+  btnGenerate.addEventListener('click', handleGenerateUrl);
+  
+  // --- FUNCIÓN PRINCIPAL ---
+  async function handleGenerateUrl() {
+    const url = inputUrlEl.value.trim();
+    if (!url) return;
+    const docType = detectDocType(url);
+    const format = outputFormatEl.value;
+    const linkType = linkTypeEl.value;
+
+    const idMatch = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+    if (!idMatch || !idMatch[1]) {
+        outputEl.textContent = 'Error: No se pudo extraer el ID del documento de la URL.';
+        outputEl.classList.remove('url-output');
+        return;
+    }
+    const id = idMatch[1];
+    
+    // --- Generación de la URL ---
+    let userUrl = '';
+    const pathMap = {
+        'sheets': 'spreadsheets',
+        'docs': 'document',
+        'slides': 'presentation',
+        'drawings': 'drawings'
+    };
+    const docTypePath = pathMap[docType] || docType;
+
+    if (format === 'pdf' && linkType === 'preview') {
+        userUrl = `https://drive.google.com/file/d/${id}/preview`;
+    } else if (IMAGE_FORMATS.includes(format)) {
+        userUrl = `https://docs.google.com/${docTypePath}/d/${id}/export/${format}`;
+        const slideId = slideIdEl.value.trim();
+        if (docType === 'slides' && slideId) {
+            userUrl += `?pageid=${slideId}`;
+        }
+    } else if (format === 'json' || format === 'jsonp') {
+      const gvizBase = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq`;
+      const tqx = (format === 'jsonp') ? 'out:jsonp' : 'out:json';
+      const gidMatch = url.match(/[#&]gid=([0-9]+)/);
+      const gid = gidMatch ? gidMatch[1] : null;
+      const sheet = sheetNameEl.value.trim();
+      let params = `?tqx=${tqx}`;
+      if(sheet) params += `&sheet=${encodeURIComponent(sheet)}`;
+      else if(gid) params += `&gid=${gid}`;
+      else params += `&gid=0`;
+      userUrl = gvizBase + params;
+    } else {
+        let exportUrlBase = `https://docs.google.com/${docTypePath}/d/${id}/export?format=${format}`;
+        if (docType === 'sheets') {
+          const gidMatch = url.match(/[#&]gid=([0-9]+)/);
+          const gid = gidMatch ? gidMatch[1] : null;
+          if(gid) userUrl = `${exportUrlBase}&gid=${gid}`;
+          else userUrl = exportUrlBase;
+        } else {
+          userUrl = exportUrlBase;
+        }
+    }
+    generatedUrl = userUrl;
+
+    // --- Actualización de UI (inicio) ---
+    btnGenerate.disabled = true;
+    btnGenerate.innerHTML = '<span>⏳</span> Generando...';
+    previewEl.innerHTML = '<div class="loader"></div>';
+    btnToggleView.style.display = 'none';
+    btnCopyPreview.style.display = 'none';
+    outputEl.innerHTML = `<a href="${generatedUrl}" target="_blank">${generatedUrl}</a>`;
+    outputEl.classList.add('url-output');
+    copyUrlButton.style.display = 'flex';
+
+    // --- Obtención y renderizado de la vista previa ---
+    try {
+        isRendered = ['pdf', 'html', 'md'].includes(format) || IMAGE_FORMATS.includes(format);
+        
+        let previewUrl;
+        if (format === 'pdf') {
+            previewUrl = `https://drive.google.com/file/d/${id}/preview`;
+        } else if (docType === 'sheets' && ['json', 'jsonp'].includes(format)) {
+            const gvizBase = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq`;
+            const gidMatch = url.match(/[#&]gid=([0-9]+)/);
+            const gid = gidMatch ? gidMatch[1] : null;
+            const sheet = sheetNameEl.value.trim();
+            const tqx = (format === 'jsonp') ? 'out:jsonp' : 'out:json';
+            let params = `?tqx=${tqx}`;
+            if(sheet) params += `&sheet=${encodeURIComponent(sheet)}`;
+            else if(gid) params += `&gid=${gid}`;
+            else params += `&gid=0`;
+            previewUrl = gvizBase + params;
+        } else {
+            previewUrl = generatedUrl;
+        }
+        
+        if (format === 'pdf') {
+            previewContent = `<iframe src="${previewUrl}" style="width: 100%; height: 380px; border: none; border-radius: 8px;" title="Visor de PDF"></iframe>`;
+            previewEl.innerHTML = previewContent;
+        } else if (IMAGE_FORMATS.includes(format)) {
+            previewContent = `<img src="${previewUrl}" alt="Vista previa de la imagen" style="max-width:100%;" onerror="this.parentElement.innerHTML = 'Error al cargar la imagen. Comprueba que el ID de la diapositiva es correcto y que el documento es público.'">`;
+            previewEl.innerHTML = `<div class="image-render">${previewContent}</div>`;
+        } else {
+            const response = await fetch(previewUrl);
+            if (!response.ok) throw new Error(`Error de red: ${response.status} ${response.statusText}`);
+            const rawText = await response.text();
+            
+            if (format === 'json') {
+                 const data = stripGviz(rawText);
+                 previewContent = JSON.stringify(data, null, 2);
+            } else {
+                previewContent = rawText;
+            }
+
+            if (format === 'html') {
+                 previewEl.innerHTML = `<div class="html-render">${previewContent}</div>`;
+            } else if (format === 'md') {
+                 previewEl.innerHTML = `<div class="md-render">${converter.makeHtml(previewContent)}</div>`;
+            } else {
+                previewEl.textContent = previewContent;
+            }
+        }
+        
+        if (isRendered) {
+             btnToggleView.textContent = 'código';
+             btnToggleView.style.display = 'inline-block';
+        }
+        if(previewContent) btnCopyPreview.style.display = 'inline-block';
+
+    } catch (error) {
+        console.error('Error en handleGenerateUrl:', error);
+        previewEl.textContent = `Error al cargar la vista previa.\nCausas comunes: el documento no es público, la URL es incorrecta o el ID de la hoja/diapositiva no existe.\nDetalles: ${error.message}`;
+    } finally {
+        btnGenerate.disabled = false;
+        btnGenerate.innerHTML = '<span>🔄</span> Generar URL';
+    }
+  }
+
+  copyUrlButton.addEventListener('click', () => copyToClipboard(generatedUrl, copyUrlButton));
+  btnCopyPreview.addEventListener('click', () => {
+    copyToClipboard(previewContent, btnCopyPreview);
+  });
+  
+  btnToggleView.addEventListener('click', () => {
+    const format = outputFormatEl.value;
+    const isToggleable = format === 'html' || format === 'md' || format === 'pdf' || IMAGE_FORMATS.includes(format);
+    if (!isToggleable) return;
+
+    isRendered = !isRendered;
+    if (isRendered) {
+        if (format === 'md') {
+             previewEl.innerHTML = `<div class="md-render">${converter.makeHtml(previewContent)}</div>`;
+        } else if (format === 'html') {
+             previewEl.innerHTML = `<div class="html-render">${previewContent}</div>`;
+        }
+        else { // PDF and Images
+             previewEl.innerHTML = previewContent;
+        }
+        btnToggleView.textContent = 'código';
+    } else {
+        previewEl.textContent = previewContent;
+        btnToggleView.textContent = 'vista previa';
+    }
+  });
+});
+</script>
+</body>
+</html>
