@@ -12,7 +12,7 @@ GitHub Pages en `https://jjdeharo.github.io/app/` y se encuentran, por temas y c
 | `estudio/`, `mecanografia/` | Temporizadores y mecanografía |
 | `utils_clas/`, `utils_text/`, `utils_infor/`, `utils_IA/`, `md2epub/`, `varios/` | Utilidades |
 | `juegos/` | Accesos a los juegos con IA |
-| `batexego/`, `formulas-latex/`, `python/` | Páginas de BatexeGo, guía de fórmulas con LaTeX y curso de Python, hechas con eXeLearning |
+| `batexego/`, `formulas-latex/` | Páginas de BatexeGo y guía de fórmulas con LaTeX, hechas con eXeLearning |
 
 Las que se abren en Gemini (`juegos/` y `utils_clas/formularios/`) son solo una página que lleva a ellas: si cambia la dirección de Gemini, se cambia ahí.
 
