@@ -66,3 +66,8 @@ Siguen los tres juegos y los formularios de Google, que hacen algo que un chat n
   ya descontinuado.
 
 Quedan en el historial. En bilateria.org responden 410 desde ese día, sin esperar a junio.
+
+También se retira el curso «Programació en Python» (`python/`, antes capython.bilateria.org), de 4.º de ESO y en catalán.
+Juanjo dejó la decisión al agente. En los registros de bilateria.org, del 19-10 al 19-12-2026, casi todas sus visitas son
+de robots, y ninguna página ni artículo suyo lo enlaza, salvo la Escuela. La guía de LaTeX y BatexeGo, mirados igual, sí se
+usan. El curso se puede recuperar del historial, con su archivo de eXeLearning (`python/capython.elp`).
